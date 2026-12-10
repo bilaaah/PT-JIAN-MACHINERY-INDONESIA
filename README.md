@@ -2,17 +2,16 @@
 
 Website Company Profile & Katalog Mesin Kayu CNC **PT JIAN MACHINERY INDONESIA** berbasis **Laravel + Inertia.js + React + Tailwind CSS**.
 
-Repository ini disusun menggunakan struktur standar Laravel Inertia (`resources/js/`, `resources/css/`, `public/images/`) sehingga tim Frontend dapat mengembangkan & mem-preview UI secara mandiri dengan Vite, lalu tim Backend dapat langsung menggabungkannya ke repository/branch Laravel tanpa mengubah komponen React.
+Repository ini disusun menggunakan struktur standar Laravel Inertia (`resources/js/`, `resources/css/`, `public/images/`) sehingga pengembangan UI dapat berjalan mandiri dengan Vite, dan mudah diintegrasikan ke backend Laravel tanpa mengubah komponen React.
 
 ---
 
-## Pembagian Tugas Tim (FE & BE)
+## Halaman & Fitur Utama
 
-| Tim / PIC | Ruang Lingkup | Route | Status |
-| :--- | :--- | :--- | :--- |
-| **Frontend 1** | Beranda (Hero, Nilai Utama 01–05, Produk Unggulan, Skala Usaha, Alur Kerja, Testimoni, Tentang Kami, FAQ, Form CTA WhatsApp), Halaman Layanan, Halaman Tentang Kami, Arsitektur Folder, Dokumentasi | `/`, `/layanan`, `/tentang-kami` | Selesai (siap integrasi BE) |
-| **Frontend 2 (Alisya)** | Katalog Produk + Filter & Pencarian, Detail Produk, Galeri, Halaman Kontak, UI Panel Admin (Tambah/Edit/Hapus Produk) | `/produk`, `/produk/{slug}`, `/galeri`, `/kontak`, `/admin` | Route diarahkan sementara ke placeholder putih ([ModulePlaceholder.jsx](resources/js/Pages/ModulePlaceholder.jsx)) |
-| **Backend (Laravel)** | Setup Laravel + Inertia (`app.blade.php`, `HandleInertiaRequests`), Controller, Database/Model, pengiriman props ke halaman React | Seluruh route web & admin | Panduan lengkap di [docs/BACKEND_HANDOFF.md](docs/BACKEND_HANDOFF.md) |
+- **Beranda (`/`):** Hero Section, Nilai Utama (`01`–`05`), Produk Unggulan, Pilihan Mesin Berdasarkan Skala Usaha, Alur Kerja, Bukti & Testimoni, Ringkasan Tentang Kami (Visi & Misi), FAQ Accordion, dan Form Konsultasi langsung ke WhatsApp.
+- **Layanan (`/layanan`):** 3 Pilar Komitmen Layanan dan 6 cakupan layanan teknis & purna jual.
+- **Tentang Kami (`/tentang-kami`):** Profil perusahaan, tonggak sejarah (2006 Tiongkok & 2023 Semarang), Visi & Misi, 4 kategori peralatan (`A`–`D`), mitra produsen, serta jaringan cabang.
+- **Route Placeholder (`/produk`, `/galeri`, `/kontak`, `/admin`):** Disiapkan menggunakan layar putih sementara ([ModulePlaceholder.jsx](resources/js/Pages/ModulePlaceholder.jsx)).
 
 ---
 
@@ -45,10 +44,11 @@ npm run build
 
 ## Alur Kerja Git (Branch `main`, `dev`, dan Pull Request)
 
-- **`main`**: Branch produksi/stabil. **Jangan push langsung ke `main`** — perubahan masuk ke `main` melalui **Pull Request (PR)** dari `dev`.
-- **`dev`**: Branch integrasi aktif tim FE & BE. Seluruh pengerjaan fitur baru dibuat dari `dev` (`feat/...`), lalu di-merge ke `dev` via Pull Request.
+- **`main`**: Branch produksi/stabil. Perubahan masuk ke `main` melalui **Pull Request (PR)** dari `dev`.
+- **`dev`**: Branch integrasi aktif untuk pengembangan **Frontend (FE)** dan **Backend (BE)**.
+- **Branch Fitur (`feat/*`, `fix/*`, `docs/*`)**: Dibuat dari `dev`, lalu digabung kembali ke `dev` melalui **Pull Request (PR)**.
 
-Detail aturan branching, konvensi commit, dan cara membuat PR ada di [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md).
+Detail aturan branching, konvensi commit, dan cara membuat PR tersedia di [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md).
 
 ---
 

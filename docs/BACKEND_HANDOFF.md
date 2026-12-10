@@ -84,7 +84,7 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/layanan', [ServiceController::class, 'index'])->name('services');
 Route::get('/tentang-kami', [AboutController::class, 'index'])->name('about');
 
-// Route modul Frontend 2 (Alisya) — arahkan ke ModulePlaceholder sampai halaman final digabung:
+// Route placeholder sementara sampai halaman final tersedia:
 Route::inertia('/produk', 'ModulePlaceholder', ['moduleTitle' => 'Katalog Produk'])->name('products.index');
 Route::inertia('/produk/{slug}', 'ModulePlaceholder', ['moduleTitle' => 'Detail Produk'])->name('products.show');
 Route::inertia('/galeri', 'ModulePlaceholder', ['moduleTitle' => 'Galeri'])->name('gallery');
@@ -118,7 +118,7 @@ Seluruh halaman React menggunakan *default fallback* dari `resources/js/data/moc
 | `Home` | `hero`, `coreValues`, `featuredProducts`, `businessScales`, `workflow`, `testimonials`, `aboutPreview`, `faqs`, `ctaBanner` | `featuredProducts.items` & `testimonials.items` dari tabel `products` / `testimonials`, `faqs.items` dari tabel `faqs` (opsional). |
 | `Services` | `hero`, `pillars`, `services` | Bisa statis/CMS atau tabel `services`. |
 | `About` | `hero`, `milestones`, `categories`, `partnerBrands`, `branches`, `slogans`, `vision`, `missions` | Data profil perusahaan (disarankan dari config/CMS). |
-| `ModulePlaceholder` | `moduleTitle` | Akan digantikan oleh halaman final modul Alisya (`Products`, `Gallery`, `Contact`, `Admin`). |
+| `ModulePlaceholder` | `moduleTitle` | Layar putih sementara untuk route yang belum diisi (`Produk`, `Galeri`, `Kontak`, `Admin`). |
 
 Struktur item minimal untuk `featuredProducts.items` (di `Home.jsx`):
 
