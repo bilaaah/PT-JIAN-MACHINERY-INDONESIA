@@ -116,7 +116,7 @@ export const COMPANY_INFO = Object.freeze({
     social: {
         instagram: {
             label: 'PT JIAN MACHINERY INDONESIA',
-            url: 'https://www.instagram.com/',
+            url: 'https://www.instagram.com/jianmachine/',
         },
         facebook: {
             label: 'Jian Machinery',
