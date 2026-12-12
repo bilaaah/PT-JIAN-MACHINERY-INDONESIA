@@ -1,11 +1,14 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Head, Link } from '@inertiajs/react';
 import MainLayout from '../../Layouts/MainLayout';
-import { PRODUCTS, CATEGORIES } from '../../data/products';
+import { categoriesOf } from '../../data/catalog';
+import { loadProducts } from '../../data/productStore';
 
 const PER_PAGE = 12;
 
-export default function Index({ products = PRODUCTS }) {
+export default function Index({ products: provided }) {
+    const products = useMemo(() => provided ?? loadProducts(), [provided]);
+    const CATEGORIES = useMemo(() => categoriesOf(products), [products]);
     const [query, setQuery] = useState('');
     const [category, setCategory] = useState('Semua');
     const [page, setPage] = useState(1);

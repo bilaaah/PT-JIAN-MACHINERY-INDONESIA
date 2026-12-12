@@ -1,11 +1,12 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import MainLayout from '../../Layouts/MainLayout';
-import { PRODUCTS } from '../../data/products';
+import { findProduct } from '../../data/catalog';
+import { loadProducts } from '../../data/productStore';
 import { buildQuickWhatsAppUrl } from '../../utils/whatsapp';
 
 export default function Show({ product }) {
     const slug = usePage().url.split('?')[0].split('/').pop();
-    const p = product ?? PRODUCTS.find((x) => x.slug === slug);
+    const p = product ?? findProduct(loadProducts(), slug);
 
     return (
         <MainLayout>

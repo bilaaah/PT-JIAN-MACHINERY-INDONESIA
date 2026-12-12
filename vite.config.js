@@ -13,10 +13,9 @@ const INERTIA_ROUTE_MAP = {
     '/produk': { component: 'Products/Index', props: {} },
     '/galeri': { component: 'Contact', props: {} },
     '/kontak': { component: 'Contact', props: {} },
-    '/admin': {
-        component: 'ModulePlaceholder',
-        props: { moduleTitle: 'Admin' },
-    },
+    '/admin': { component: 'Admin/Products/Index', props: {} },
+    '/admin/produk': { component: 'Admin/Products/Index', props: {} },
+    '/admin/produk/tambah': { component: 'Admin/Products/Form', props: {} },
 };
 
 function matchInertiaRoute(cleanPath) {
@@ -26,6 +25,10 @@ function matchInertiaRoute(cleanPath) {
 
     if (cleanPath.startsWith('/produk/')) {
         return { component: 'Products/Show', props: {} };
+    }
+
+    if (/^\/admin\/produk\/[^/]+\/edit$/.test(cleanPath)) {
+        return { component: 'Admin/Products/Form', props: {} };
     }
 
     if (cleanPath.startsWith('/admin/')) {

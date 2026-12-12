@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Head } from '@inertiajs/react';
+import { useEffect, useState } from 'react';
+import { Head, usePage } from '@inertiajs/react';
 import MainLayout from '../Layouts/MainLayout';
 import { buildConsultationWhatsAppUrl, buildQuickWhatsAppUrl } from '../utils/whatsapp';
 
@@ -12,6 +12,11 @@ const input = 'w-full rounded-lg border border-neutral-300 bg-white px-4 py-3';
 export default function Contact() {
     const [form, setForm] = useState({});
     const [tab, setTab] = useState('Foto Instalasi');
+    const url = usePage().url;
+    // /galeri memakai halaman yang sama dengan /kontak: langsung gulir ke bagian Galeri.
+    useEffect(() => {
+        if (url.split('?')[0] === '/galeri') document.getElementById('galeri')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, [url]);
     const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
     const submit = (e) => {
         e.preventDefault();
@@ -48,7 +53,7 @@ export default function Contact() {
                     ))}
                 </ol>
             </section>
-            <section id="galeri" className="mx-auto max-w-6xl px-5 pb-16">
+            <section id="galeri" className="mx-auto max-w-6xl scroll-mt-32 px-5 pb-16">
                 <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-neutral-200 p-5">
                     <h2 className="font-heading text-3xl font-extrabold">Galeri</h2>
                     <div className="flex flex-wrap gap-3">
