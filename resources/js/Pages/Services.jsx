@@ -182,9 +182,17 @@ export default function Services({
                 />
 
                 <div className="relative mx-auto max-w-[1340px] px-4 sm:px-6 lg:px-5">
-                    <h1 className="font-anton text-[56px] sm:text-[96px] lg:text-[124px] xl:text-[140px] leading-none uppercase text-[#3C3C3C]">
-                        {pageTitle}
-                    </h1>
+                    {(() => {
+                        const words = String(pageTitle || 'LAYANAN KAMI').trim().split(/\s+/);
+                        const accentWord = words.length > 1 ? words.pop() : '';
+
+                        return (
+                            <h1 className="font-anton text-[56px] sm:text-[96px] lg:text-[124px] xl:text-[140px] leading-none uppercase text-[#3C3C3C]">
+                                {words.join(' ')}{' '}
+                                {accentWord && <span className="text-[#E15616]">{accentWord}</span>}
+                            </h1>
+                        );
+                    })()}
 
                     {/* 4 Kartu Navigasi Cepat Layanan */}
                     <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
