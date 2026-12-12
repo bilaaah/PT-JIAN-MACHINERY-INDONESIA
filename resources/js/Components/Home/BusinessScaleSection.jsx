@@ -26,17 +26,17 @@ export default function BusinessScaleSection({ data }) {
                             className="jian-glass-card flex min-h-[460px] lg:min-h-[502px] flex-col justify-between rounded-[30px] p-8 sm:p-10 lg:p-[48px] text-center"
                         >
                             <div>
-                                <h3 className="font-figtree flex min-h-[72px] lg:min-h-[90px] items-center justify-center text-3xl sm:text-4xl xl:text-[47.12px] font-bold leading-[45px] text-[#3C3C3C]">
+                                <h3 className="font-figtree flex min-h-[64px] lg:min-h-[76px] items-center justify-center text-2xl sm:text-[30px] xl:text-[34px] font-bold leading-tight text-[#3C3C3C]">
                                     {scale.title}
                                 </h3>
-                                <p className="font-spectral mt-6 text-left text-base sm:text-[18px] leading-[115%] text-[#3C3C3C]">
+                                <p className="font-spectral mt-5 text-left text-[15px] sm:text-[16px] leading-[1.45] text-[#3C3C3C]/90">
                                     {scale.description}
                                 </p>
                             </div>
 
                             <Link
                                 href={`/produk?skala=${scale.id}`}
-                                className="jian-btn-gradient mt-8 inline-flex h-[44.33px] w-full items-center justify-center rounded-[10px] font-figtree text-[18px] font-bold leading-[22px] text-white transition-all"
+                                className="jian-btn-gradient mt-8 inline-flex h-[44.33px] w-full items-center justify-center rounded-[10px] font-figtree text-[16px] font-bold leading-none text-white transition-all"
                             >
                                 {scale.ctaLabel}
                             </Link>

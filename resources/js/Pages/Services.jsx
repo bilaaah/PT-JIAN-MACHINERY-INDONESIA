@@ -41,7 +41,7 @@ function ServiceDetailSection({ section }) {
                                     className="h-full w-full object-cover"
                                 />
                             </div>
-                            <p className="font-figtree mt-3 px-2 text-[18px] font-bold leading-[22px] text-black">
+                            <p className="font-figtree mt-3 px-2 text-[16px] font-bold leading-snug text-[#3C3C3C]">
                                 {section.caption}
                             </p>
                         </div>
@@ -51,20 +51,20 @@ function ServiceDetailSection({ section }) {
                             {section.subCards.map((sub) => (
                                 <div
                                     key={sub.title}
-                                    className="jian-glass-card flex-1 rounded-[30px] px-6 py-5 sm:px-10 sm:py-7"
+                                    className="jian-glass-card flex-1 rounded-[24px] px-6 py-5 sm:px-8 sm:py-6"
                                 >
-                                    <h3 className="font-figtree text-2xl sm:text-[29.12px] font-bold leading-[35px] text-[#3C3C3C]">
+                                    <h3 className="font-figtree text-xl sm:text-[23px] font-bold leading-snug text-[#3C3C3C]">
                                         {sub.title}
                                     </h3>
                                     <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
-                                        <p className="font-spectral flex-1 min-w-[220px] text-base sm:text-[18px] leading-[115%] text-[#3C3C3C]">
+                                        <p className="font-spectral flex-1 min-w-[220px] text-[15px] sm:text-[16px] leading-[1.45] text-[#3C3C3C]/90">
                                             {sub.description}
                                         </p>
                                         {sub.linkLabel && (
                                             <button
                                                 type="button"
                                                 onClick={handleJumpToTable}
-                                                className="inline-flex cursor-pointer items-center gap-2 font-spectral text-[18px] text-[#E15616] hover:underline shrink-0"
+                                                className="inline-flex cursor-pointer items-center gap-2 font-figtree text-[15px] font-bold text-[#E15616] hover:underline shrink-0"
                                             >
                                                 <span>{sub.linkLabel}</span>
                                                 <ArrowRight className="h-4 w-4" />
@@ -96,9 +96,9 @@ function ServiceDetailSection({ section }) {
                         type="button"
                         onClick={() => setTableOpen((prev) => !prev)}
                         aria-expanded={tableOpen}
-                        className="flex min-h-[85px] w-full cursor-pointer items-center justify-between gap-4 bg-[linear-gradient(270.03deg,#ED964B_0.03%,#E15616_99.97%)] px-6 py-5 text-left sm:px-7"
+                        className="flex min-h-[72px] w-full cursor-pointer items-center justify-between gap-4 bg-[linear-gradient(270.03deg,#ED964B_0.03%,#E15616_99.97%)] px-6 py-4 text-left sm:px-7"
                     >
-                        <span className="font-figtree text-xl sm:text-[29.12px] font-bold leading-[35px] text-[#F5F5F5]">
+                        <span className="font-figtree text-lg sm:text-[22px] font-bold leading-snug text-[#F5F5F5]">
                             {section.tableTitle}
                         </span>
                         <ChevronDown
@@ -110,7 +110,7 @@ function ServiceDetailSection({ section }) {
 
                     {tableOpen && (
                         <div>
-                            <div className="grid grid-cols-1 gap-3 bg-[#F5F5F5] px-6 py-5 sm:px-7 md:grid-cols-3 font-spectral text-sm sm:text-[18px] font-bold text-[#3C3C3C]">
+                            <div className="grid grid-cols-1 gap-3 bg-[#F5F5F5] px-6 py-4 sm:px-7 md:grid-cols-3 font-figtree text-sm sm:text-[15px] font-bold text-[#3C3C3C]">
                                 {section.tableHeaders.map((header) => (
                                     <div key={header}>{header}</div>
                                 ))}
@@ -119,7 +119,7 @@ function ServiceDetailSection({ section }) {
                             {section.tableRows.map((row, rowIdx) => (
                                 <div
                                     key={row[0]}
-                                    className={`grid grid-cols-1 gap-3 border-t border-black/10 bg-[#DEDEDC] px-6 py-5 sm:px-7 md:grid-cols-3 font-spectral text-sm sm:text-[18px] text-[#3C3C3C] ${
+                                    className={`grid grid-cols-1 gap-3 border-t border-black/10 bg-[#DEDEDC] px-6 py-4 sm:px-7 md:grid-cols-3 font-spectral text-sm sm:text-[15.5px] leading-snug text-[#3C3C3C] ${
                                         rowIdx === section.tableRows.length - 1 ? 'rounded-b-[30px]' : ''
                                     }`}
                                 >
@@ -138,12 +138,12 @@ function ServiceDetailSection({ section }) {
                         {section.orderSteps.map((step) => (
                             <article
                                 key={step.title}
-                                className="jian-glass-card rounded-[30px] p-6 sm:p-7"
+                                className="jian-glass-card rounded-[24px] p-6 sm:p-7"
                             >
-                                <h3 className="font-figtree text-2xl sm:text-[29.12px] font-bold leading-[35px] text-[#3C3C3C]">
+                                <h3 className="font-figtree text-xl sm:text-[22px] font-bold leading-snug text-[#3C3C3C]">
                                     {step.title}
                                 </h3>
-                                <p className="font-spectral mt-3 text-base sm:text-[18px] leading-[115%] text-[#3C3C3C]">
+                                <p className="font-spectral mt-2.5 text-[15px] sm:text-[16px] leading-[1.45] text-[#3C3C3C]/90">
                                     {step.description}
                                 </p>
                             </article>
@@ -211,7 +211,7 @@ export default function Services({
                                         />
                                     </div>
 
-                                    <h2 className="font-figtree mt-4 text-2xl xl:text-[29.12px] font-bold leading-[35px] text-[#3C3C3C]">
+                                    <h2 className="font-figtree mt-4 text-lg xl:text-[21px] font-bold leading-snug text-[#3C3C3C]">
                                         {card.title}
                                     </h2>
                                 </div>
@@ -220,7 +220,7 @@ export default function Services({
                                     <button
                                         type="button"
                                         onClick={() => scrollToSection(card.id)}
-                                        className="jian-btn-gradient inline-flex h-[44.33px] w-[165px] cursor-pointer items-center justify-center rounded-[10px] font-figtree text-[18px] font-bold leading-[22px] text-white transition-all"
+                                        className="jian-btn-gradient inline-flex h-[42px] px-6 cursor-pointer items-center justify-center rounded-[10px] font-figtree text-[15px] font-bold leading-none text-white transition-all"
                                     >
                                         {card.ctaLabel}
                                     </button>

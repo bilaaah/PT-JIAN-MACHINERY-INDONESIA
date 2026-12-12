@@ -93,7 +93,7 @@ export default function About({
                                 </span>
                             </h1>
 
-                            <p className="mt-5 max-w-[746px] text-justify font-spectral text-[17px] leading-[1.45] text-[#F5F5F5] sm:text-[18px]">
+                            <p className="mt-5 max-w-[700px] font-spectral text-[16px] leading-[1.55] text-[#F5F5F5]/95 sm:text-[17px]">
                                 {heroData.description}
                             </p>
                         </div>
@@ -132,13 +132,13 @@ export default function About({
                                 </div>
 
                                 <div className="min-w-0 flex-1">
-                                    <div className="font-figtree text-[28px] font-bold leading-tight text-[#F5F5F5] sm:text-[29.124px]">
+                                    <div className="font-figtree text-[24px] font-bold leading-tight text-[#F5F5F5] sm:text-[26px]">
                                         {item.year}
                                     </div>
-                                    <div className="mt-1 font-figtree text-[18px] font-bold leading-snug text-[#F5F5F5]">
+                                    <div className="mt-1 font-figtree text-[16px] font-bold leading-snug text-[#F5F5F5]">
                                         {item.location}
                                     </div>
-                                    <p className="mt-3 text-justify font-spectral text-[17px] leading-[1.4] text-[#F5F5F5]/95 sm:text-[18px]">
+                                    <p className="mt-2.5 font-spectral text-[15px] leading-[1.5] text-[#F5F5F5]/95 sm:text-[15.5px]">
                                         {item.description}
                                     </p>
                                 </div>
@@ -153,32 +153,32 @@ export default function About({
 
                     <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
                         {/* Visi Kami */}
-                        <div className="jian-glass-card flex flex-col rounded-[30px] p-8 sm:p-10 lg:col-span-4">
-                            <h3 className="text-center font-figtree text-[34px] font-bold leading-tight text-[#3C3C3C] sm:text-[47.116px]">
+                        <div className="jian-glass-card flex flex-col rounded-[30px] p-7 sm:p-9 lg:col-span-4">
+                            <h3 className="text-center font-figtree text-[26px] font-bold leading-tight text-[#3C3C3C] sm:text-[32px]">
                                 Visi <span className="text-[#E15616]">Kami</span>
                             </h3>
-                            <div className="my-auto py-8">
+                            <div className="my-auto py-6">
                                 <svg
                                     aria-hidden="true"
                                     viewBox="0 0 36 28"
-                                    className="mb-3 h-6 w-8 text-[#E15616]"
+                                    className="mb-3 h-5 w-7 text-[#E15616]"
                                     fill="currentColor"
                                 >
                                     <path d="M2 26L7.5 2H16L10.5 26H2ZM19 26L24.5 2H33L27.5 26H19Z" />
                                 </svg>
-                                <p className="text-center font-figtree text-[19px] font-bold leading-[1.45] text-[#3C3C3C] sm:text-[21px]">
+                                <p className="text-center font-figtree text-[17px] font-bold leading-[1.5] text-[#3C3C3C] sm:text-[19px]">
                                     {visionText}
                                 </p>
                             </div>
                         </div>
 
                         {/* Misi Kami */}
-                        <div className="jian-glass-card rounded-[30px] p-8 sm:p-10 lg:col-span-8">
-                            <h3 className="text-center font-figtree text-[34px] font-bold leading-tight text-[#3C3C3C] sm:text-[47.116px]">
+                        <div className="jian-glass-card rounded-[30px] p-7 sm:p-9 lg:col-span-8">
+                            <h3 className="text-center font-figtree text-[26px] font-bold leading-tight text-[#3C3C3C] sm:text-[32px]">
                                 Misi <span className="text-[#E15616]">Kami</span>
                             </h3>
 
-                            <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                            <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2">
                                 {missionList.map((mission) => {
                                     const words = String(mission.title || '').trim().split(/\s+/);
                                     const lastWord = words.length > 1 ? words.pop() : '';
@@ -189,13 +189,13 @@ export default function About({
                                             key={mission.id || mission.title}
                                             className="jian-glass-card rounded-[12px] p-5"
                                         >
-                                            <h4 className="font-figtree text-[18px] font-bold leading-snug text-[#3C3C3C]">
+                                            <h4 className="font-figtree text-[16px] font-bold leading-snug text-[#3C3C3C] sm:text-[17px]">
                                                 {prefixTitle}{' '}
                                                 {lastWord && (
                                                     <span className="text-[#E15616]">{lastWord}</span>
                                                 )}
                                             </h4>
-                                            <p className="mt-2 font-spectral text-[16px] leading-[1.4] text-[#3C3C3C]/90 sm:text-[17px]">
+                                            <p className="mt-2 font-spectral text-[14.5px] leading-[1.45] text-[#3C3C3C]/90 sm:text-[15px]">
                                                 {mission.description}
                                             </p>
                                         </div>
@@ -225,10 +225,10 @@ export default function About({
                                     />
                                 </div>
                                 <div className="px-4 pt-4 text-center">
-                                    <h3 className="font-figtree text-[24px] font-bold leading-snug text-[#E15616] xl:text-[29.124px]">
+                                    <h3 className="font-figtree text-[18px] font-bold leading-snug text-[#E15616] sm:text-[20px]">
                                         {member.name}
                                     </h3>
-                                    <p className="mt-1 font-figtree text-[17px] font-bold text-[#3C3C3C] sm:text-[18px]">
+                                    <p className="mt-1 font-figtree text-[14px] font-bold text-[#3C3C3C] sm:text-[15px]">
                                         {member.role}
                                     </p>
                                 </div>
@@ -242,7 +242,7 @@ export default function About({
                     <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-0">
                         {/* Kiri: Sertifikasi dan Legalitas */}
                         <div className="lg:col-span-7 lg:pr-10">
-                            <h2 className="text-center font-figtree text-[34px] font-bold leading-tight text-[#3C3C3C] sm:text-[42px] xl:text-[47.116px]">
+                            <h2 className="text-center font-figtree text-[26px] font-bold leading-tight text-[#3C3C3C] sm:text-[32px] xl:text-[36px]">
                                 Sertifikasi dan Legalitas
                             </h2>
 
@@ -251,12 +251,12 @@ export default function About({
                                     {certList.map((cert, idx) => (
                                         <div
                                             key={`${cert.title}-${idx}`}
-                                            className="flex min-h-[126px] flex-col items-center justify-center rounded-[21px] bg-[#F5F5F5] px-5 py-6 text-center shadow-[0_12px_28px_rgba(0,0,0,0.08)]"
+                                            className="flex min-h-[120px] flex-col items-center justify-center rounded-[21px] bg-[#F5F5F5] px-5 py-5 text-center shadow-[0_12px_28px_rgba(0,0,0,0.08)]"
                                         >
-                                            <span className="font-figtree text-[17px] font-bold text-[#E15616]">
+                                            <span className="font-figtree text-[16px] font-bold text-[#E15616]">
                                                 {cert.title}
                                             </span>
-                                            <span className="mt-1.5 font-spectral text-[15px] leading-snug text-[#3C3C3C]/85">
+                                            <span className="mt-1.5 font-spectral text-[14.5px] leading-snug text-[#3C3C3C]/85">
                                                 {cert.subtitle}
                                             </span>
                                         </div>
@@ -267,18 +267,18 @@ export default function About({
 
                         {/* Kanan: Alamat Kantor (dengan pembatas vertikal oranye Figma) */}
                         <div className="lg:col-span-5 lg:border-l-[3px] lg:border-[#ED964B] lg:pl-10">
-                            <h2 className="text-center font-figtree text-[34px] font-bold leading-tight text-[#3C3C3C] sm:text-[42px] xl:text-[47.116px]">
+                            <h2 className="text-center font-figtree text-[26px] font-bold leading-tight text-[#3C3C3C] sm:text-[32px] xl:text-[36px]">
                                 Alamat Kantor
                             </h2>
 
                             <div className="jian-glass-card mt-8 flex flex-col items-center rounded-[30px] p-6 text-center sm:p-8">
-                                <BrandLogo className="h-[69px] w-auto" />
+                                <BrandLogo className="h-[58px] w-auto" />
 
-                                <h3 className="mt-5 font-figtree text-[24px] font-bold leading-snug text-[#3C3C3C] sm:text-[29.124px]">
+                                <h3 className="mt-4 font-figtree text-[20px] font-bold leading-snug text-[#3C3C3C] sm:text-[22px]">
                                     PT Jian Machinery Indonesia
                                 </h3>
 
-                                <p className="mt-3 max-w-[420px] font-spectral text-[17px] leading-[1.45] text-[#3C3C3C] sm:text-[18px]">
+                                <p className="mt-2.5 max-w-[400px] font-spectral text-[14.5px] leading-[1.5] text-[#3C3C3C]/90 sm:text-[15px]">
                                     {COMPANY_INFO.address}
                                 </p>
 
@@ -302,7 +302,7 @@ export default function About({
                     <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-10">
                         {/* Kiri: Fasilitas */}
                         <div className="lg:col-span-5">
-                            <h2 className="text-center font-figtree text-[34px] font-bold leading-tight text-[#3C3C3C] sm:text-[42px] xl:text-[47.116px]">
+                            <h2 className="text-center font-figtree text-[26px] font-bold leading-tight text-[#3C3C3C] sm:text-[32px] xl:text-[36px]">
                                 Fasilitas
                             </h2>
 
@@ -320,7 +320,7 @@ export default function About({
                                                 className="h-full w-full object-cover"
                                             />
                                         </div>
-                                        <h3 className="mt-4 text-center font-figtree text-[18px] font-bold text-[#3C3C3C]">
+                                        <h3 className="mt-4 text-center font-figtree text-[16px] font-bold text-[#3C3C3C] sm:text-[17px]">
                                             {facility.title}
                                         </h3>
                                     </article>
@@ -330,7 +330,7 @@ export default function About({
 
                         {/* Kanan: Dokumentasi Kegiatan */}
                         <div className="lg:col-span-7">
-                            <h2 className="text-center font-figtree text-[34px] font-bold leading-tight text-[#3C3C3C] sm:text-[42px] xl:text-[47.116px]">
+                            <h2 className="text-center font-figtree text-[26px] font-bold leading-tight text-[#3C3C3C] sm:text-[32px] xl:text-[36px]">
                                 Dokumentasi Kegiatan
                             </h2>
 
@@ -349,7 +349,7 @@ export default function About({
                                                     className="h-full w-full object-cover"
                                                 />
                                             </div>
-                                            <p className="mt-2.5 px-2.5 text-center font-spectral text-[14.5px] leading-snug text-[#3C3C3C]">
+                                            <p className="mt-2.5 px-2.5 text-center font-spectral text-[13.5px] leading-snug text-[#3C3C3C]">
                                                 {activity.title}
                                             </p>
                                         </article>

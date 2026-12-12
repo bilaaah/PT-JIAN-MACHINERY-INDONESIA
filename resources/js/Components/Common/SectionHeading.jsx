@@ -7,12 +7,12 @@ export default function SectionHeading({ title, accent, subtitle, align = 'cente
 
     return (
         <div className={`max-w-[1054px] ${alignmentClass}`}>
-            <h2 className="font-figtree text-3xl font-bold leading-tight text-[#3C3C3C] sm:text-5xl lg:text-[64px] xl:text-[76.24px] xl:leading-[91px]">
+            <h2 className="font-figtree text-3xl font-bold leading-tight text-[#3C3C3C] sm:text-4xl lg:text-[54px] xl:text-[62px] xl:leading-[1.12]">
                 {title}{' '}
                 {accent && <span className="text-[#E15616]">{accent}</span>}
             </h2>
             {subtitle && (
-                <p className="font-spectral mx-auto mt-3 max-w-[1054px] text-base leading-[120%] text-[#3C3C3C] sm:text-[18px]">
+                <p className="font-spectral mx-auto mt-3 max-w-[960px] text-[15px] leading-[1.45] text-[#3C3C3C]/90 sm:text-[17px]">
                     {subtitle}
                 </p>
             )}

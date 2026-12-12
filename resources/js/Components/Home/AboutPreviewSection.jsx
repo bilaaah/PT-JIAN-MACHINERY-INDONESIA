@@ -40,10 +40,10 @@ export default function AboutPreviewSection({ data }) {
                         <div className="mt-8 space-y-6 max-w-[860px]">
                             {milestones.map((item) => (
                                 <div key={item.year}>
-                                    <h3 className="font-figtree text-2xl sm:text-[29.12px] font-bold leading-[35px] text-[#F5F5F5]">
+                                    <h3 className="font-figtree text-xl sm:text-[24px] font-bold leading-snug text-[#F5F5F5]">
                                         {item.year}
                                     </h3>
-                                    <p className="font-spectral mt-1 text-justify text-base sm:text-[18px] leading-[115%] text-[#F5F5F5]">
+                                    <p className="font-spectral mt-1 text-[15px] sm:text-[16px] leading-[1.48] text-[#F5F5F5]/95">
                                         {item.text}
                                     </p>
                                 </div>
@@ -54,7 +54,7 @@ export default function AboutPreviewSection({ data }) {
                     <div className="lg:col-span-4 flex lg:justify-end">
                         <Link
                             href="/tentang-kami"
-                            className="jian-btn-gradient inline-flex h-[57.33px] w-full sm:w-[392px] items-center justify-center rounded-[10px] px-8 font-figtree text-xl sm:text-[29.12px] font-bold leading-[35px] text-white transition-all"
+                            className="jian-btn-gradient inline-flex h-[52px] w-full sm:w-[320px] items-center justify-center rounded-[10px] px-7 font-figtree text-[17px] sm:text-[19px] font-bold leading-none text-white transition-all"
                         >
                             {ctaLabel}
                         </Link>
@@ -64,18 +64,18 @@ export default function AboutPreviewSection({ data }) {
                 {/* Bagian Bawah: Kartu Visi Kami & Misi Kami */}
                 <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
                     {/* Visi Kami */}
-                    <div className="jian-glass-card-orange lg:col-span-4 flex flex-col items-center justify-start rounded-[30px] px-6 py-8 sm:px-[30px] sm:py-[38px]">
-                        <h3 className="font-figtree text-3xl sm:text-[47.12px] font-bold leading-[45px] text-[#F5F5F5]">
+                    <div className="jian-glass-card-orange lg:col-span-4 flex flex-col items-center justify-start rounded-[30px] px-6 py-8 sm:px-[30px] sm:py-9">
+                        <h3 className="font-figtree text-2xl sm:text-[32px] xl:text-[36px] font-bold leading-tight text-[#F5F5F5]">
                             {visionTitle}
                         </h3>
-                        <p className="font-figtree mt-6 text-center text-xl sm:text-[26px] xl:text-[30px] font-bold leading-snug text-[#F5F5F5]">
+                        <p className="font-figtree mt-6 text-center text-lg sm:text-[20px] xl:text-[22px] font-bold leading-[1.45] text-[#F5F5F5]">
                             &ldquo;{visionText}&rdquo;
                         </p>
                     </div>
 
                     {/* Misi Kami (4 Kartu 2x2) */}
-                    <div className="jian-glass-card-orange lg:col-span-8 flex flex-col items-center rounded-[30px] px-6 py-8 sm:px-[30px] sm:py-[38px]">
-                        <h3 className="font-figtree text-3xl sm:text-[47.12px] font-bold leading-[45px] text-[#F5F5F5]">
+                    <div className="jian-glass-card-orange lg:col-span-8 flex flex-col items-center rounded-[30px] px-6 py-8 sm:px-[30px] sm:py-9">
+                        <h3 className="font-figtree text-2xl sm:text-[32px] xl:text-[36px] font-bold leading-tight text-[#F5F5F5]">
                             {missionTitle}
                         </h3>
 

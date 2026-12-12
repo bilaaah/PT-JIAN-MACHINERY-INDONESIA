@@ -21,10 +21,10 @@ export default function TestimonialsSection({ data }) {
                                     </div>
 
                                     <div className="min-w-0">
-                                        <h3 className="font-figtree truncate text-xl sm:text-[26px] xl:text-[29.12px] font-bold leading-[35px] text-[#3C3C3C]">
+                                        <h3 className="font-figtree truncate text-lg sm:text-[21px] font-bold leading-snug text-[#3C3C3C]">
                                             {item.name}
                                         </h3>
-                                        <p className="font-spectral mt-1 text-sm sm:text-[18px] leading-[110%] text-[#3C3C3C]">
+                                        <p className="font-spectral mt-1 text-[14px] sm:text-[15px] leading-[1.35] text-[#3C3C3C]/90">
                                             {item.quote}
                                         </p>
                                     </div>
