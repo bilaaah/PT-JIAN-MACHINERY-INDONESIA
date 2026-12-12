@@ -10,18 +10,9 @@ const INERTIA_ROUTE_MAP = {
     '/': { component: 'Home', props: {} },
     '/layanan': { component: 'Services', props: {} },
     '/tentang-kami': { component: 'About', props: {} },
-    '/produk': {
-        component: 'ModulePlaceholder',
-        props: { moduleTitle: 'Produk' },
-    },
-    '/galeri': {
-        component: 'ModulePlaceholder',
-        props: { moduleTitle: 'Galeri' },
-    },
-    '/kontak': {
-        component: 'ModulePlaceholder',
-        props: { moduleTitle: 'Kontak' },
-    },
+    '/produk': { component: 'Products/Index', props: {} },
+    '/galeri': { component: 'Contact', props: {} },
+    '/kontak': { component: 'Contact', props: {} },
     '/admin': {
         component: 'ModulePlaceholder',
         props: { moduleTitle: 'Admin' },
@@ -34,10 +25,7 @@ function matchInertiaRoute(cleanPath) {
     }
 
     if (cleanPath.startsWith('/produk/')) {
-        return {
-            component: 'ModulePlaceholder',
-            props: { moduleTitle: 'Detail Produk' },
-        };
+        return { component: 'Products/Show', props: {} };
     }
 
     if (cleanPath.startsWith('/admin/')) {
