@@ -1,8 +1,25 @@
+import { useMemo } from 'react';
 import { Link } from '@inertiajs/react';
 import SectionHeading from '../Common/SectionHeading';
+import { findProduct } from '../../data/catalog';
+import { loadProducts } from '../../data/productStore';
 
 export default function FeaturedProductsSection({ data }) {
     const { title, accent, items } = data;
+
+    // Sinkronkan kartu produk unggulan Beranda dengan data katalog/admin terbaru
+    const syncedItems = useMemo(() => {
+        const catalogList = loadProducts();
+        return items.map((item) => {
+            const matched = findProduct(catalogList, item.id);
+            if (!matched) return item;
+            return {
+                ...item,
+                id: matched.slug,
+                image: matched.image || item.image,
+            };
+        });
+    }, [items]);
 
     return (
         <section id="produk-unggulan" className="relative bg-[#F5F5F5] py-16 sm:py-24 overflow-hidden">
@@ -20,7 +37,7 @@ export default function FeaturedProductsSection({ data }) {
                 <SectionHeading title={title} accent={accent} />
 
                 <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                    {items.map((product) => (
+                    {syncedItems.map((product) => (
                         <article
                             key={product.id}
                             className="jian-glass-card flex flex-col justify-between rounded-[30px] p-5 sm:p-6 transition-transform duration-300 hover:-translate-y-1"

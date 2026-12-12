@@ -1,283 +1,365 @@
-import { Head, Link } from '@inertiajs/react';
-import { MapPin, Mail, Phone, CheckCircle2, Globe2, Layers } from 'lucide-react';
+import React from 'react';
+import { Head } from '@inertiajs/react';
 import MainLayout from '../Layouts/MainLayout';
 import SectionHeading from '../Components/Common/SectionHeading';
-import WhatsAppIcon from '../Components/Common/WhatsAppIcon';
-import QuickCtaStrip from '../Components/Common/QuickCtaStrip';
+import BrandLogo from '../Components/Common/BrandLogo';
 import { COMPANY_INFO } from '../config/company';
 import { ABOUT_MOCK_PROPS } from '../data/mockPages';
-import { buildQuickWhatsAppUrl } from '../utils/whatsapp';
 
 /**
- * Halaman Tentang Kami (/tentang-kami) PT JIAN MACHINERY INDONESIA.
+ * Halaman Tentang Kami (/tentang-kami) — sesuai desain Figma (height ~6087px, #F5F5F5, orb oranye):
+ * 1. Hero Banner Oranye dengan foto PT & judul gradient "TENTANG KAMI" (Anton 140px)
+ * 2. Sejarah Perusahaan (timeline bar + 2 kartu oranye 2006 Tiongkok & 2023 Semarang)
+ * 3. Visi dan Misi (2 glass card sejajar: Visi Kami & grid 2x2 Misi Kami)
+ * 4. Tim Kami (grid 2x4 = 8 kartu anggota tim)
+ * 5. Sertifikasi dan Legalitas (6 kartu) | Alamat Kantor (Logo, alamat, & Google Maps)
+ * 6. Fasilitas (2 kartu besar) | Dokumentasi Kegiatan (grid 3x3 = 9 foto)
  */
 export default function About({
     hero = ABOUT_MOCK_PROPS.hero,
     milestones = ABOUT_MOCK_PROPS.milestones,
-    categories = ABOUT_MOCK_PROPS.categories,
-    partnerBrands = ABOUT_MOCK_PROPS.partnerBrands,
-    branches = ABOUT_MOCK_PROPS.branches,
-    slogans = ABOUT_MOCK_PROPS.slogans,
     vision = ABOUT_MOCK_PROPS.vision,
     missions = ABOUT_MOCK_PROPS.missions,
+    team = ABOUT_MOCK_PROPS.team,
+    certifications = ABOUT_MOCK_PROPS.certifications,
+    facilities = ABOUT_MOCK_PROPS.facilities,
+    activities = ABOUT_MOCK_PROPS.activities,
 }) {
+    const heroData = hero || ABOUT_MOCK_PROPS.hero;
+    const milestoneList = Array.isArray(milestones) && milestones.length > 0 ? milestones : ABOUT_MOCK_PROPS.milestones;
+    const visionText = vision || ABOUT_MOCK_PROPS.vision;
+    const missionList = Array.isArray(missions) && missions.length > 0 ? missions : ABOUT_MOCK_PROPS.missions;
+    const teamList = Array.isArray(team) && team.length > 0 ? team : ABOUT_MOCK_PROPS.team;
+    const certList = Array.isArray(certifications) && certifications.length > 0 ? certifications : ABOUT_MOCK_PROPS.certifications;
+    const facilityList = Array.isArray(facilities) && facilities.length > 0 ? facilities : ABOUT_MOCK_PROPS.facilities;
+    const activityList = Array.isArray(activities) && activities.length > 0 ? activities : ABOUT_MOCK_PROPS.activities;
+
     return (
         <MainLayout>
-            <Head title="Tentang Kami — PT JIAN MACHINERY INDONESIA" />
+            <Head title={`Tentang Kami — ${COMPANY_INFO.name}`} />
 
-            {/* Hero Tentang Kami */}
-            <section className="jian-orange-banner relative overflow-hidden pt-36 pb-16 text-[#F5F5F5] sm:pt-44 sm:pb-24">
-                <div className="mx-auto max-w-[1300px] px-4 sm:px-8">
-                    <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-                        <div className="lg:col-span-7 space-y-5">
-                            <span className="inline-flex items-center rounded-full border border-white/35 bg-white/15 px-4 py-1 font-figtree text-xs font-bold tracking-widest uppercase">
-                                {hero.badge}
-                            </span>
-
-                            <h1 className="font-anton text-4xl sm:text-6xl lg:text-[84px] leading-none uppercase text-[#F5F5F5]">
-                                {hero.title}
-                            </h1>
-
-                            <p className="font-spectral text-justify text-base sm:text-[18px] leading-[125%] text-[#F5F5F5]">
-                                {hero.subtitle}
-                            </p>
-
-                            <div className="pt-2 flex flex-wrap gap-4">
-                                <Link
-                                    href="/layanan"
-                                    className="jian-glass-card inline-flex h-[44.33px] items-center rounded-[10px] px-7 font-figtree text-[18px] font-bold text-[#F5F5F5] hover:bg-white/25"
-                                >
-                                    Jelajahi Layanan
-                                </Link>
-                                <a
-                                    href={buildQuickWhatsAppUrl()}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="jian-btn-gradient inline-flex h-[44.33px] items-center gap-2 rounded-[10px] px-7 font-figtree text-[18px] font-bold text-white"
-                                >
-                                    <WhatsAppIcon className="h-4 w-4 text-[#F5F5F5]" />
-                                    <span>Hubungi Tim Kami</span>
-                                </a>
-                            </div>
-                        </div>
-
-                        <div className="lg:col-span-5">
-                            <div className="overflow-hidden rounded-[30px] border border-white/30 bg-white/10 shadow-xl">
-                                <img
-                                    src="/images/factory-jian.jpg"
-                                    alt="Fasilitas industri dan showroom PT Jian Machinery Indonesia"
-                                    loading="eager"
-                                    className="h-64 w-full object-cover sm:h-80"
-                                />
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* Jejak Sejarah, Visi & Misi */}
-            <section className="relative bg-[#F5F5F5] py-16 sm:py-24 overflow-hidden">
+            <div className="relative overflow-hidden bg-[#F5F5F5]">
+                {/* Ambient Orange Orbs */}
                 <div
                     aria-hidden="true"
-                    className="jian-ambient-orb absolute -left-24 top-10 h-[429px] w-[290px] rounded-full blur-[173px]"
+                    className="jian-ambient-orb pointer-events-none absolute -left-[120px] top-[980px] h-[520px] w-[520px] rounded-full opacity-80"
+                />
+                <div
+                    aria-hidden="true"
+                    className="jian-ambient-orb pointer-events-none absolute -right-[120px] top-[1950px] h-[600px] w-[600px] rounded-full opacity-85"
+                />
+                <div
+                    aria-hidden="true"
+                    className="jian-ambient-orb pointer-events-none absolute -left-[140px] top-[3200px] h-[560px] w-[560px] rounded-full opacity-80"
+                />
+                <div
+                    aria-hidden="true"
+                    className="jian-ambient-orb pointer-events-none absolute -right-[110px] top-[4400px] h-[560px] w-[560px] rounded-full opacity-80"
                 />
 
-                <div className="relative mx-auto max-w-[1300px] px-4 sm:px-8">
-                    <SectionHeading
-                        title="Jejak & Komitmen"
-                        accent="Perusahaan"
-                        subtitle={`Bagian dari jaringan ${COMPANY_INFO.parentName} (2006) dan beroperasi resmi di Indonesia sejak ${COMPANY_INFO.founded.indonesia}.`}
-                    />
+                {/* 1. HERO BANNER TENTANG KAMI */}
+                <section className="jian-orange-banner relative min-h-[560px] overflow-hidden text-white lg:min-h-[680px] xl:min-h-[760px]">
+                    {/* Foto Pabrik PT Jian di sisi kanan menyatu halus ke latar oranye */}
+                    <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-y-0 right-0 w-full opacity-35 lg:w-[54%] lg:opacity-95"
+                    >
+                        <img
+                            src={heroData.image || '/images/factory-jian.jpg'}
+                            alt="Fasilitas PT Jian Machinery Indonesia"
+                            className="h-full w-full object-cover object-center"
+                        />
+                        <div
+                            className="absolute inset-0"
+                            style={{
+                                background:
+                                    'linear-gradient(90deg, #E15616 0%, rgba(225,86,22,0.88) 28%, rgba(235,134,58,0.35) 68%, rgba(225,86,22,0.12) 100%)',
+                            }}
+                        />
+                        <div
+                            className="absolute inset-0"
+                            style={{
+                                background:
+                                    'linear-gradient(180deg, rgba(225,86,22,0.55) 0%, rgba(225,86,22,0) 28%, rgba(225,86,22,0.72) 100%)',
+                            }}
+                        />
+                    </div>
 
-                    {/* Milestones */}
-                    <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-                        {milestones.map((item) => (
+                    <div className="relative z-10 mx-auto flex min-h-[560px] max-w-[1440px] flex-col justify-end px-6 pb-14 pt-32 sm:px-10 lg:min-h-[680px] lg:px-[75px] lg:pb-[68px] xl:min-h-[760px]">
+                        <div className="max-w-[780px]">
+                            <h1 className="font-anton text-[56px] font-normal uppercase leading-none tracking-tight sm:text-[96px] lg:text-[124px] xl:text-[140px]">
+                                <span className="bg-gradient-to-b from-[#F5F5F5] from-[63.56%] to-[#F5F5F5]/20 bg-clip-text text-transparent">
+                                    {heroData.title || 'TENTANG KAMI'}
+                                </span>
+                            </h1>
+
+                            <p className="mt-5 max-w-[746px] text-justify font-spectral text-[17px] leading-[1.45] text-[#F5F5F5] sm:text-[18px]">
+                                {heroData.description}
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                {/* 2. SEJARAH PERUSAHAAN */}
+                <section className="relative z-10 mx-auto max-w-[1440px] px-6 py-20 sm:px-10 lg:px-[75px] lg:py-24">
+                    <SectionHeading title="Sejarah Perusahaan" align="center" />
+
+                    {/* Horizontal Timeline Bar (Desktop) */}
+                    <div className="relative mx-auto mt-12 hidden max-w-[1100px] items-center justify-around lg:flex">
+                        <div className="absolute inset-x-10 top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-[#ED964B]" />
+                        {milestoneList.map((item, idx) => (
                             <div
-                                key={item.year}
-                                className="jian-glass-card rounded-[30px] p-7 sm:p-8"
-                            >
-                                <div className="flex items-center gap-3">
-                                    <span className="font-anton text-4xl leading-none text-[#E15616]">
-                                        {item.year}
-                                    </span>
-                                    <span className="font-figtree text-xs font-bold uppercase tracking-wider text-[#3C3C3C]">
-                                        • {item.location}
-                                    </span>
-                                </div>
-                                <h2 className="font-figtree mt-3 text-2xl font-bold text-[#3C3C3C]">
-                                    {item.title}
-                                </h2>
-                                <p className="font-spectral mt-2 text-justify text-base sm:text-[18px] leading-[115%] text-[#3C3C3C]">
-                                    {item.description}
-                                </p>
-                            </div>
+                                key={`node-${item.year || idx}`}
+                                className="relative z-10 h-6 w-6 rounded-full border-[4.5px] border-[#ED964B] bg-[#F5F5F5] shadow-sm"
+                            />
                         ))}
                     </div>
 
-                    {/* Visi & Misi */}
-                    <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
-                        <div className="jian-orange-banner lg:col-span-4 rounded-[30px] p-8 text-[#F5F5F5] shadow-md">
-                            <h3 className="font-figtree text-3xl sm:text-[42px] font-bold">
-                                Visi Kami
-                            </h3>
-                            <p className="font-figtree mt-4 text-lg sm:text-2xl font-bold leading-snug">
-                                &ldquo;{vision}&rdquo;
-                            </p>
-                        </div>
+                    {/* 2 Kartu Milestone Oranye */}
+                    <div className="mt-10 grid grid-cols-1 gap-8 lg:mt-8 lg:grid-cols-2 lg:gap-[63px]">
+                        {milestoneList.map((item, idx) => (
+                            <article
+                                key={item.year || idx}
+                                className="jian-btn-gradient flex flex-col gap-6 rounded-[11.82px] p-6 text-white shadow-[0_6px_18px_rgba(225,86,22,0.22)] sm:flex-row sm:items-center sm:p-7"
+                            >
+                                <div className="h-[220px] w-full shrink-0 overflow-hidden rounded-[12px] bg-white/15 sm:h-[266px] sm:w-[178px]">
+                                    <img
+                                        src={item.image || '/images/hero-workshop.jpg'}
+                                        alt={`${item.year} — ${item.location}`}
+                                        loading="lazy"
+                                        className="h-full w-full object-cover"
+                                    />
+                                </div>
 
-                        <div className="jian-glass-card lg:col-span-8 rounded-[30px] p-8">
-                            <h3 className="font-figtree text-3xl sm:text-[42px] font-bold text-[#3C3C3C]">
-                                Misi Kami
-                            </h3>
-                            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                                {missions.map((mission, idx) => (
-                                    <div
-                                        key={mission.id}
-                                        className="rounded-[12px] bg-white/70 p-4 shadow-2xs"
-                                    >
-                                        <span className="font-anton text-2xl text-[#E15616]">
-                                            0{idx + 1}
-                                        </span>
-                                        <h4 className="font-figtree mt-1 text-base font-bold text-[#3C3C3C]">
-                                            {mission.title}
-                                        </h4>
-                                        <p className="font-spectral mt-1.5 text-justify text-sm sm:text-base leading-[115%] text-[#3C3C3C]">
-                                            {mission.description}
-                                        </p>
+                                <div className="min-w-0 flex-1">
+                                    <div className="font-figtree text-[28px] font-bold leading-tight text-[#F5F5F5] sm:text-[29.124px]">
+                                        {item.year}
                                     </div>
-                                ))}
-                            </div>
-                        </div>
+                                    <div className="mt-1 font-figtree text-[18px] font-bold leading-snug text-[#F5F5F5]">
+                                        {item.location}
+                                    </div>
+                                    <p className="mt-3 text-justify font-spectral text-[17px] leading-[1.4] text-[#F5F5F5]/95 sm:text-[18px]">
+                                        {item.description}
+                                    </p>
+                                </div>
+                            </article>
+                        ))}
                     </div>
+                </section>
 
-                    {/* 4 Kategori Produk Resmi (A, B, C, D) */}
-                    <div className="mt-12">
-                        <div className="flex items-center gap-2.5 mb-6">
-                            <Layers className="h-6 w-6 text-[#E15616]" />
-                            <h3 className="font-figtree text-2xl sm:text-3xl font-bold text-[#3C3C3C]">
-                                4 Kategori Utama Peralatan Industri Kayu
+                {/* 3. VISI DAN MISI */}
+                <section className="relative z-10 mx-auto max-w-[1440px] px-6 py-12 sm:px-10 lg:px-[75px] lg:py-16">
+                    <SectionHeading title="Visi dan Misi" align="center" />
+
+                    <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
+                        {/* Visi Kami */}
+                        <div className="jian-glass-card flex flex-col rounded-[30px] p-8 sm:p-10 lg:col-span-4">
+                            <h3 className="text-center font-figtree text-[34px] font-bold leading-tight text-[#3C3C3C] sm:text-[47.116px]">
+                                Visi <span className="text-[#E15616]">Kami</span>
                             </h3>
-                        </div>
-
-                        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                            {categories.map((cat) => (
-                                <div
-                                    key={cat.code}
-                                    className="jian-glass-card rounded-[24px] p-6"
+                            <div className="my-auto py-8">
+                                <svg
+                                    aria-hidden="true"
+                                    viewBox="0 0 36 28"
+                                    className="mb-3 h-6 w-8 text-[#E15616]"
+                                    fill="currentColor"
                                 >
-                                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#E15616] font-anton text-2xl text-white">
-                                        {cat.code}
-                                    </span>
-                                    <h4 className="font-figtree mt-3 text-lg font-bold text-[#3C3C3C]">
-                                        {cat.name}
-                                    </h4>
-                                    <ul className="mt-3 space-y-1.5 font-spectral text-sm sm:text-base text-[#3C3C3C]">
-                                        {cat.items.map((sub) => (
-                                            <li key={sub} className="flex items-start gap-2">
-                                                <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#E15616] shrink-0" />
-                                                <span>{sub}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            ))}
+                                    <path d="M2 26L7.5 2H16L10.5 26H2ZM19 26L24.5 2H33L27.5 26H19Z" />
+                                </svg>
+                                <p className="text-center font-figtree text-[19px] font-bold leading-[1.45] text-[#3C3C3C] sm:text-[21px]">
+                                    {visionText}
+                                </p>
+                            </div>
+                        </div>
+
+                        {/* Misi Kami */}
+                        <div className="jian-glass-card rounded-[30px] p-8 sm:p-10 lg:col-span-8">
+                            <h3 className="text-center font-figtree text-[34px] font-bold leading-tight text-[#3C3C3C] sm:text-[47.116px]">
+                                Misi <span className="text-[#E15616]">Kami</span>
+                            </h3>
+
+                            <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                                {missionList.map((mission) => {
+                                    const words = String(mission.title || '').trim().split(/\s+/);
+                                    const lastWord = words.length > 1 ? words.pop() : '';
+                                    const prefixTitle = words.join(' ');
+
+                                    return (
+                                        <div
+                                            key={mission.id || mission.title}
+                                            className="jian-glass-card rounded-[12px] p-5"
+                                        >
+                                            <h4 className="font-figtree text-[18px] font-bold leading-snug text-[#3C3C3C]">
+                                                {prefixTitle}{' '}
+                                                {lastWord && (
+                                                    <span className="text-[#E15616]">{lastWord}</span>
+                                                )}
+                                            </h4>
+                                            <p className="mt-2 font-spectral text-[16px] leading-[1.4] text-[#3C3C3C]/90 sm:text-[17px]">
+                                                {mission.description}
+                                            </p>
+                                        </div>
+                                    );
+                                })}
+                            </div>
                         </div>
                     </div>
+                </section>
 
-                    {/* Mitra Produsen & Jaringan Cabang */}
-                    <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
-                        <div className="jian-glass-card lg:col-span-6 rounded-[30px] p-7 sm:p-8 space-y-5">
-                            <div>
-                                <h3 className="font-figtree text-xl font-bold text-[#3C3C3C]">
-                                    Mitra Produsen Resmi
-                                </h3>
-                                <div className="mt-3 flex flex-wrap gap-2">
-                                    {partnerBrands.map((brand) => (
-                                        <span
-                                            key={brand}
-                                            className="rounded-lg border border-[#E15616]/25 bg-white/80 px-3 py-1.5 font-figtree text-xs font-bold tracking-wider text-[#3C3C3C]"
+                {/* 4. TIM KAMI */}
+                <section className="relative z-10 mx-auto max-w-[1440px] px-6 py-16 sm:px-10 lg:px-[75px] lg:py-20">
+                    <SectionHeading title="Tim Kami" align="center" />
+
+                    <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                        {teamList.map((member, idx) => (
+                            <article
+                                key={`${member.name}-${idx}`}
+                                className="jian-glass-card overflow-hidden rounded-[15px] pb-5 transition-transform duration-300 hover:-translate-y-1"
+                            >
+                                <div className="h-[198px] w-full overflow-hidden rounded-t-[15px] bg-[#E5E5E5]">
+                                    <img
+                                        src={member.image || '/images/hero-workshop.jpg'}
+                                        alt={member.name}
+                                        loading="lazy"
+                                        className="h-full w-full object-cover"
+                                    />
+                                </div>
+                                <div className="px-4 pt-4 text-center">
+                                    <h3 className="font-figtree text-[24px] font-bold leading-snug text-[#E15616] xl:text-[29.124px]">
+                                        {member.name}
+                                    </h3>
+                                    <p className="mt-1 font-figtree text-[17px] font-bold text-[#3C3C3C] sm:text-[18px]">
+                                        {member.role}
+                                    </p>
+                                </div>
+                            </article>
+                        ))}
+                    </div>
+                </section>
+
+                {/* 5. SERTIFIKASI & LEGALITAS | ALAMAT KANTOR */}
+                <section className="relative z-10 mx-auto max-w-[1440px] px-6 py-16 sm:px-10 lg:px-[75px] lg:py-20">
+                    <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-0">
+                        {/* Kiri: Sertifikasi dan Legalitas */}
+                        <div className="lg:col-span-7 lg:pr-10">
+                            <h2 className="text-center font-figtree text-[34px] font-bold leading-tight text-[#3C3C3C] sm:text-[42px] xl:text-[47.116px]">
+                                Sertifikasi dan Legalitas
+                            </h2>
+
+                            <div className="jian-glass-card mt-8 rounded-[30px] p-6 sm:p-8">
+                                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                                    {certList.map((cert, idx) => (
+                                        <div
+                                            key={`${cert.title}-${idx}`}
+                                            className="flex min-h-[126px] flex-col items-center justify-center rounded-[21px] bg-[#F5F5F5] px-5 py-6 text-center shadow-[0_12px_28px_rgba(0,0,0,0.08)]"
                                         >
-                                            {brand}
-                                        </span>
+                                            <span className="font-figtree text-[17px] font-bold text-[#E15616]">
+                                                {cert.title}
+                                            </span>
+                                            <span className="mt-1.5 font-spectral text-[15px] leading-snug text-[#3C3C3C]/85">
+                                                {cert.subtitle}
+                                            </span>
+                                        </div>
                                     ))}
                                 </div>
                             </div>
-
-                            <div className="border-t border-black/10 pt-5">
-                                <h4 className="font-figtree text-base font-bold text-[#3C3C3C]">
-                                    Semboyan Kerja Kami
-                                </h4>
-                                <ul className="mt-3 space-y-2">
-                                    {slogans.map((slogan) => (
-                                        <li
-                                            key={slogan}
-                                            className="flex items-center gap-2.5 font-spectral text-base text-[#3C3C3C]"
-                                        >
-                                            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#E15616]" />
-                                            <span>{slogan}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
                         </div>
 
-                        <div className="jian-glass-card lg:col-span-6 rounded-[30px] p-7 sm:p-8 space-y-4">
-                            <div className="flex items-center gap-2">
-                                <Globe2 className="h-5 w-5 text-[#E15616]" />
-                                <h3 className="font-figtree text-xl font-bold text-[#3C3C3C]">
-                                    Jaringan Grup & Alamat Resmi
-                                </h3>
-                            </div>
+                        {/* Kanan: Alamat Kantor (dengan pembatas vertikal oranye Figma) */}
+                        <div className="lg:col-span-5 lg:border-l-[3px] lg:border-[#ED964B] lg:pl-10">
+                            <h2 className="text-center font-figtree text-[34px] font-bold leading-tight text-[#3C3C3C] sm:text-[42px] xl:text-[47.116px]">
+                                Alamat Kantor
+                            </h2>
 
-                            <div className="space-y-3">
-                                {branches.map((branch) => (
-                                    <div
-                                        key={branch.country}
-                                        className="rounded-xl bg-white/75 p-4 space-y-1"
+                            <div className="jian-glass-card mt-8 flex flex-col items-center rounded-[30px] p-6 text-center sm:p-8">
+                                <BrandLogo className="h-[69px] w-auto" />
+
+                                <h3 className="mt-5 font-figtree text-[24px] font-bold leading-snug text-[#3C3C3C] sm:text-[29.124px]">
+                                    PT Jian Machinery Indonesia
+                                </h3>
+
+                                <p className="mt-3 max-w-[420px] font-spectral text-[17px] leading-[1.45] text-[#3C3C3C] sm:text-[18px]">
+                                    {COMPANY_INFO.address}
+                                </p>
+
+                                <div className="mt-6 w-full overflow-hidden rounded-[8px] border border-black/10 bg-[#EAEAEA] shadow-inner">
+                                    <iframe
+                                        title={`Lokasi Google Maps ${COMPANY_INFO.name}`}
+                                        src={COMPANY_INFO.googleMapsEmbedUrl}
+                                        className="h-[228px] w-full border-0"
+                                        loading="lazy"
+                                        referrerPolicy="no-referrer-when-downgrade"
+                                        allowFullScreen
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                {/* 6. FASILITAS | DOKUMENTASI KEGIATAN */}
+                <section className="relative z-10 mx-auto max-w-[1440px] px-6 pb-24 pt-12 sm:px-10 lg:px-[75px] lg:pb-32">
+                    <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-10">
+                        {/* Kiri: Fasilitas */}
+                        <div className="lg:col-span-5">
+                            <h2 className="text-center font-figtree text-[34px] font-bold leading-tight text-[#3C3C3C] sm:text-[42px] xl:text-[47.116px]">
+                                Fasilitas
+                            </h2>
+
+                            <div className="jian-glass-card mt-8 space-y-6 rounded-[30px] p-6 sm:p-8">
+                                {facilityList.map((facility, idx) => (
+                                    <article
+                                        key={`${facility.title}-${idx}`}
+                                        className="overflow-hidden rounded-[19.38px] bg-white pb-4 shadow-[0_14px_30px_rgba(0,0,0,0.08)]"
                                     >
-                                        <p className="font-figtree text-xs font-bold uppercase tracking-wider text-[#E15616]">
-                                            {branch.country}
-                                        </p>
-                                        <p className="font-figtree text-sm font-bold text-[#3C3C3C]">
-                                            {branch.company}
-                                        </p>
-                                        <p className="font-spectral text-sm text-[#3C3C3C] flex items-start gap-1.5">
-                                            <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#E15616]" />
-                                            <span>{branch.address}</span>
-                                        </p>
-                                        {branch.country === 'Indonesia' && (
-                                            <a
-                                                href={COMPANY_INFO.googleMapsUrl}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="inline-block font-figtree text-xs font-bold text-[#E15616] hover:underline"
-                                            >
-                                                Lihat Lokasi di Google Maps &rarr;
-                                            </a>
-                                        )}
-                                        <p className="font-spectral text-xs text-[#666666] flex flex-wrap items-center gap-3 pt-0.5">
-                                            <span className="inline-flex items-center gap-1">
-                                                <Phone className="h-3 w-3 text-[#E15616]" />
-                                                {branch.phone}
-                                            </span>
-                                            <span className="inline-flex items-center gap-1">
-                                                <Mail className="h-3 w-3 text-[#E15616]" />
-                                                {branch.email}
-                                            </span>
-                                        </p>
-                                    </div>
+                                        <div className="h-[220px] w-full overflow-hidden sm:h-[260px]">
+                                            <img
+                                                src={facility.image || '/images/factory-jian.jpg'}
+                                                alt={facility.title}
+                                                loading="lazy"
+                                                className="h-full w-full object-cover"
+                                            />
+                                        </div>
+                                        <h3 className="mt-4 text-center font-figtree text-[18px] font-bold text-[#3C3C3C]">
+                                            {facility.title}
+                                        </h3>
+                                    </article>
                                 ))}
                             </div>
                         </div>
-                    </div>
-                </div>
-            </section>
 
-            <QuickCtaStrip
-                title="Ingin Berkunjung ke Showroom Semarang?"
-                subtitle="Jadwalkan kunjungan ke kantor kami di Genuk, Semarang atau konsultasikan langsung kebutuhan mesin workshop Anda."
-                whatsappText="Halo PT JIAN MACHINERY INDONESIA, saya ingin membuat janji kunjungan showroom atau konsultasi mesin."
-            />
+                        {/* Kanan: Dokumentasi Kegiatan */}
+                        <div className="lg:col-span-7">
+                            <h2 className="text-center font-figtree text-[34px] font-bold leading-tight text-[#3C3C3C] sm:text-[42px] xl:text-[47.116px]">
+                                Dokumentasi Kegiatan
+                            </h2>
+
+                            <div className="jian-glass-card mt-8 rounded-[30px] p-6 sm:p-8">
+                                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3">
+                                    {activityList.map((activity, idx) => (
+                                        <article
+                                            key={`${activity.title}-${idx}`}
+                                            className="overflow-hidden rounded-[9.7px] bg-white pb-3 shadow-[0_8px_18px_rgba(0,0,0,0.07)] transition-transform duration-200 hover:-translate-y-0.5"
+                                        >
+                                            <div className="h-[140px] w-full overflow-hidden">
+                                                <img
+                                                    src={activity.image || '/images/hero-workshop.jpg'}
+                                                    alt={activity.title}
+                                                    loading="lazy"
+                                                    className="h-full w-full object-cover"
+                                                />
+                                            </div>
+                                            <p className="mt-2.5 px-2.5 text-center font-spectral text-[14.5px] leading-snug text-[#3C3C3C]">
+                                                {activity.title}
+                                            </p>
+                                        </article>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
         </MainLayout>
     );
 }

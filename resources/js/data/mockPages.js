@@ -67,10 +67,10 @@ export const HOME_MOCK_PROPS = {
         items: [
             {
                 id: 'mh3248x120t',
-                name: 'MH3248×120T Hot Press',
+                name: 'MH3248x120T Hot Press',
                 description:
-                    'Mesin press panas hidrolik 3 lapis bertekanan 120T (pelat 2500×1300 mm, 8 silinder terintegrasi anti-bocor) untuk laminasi pintu kayu & veneer.',
-                image: '/images/product-hot-press.jpg',
+                    'Mesin press panas hidrolik 3 lapis bertekanan 120T (pelat 2500×1300 mm, daya pemanas 54 kW) untuk laminasi pintu kayu & veneer.',
+                image: '/images/produk/mh3248x120t.jpg',
                 ctaLabel: 'Lihat Detail',
             },
             {
@@ -78,23 +78,23 @@ export const HOME_MOCK_PROPS = {
                 name: 'JN870D Saw Grinder',
                 description:
                     'Mesin asah mata gergaji otomatis dengan panel kontrol layar sentuh digital untuk menjaga ketajaman serta presisi potongan pisau produksi.',
-                image: '/images/product-saw-grinder.jpg',
+                image: '/images/produk/asah-gergaji.jpg',
                 ctaLabel: 'Lihat Detail',
             },
             {
                 id: '069-ht7-t8',
                 name: 'HT7-T8 Pembuka CNC 12 Alat',
                 description:
-                    'Mesin nesting CNC 12 alat otomatis (area kerja 2480×1240 mm, vacuum pump 7.5 kW) untuk pemotongan panel furniture sekali proses yang presisi.',
-                image: '/images/cnc-machine.jpg',
+                    'Mesin nesting CNC 12 alat otomatis (area kerja 2480×1240 mm, vacuum pump 7.5 kW) untuk pemotongan panel furniture sekali proses.',
+                image: '/images/produk/069.jpg',
                 ctaLabel: 'Lihat Detail',
             },
             {
                 id: '077-kl-468j',
                 name: 'KL-468J Pita Tepi Otomatis',
                 description:
-                    'Automatic Edge Banding berkecepatan 17–25 m/menit dengan pisau pre-milling berlian 35 mm untuk hasil pengeleman dan pemotongan tepi panel yang rapi.',
-                image: '/images/edge-banding.jpg',
+                    'Automatic Edge Banding berkecepatan 17–25 m/menit (ketebalan pita 0.4–3 mm) untuk hasil pengeleman dan pemotongan tepi panel yang rapi.',
+                image: '/images/produk/077.jpg',
                 ctaLabel: 'Lihat Detail',
             },
         ],
@@ -247,112 +247,246 @@ export const HOME_MOCK_PROPS = {
 };
 
 export const SERVICES_MOCK_PROPS = {
-    hero: {
-        badge: 'PENDUKUNG INDUSTRI KAYU PENYEDIA LAYANAN TERPADU',
-        title: 'Layanan Terpadu untuk Keberlanjutan Produksi Anda',
-        subtitle:
-            'Menanggapi kebutuhan pelanggan dengan cepat dan penuh dedikasi. Kami mendampingi industri perkayuan Anda mulai dari perencanaan pra-penjualan seluruh pabrik, jaminan kualitas, hingga layanan purna jual jangka panjang.',
-    },
-    pillars: [
+    pageTitle: 'LAYANAN KAMI',
+    quickCards: [
         {
-            number: '01',
-            title: 'Perencanaan Pra-Penjualan Seluruh Pabrik',
-            description:
-                'Berdasarkan produk berkualitas tinggi dan alur produksi di lokasi Anda, tim kami merancang solusi tata letak dan pemilihan mesin yang paling sesuai kebutuhan.',
+            id: 'layanan-purna-jual',
+            title: 'Layanan Purna Jual',
+            image: '/images/factory-jian.jpg',
+            ctaLabel: 'Lihat Detail',
         },
         {
-            number: '02',
-            title: 'Jaminan Kualitas Penjualan',
-            description:
-                'Memproduksi dan menghadirkan unit mesin sesuai standar industrialisasi, pemeriksaan mutu ketat, serta pembaruan teknologi yang stabil dan aman.',
+            id: 'suku-cadang',
+            title: 'Suku Cadang',
+            image: '/images/produk/asah-gergaji.jpg',
+            ctaLabel: 'Lihat Detail',
         },
         {
-            number: '03',
-            title: 'Layanan Perhatian Purna Penjualan',
-            description:
-                'Mulai dari bimbingan teknis, debugging peralatan, perbaikan kerusakan, hingga pelacakan berkala demi menjamin kelancaran produksi Anda.',
-        },
-    ],
-    services: [
-        {
-            id: 'konsultasi-kustom',
-            number: '01',
-            title: 'Konsultasi & Perencanaan Tata Letak Pabrik',
-            description:
-                'Analisis kebutuhan material, alur kerja workshop, dan anggaran investasi untuk merekomendasikan kombinasi mesin yang paling tepat sasaran.',
-            highlights: ['Audit kebutuhan workshop', 'Rekomendasi ROI & kapasitas', 'Penyesuaian area kerja & spindle'],
+            id: 'pelatihan',
+            title: 'Pelatihan',
+            image: '/images/hero-workshop.jpg',
+            ctaLabel: 'Lihat Detail',
         },
         {
-            id: 'instalasi-kalibrasi',
-            number: '02',
-            title: 'Pengiriman, Instalasi & Kalibrasi Presisi',
-            description:
-                'Pengiriman unit yang aman hingga ke lokasi workshop Anda, dilanjutkan dengan perakitan, debugging, dan kalibrasi presisi oleh tim teknisi berpengalaman.',
-            highlights: ['Instalasi langsung di lokasi', 'Uji akurasi & leveling mesin', 'Checklist standar keselamatan'],
-        },
-        {
-            id: 'pelatihan-operator',
-            number: '03',
-            title: 'Edukasi & Pelatihan Operator Komprehensif',
-            description:
-                'Transfer pengetahuan langsung kepada tim operator Anda meliputi pengoperasian kontroler, alur file desain ke mesin, serta prosedur perawatan harian.',
-            highlights: ['Pelatihan software & pengoperasian', 'Simulasi produksi nyata', 'Panduan perawatan berkala'],
-        },
-        {
-            id: 'garansi-after-sales',
-            number: '04',
-            title: 'Layanan Purna Jual Bergaransi & Responsif',
-            description:
-                'Dukungan teknis cepat via konsultasi jarak jauh maupun kunjungan teknisi ke lokasi guna meminimalkan gangguan pada jadwal produksi Anda.',
-            highlights: ['Garansi resmi unit mesin', 'Dukungan troubleshooting cepat', 'Jadwal maintenance berkala'],
-        },
-        {
-            id: 'spare-parts',
-            number: '05',
-            title: 'Penyediaan Suku Cadang (Kategori D) Lengkap',
-            description:
-                'Stok komponen vital seperti mesin asah pisau, motor spindle, konveyor, sistem pengisap debu, mata pisau CNC, dan rel presisi tersedia untuk pengiriman cepat.',
-            highlights: ['Komponen orisinal & bergaransi', 'Stok tersedia di gudang Semarang', 'Pengiriman cepat ke seluruh Indonesia'],
-        },
-        {
-            id: 'upgrade-digitalisasi',
-            number: '06',
-            title: 'Kemitraan Merek Industri Kayu Terkemuka',
-            description:
-                'Bekerja sama dengan 10+ produsen mesin woodworking ternama (SUBS, SUNMAC, JUNRAN, HUAWEI, HONFENG, BAOYING, dll.) untuk menjamin teknologi mutakhir.',
-            highlights: ['Peralatan kayu solid & panel', 'Lini amplas & pengecatan otomatis', 'Pendampingan ekspansi lini mesin'],
+            id: 'kustomisasi',
+            title: 'Kustomisasi',
+            image: '/images/produk/069.jpg',
+            ctaLabel: 'Lihat Detail',
         },
     ],
-    workflow: HOME_MOCK_PROPS.workflow,
+    sections: [
+        {
+            id: 'layanan-purna-jual',
+            title: 'Layanan Purna Jual',
+            caption: '01 / Layanan Purna Jual',
+            image: '/images/factory-jian.jpg',
+            ctaLabel: 'Jadwalkan Kunjungan Teknisi',
+            whatsappText:
+                'Halo PT JIAN MACHINERY INDONESIA, saya ingin menjadwalkan kunjungan teknisi / layanan purna jual.',
+            subCards: [
+                {
+                    title: 'Waktu Tanggap',
+                    description:
+                        'Tim teknis kami merespons laporan kendala mesin secara cepat melalui konsultasi jarak jauh (telepon/video) untuk diagnosa awal sebelum penanganan lapangan.',
+                },
+                {
+                    title: 'Jadwal Kunjungan Teknisi',
+                    description:
+                        'Penjadwalan teknisi berpengalaman langsung ke workshop Anda untuk perbaikan, kalibrasi ulang sumbu, maupun perawatan berkala mesin CNC.',
+                },
+                {
+                    title: 'Cakupan Wilayah',
+                    description:
+                        'Melayani area Semarang, Jawa Tengah, seluruh Pulau Jawa, hingga pengiriman teknisi ke luar pulau sesuai jadwal kerja sama.',
+                    linkLabel: 'Lihat Zona',
+                },
+            ],
+            tableTitle: 'Cakupan Wilayah Layanan Teknisi',
+            tableHeaders: ['ZONA WILAYAH', 'ESTIMASI WAKTU TIBA', 'CAKUPAN AREA UTAMA'],
+            tableRows: [
+                ['Zona 1 — Jawa Tengah & DIY', '1 × 24 Jam (Hari Kerja)', 'Semarang, Demak, Jepara, Kudus, Solo, Yogyakarta'],
+                ['Zona 2 — Jawa Barat & Jawa Timur', '1 – 2 Hari Kerja', 'Jabodetabek, Bandung, Cirebon, Surabaya, Pasuruan, Malang'],
+                ['Zona 3 — Luar Pulau Jawa', '2 – 4 Hari Kerja (Terjadwal)', 'Sumatera, Kalimantan, Sulawesi, Bali & Kawasan Industri'],
+            ],
+        },
+        {
+            id: 'suku-cadang',
+            title: 'Suku Cadang',
+            caption: '02 / Suku Cadang',
+            image: '/images/produk/asah-gergaji.jpg',
+            ctaLabel: 'Pesan Suku Cadang',
+            whatsappText:
+                'Halo PT JIAN MACHINERY INDONESIA, saya ingin memesan suku cadang (spare parts) mesin kayu.',
+            subCards: [
+                {
+                    title: 'Daftar Suku Cadang Umum',
+                    description:
+                        'Tersedia komponen vital mulai dari spindle motor, inverter, driver servo, mata pisau router, sabuk konveyor, hingga vacuum pump & dust collector.',
+                    linkLabel: 'Lihat Daftar',
+                },
+                {
+                    title: 'Cara Pemesanan',
+                    description:
+                        'Kirimkan foto komponen atau tipe model mesin Anda kepada tim kami agar kecocokan part dipastikan 100% sebelum pengiriman.',
+                },
+                {
+                    title: 'Estimasi Ketersediaan',
+                    description:
+                        'Komponen fast-moving tersedia ready stock di gudang Semarang untuk pengiriman hari yang sama.',
+                },
+            ],
+            tableTitle: 'Daftar Suku Cadang Umum',
+            tableHeaders: ['KOMPONEN SUKU CADANG', 'STATUS KESEDIAAN', 'ESTIMASI PENGIRIMAN'],
+            tableRows: [
+                ['Spindle Motor, Inverter & Driver Servo', 'Ready Stock (Gudang Semarang)', '1 – 2 Hari Kerja'],
+                ['Mata Pisau CNC, Collet, Sabuk & Sensor Limit', 'Ready Stock Lengkap', 'Hari yang Sama / Ekspedisi Kilat'],
+                ['Vacuum Pump, Rel Linier & Sistem Pengisap Debu', 'Ready Stock / Indent Terjadwal', '1 – 3 Hari Kerja'],
+            ],
+            orderSteps: [
+                {
+                    title: 'Cara Pemesanan 1',
+                    description:
+                        'Hubungi tim kami via WhatsApp dengan menyebutkan model mesin serta foto bagian komponen yang dibutuhkan.',
+                },
+                {
+                    title: 'Cara Pemesanan 2',
+                    description:
+                        'Teknisi memverifikasi kecocokan kode part, ketersediaan stok gudang Semarang, dan estimasi ongkos kirim.',
+                },
+                {
+                    title: 'Cara Pemesanan 3',
+                    description:
+                        'Setelah konfirmasi pembayaran, suku cadang segera dikemas aman dan dikirim disertai panduan pemasangan.',
+                },
+            ],
+        },
+        {
+            id: 'pelatihan',
+            title: 'Pelatihan',
+            caption: '03 / Pelatihan',
+            image: '/images/hero-workshop.jpg',
+            ctaLabel: 'Jadwalkan Pelatihan Operator',
+            whatsappText:
+                'Halo PT JIAN MACHINERY INDONESIA, saya ingin menjadwalkan pelatihan operator mesin CNC kayu.',
+            subCards: [
+                {
+                    title: 'Materi Operasional & Perawatan',
+                    description:
+                        'Mencakup pengenalan kontroler mesin, alur file desain CAD/CAM ke G-Code, penyetelan pisau, serta perawatan harian mesin.',
+                    linkLabel: 'Lihat Materi',
+                },
+                {
+                    title: 'Durasi Pelatihan',
+                    description:
+                        'Program intensif terstruktur selama 2 hingga 5 hari kerja menyesuaikan kompleksitas unit mesin dan kesiapan operator di lapangan.',
+                },
+                {
+                    title: 'Lokasi Pelaksanaan',
+                    description:
+                        'Dapat dilaksanakan langsung di workshop pelanggan bersamaan dengan instalasi unit maupun di showroom Semarang.',
+                },
+            ],
+            tableTitle: 'Rincian Materi Operasional, Durasi & Lokasi Pelaksanaan',
+            tableHeaders: ['MODUL PELATIHAN', 'DURASI', 'LOKASI & FOKUS PRAKTIK'],
+            tableRows: [
+                ['Pengenalan Mesin, Keselamatan & Kalibrasi Nol', 'Hari 1 (6 Jam)', 'Workshop Pelanggan — Setup & Uji Axis'],
+                ['Desain CAD/CAM, Nesting & Simulasi Potong', 'Hari 2 – 3', 'Workshop / Showroom — Praktik Produksi Nyata'],
+                ['Perawatan Harian, Pengasahan & Troubleshooting', 'Hari 4 – 5', 'Workshop Pelanggan — Checklist Mandiri Operator'],
+            ],
+        },
+        {
+            id: 'kustomisasi',
+            title: 'Kustomisasi',
+            caption: '04 / Kustomisasi',
+            image: '/images/produk/069.jpg',
+            ctaLabel: 'Konsultasi Kustomisasi Mesin',
+            whatsappText:
+                'Halo PT JIAN MACHINERY INDONESIA, saya ingin berkonsultasi mengenai kustomisasi spesifikasi mesin.',
+            subCards: [
+                {
+                    title: 'Alur Konsultasi Kebutuhan',
+                    description:
+                        'Pemetaan jenis material kayu solid atau panel, dimensi benda kerja, serta alur tata letak pabrik untuk menentukan spesifikasi paling efisien.',
+                    linkLabel: 'Lihat Alur',
+                },
+                {
+                    title: 'Anggaran',
+                    description:
+                        'Penyesuaian konfigurasi komponen (spindle, Auto Tool Changer, sistem bongkar muat) agar investasi seimbang dengan ROI usaha Anda.',
+                },
+                {
+                    title: 'Target Produksi',
+                    description:
+                        'Perhitungan kapasitas output harian (unit/lembar per shift) agar lini mesin mampu mengejar target pesanan UMKM hingga pabrik ekspor.',
+                },
+            ],
+            tableTitle: 'Alur Konsultasi Kebutuhan, Anggaran & Target Produksi',
+            tableHeaders: ['TAHAP KONSULTASI', 'PARAMETER YANG DIBAHAS', 'HASIL UNTUK PELANGGAN'],
+            tableRows: [
+                ['1. Audit Material & Ruang', 'Jenis kayu/MDF, dimensi maksimum, daya listrik workshop', 'Rekomendasi tipe rangka & ukuran meja kerja'],
+                ['2. Penyesuaian Anggaran', 'Opsi manual, semi-otomatis, hingga ATC & Auto Loading', 'Penawaran konfigurasi mesin paling efisien'],
+                ['3. Proyeksi Output Produksi', 'Target kapasitas per hari, jumlah operator & layout pabrik', 'Rencana lini mesin siap ekspansi'],
+            ],
+        },
+    ],
 };
 
 export const ABOUT_MOCK_PROPS = {
     hero: {
-        badge: 'PROFIL PERUSAHAAN • JIAN 吉安',
-        title: 'Pendukung Industri Kayu Penyedia Layanan Terpadu',
-        subtitle:
-            'Didukung grup manufaktur Dongguan Jiyian Machinery Technology Co., LTD, PT JIAN MACHINERY INDONESIA hadir di Semarang untuk melayani pasar perkayuan Indonesia dengan mesin kayu solid, panel CNC, peralatan umum, serta suku cadang lengkap.',
+        title: 'TENTANG KAMI',
+        description:
+            'Didukung grup manufaktur Dongguan Jiyian Machinery Technology Co., LTD sejak 2006, PT JIAN MACHINERY INDONESIA hadir di Semarang untuk menjembatani pelaku UMKM hingga industri manufaktur kayu skala besar dengan mesin CNC yang presisi, handal, dan efisien serta layanan purna jual terpercaya.',
+        image: '/images/factory-jian.jpg',
     },
     milestones: [
         {
             year: '2006',
-            location: 'Dongguan, Tiongkok',
-            title: 'Dongguan Jiyian Machinery Technology Co., LTD',
+            location: 'Tiongkok',
+            image: '/images/hero-workshop.jpg',
             description:
-                'Mengkhususkan diri dalam penjualan dan layanan mesin serta peralatan pertukangan kayu, bermitra dengan produsen terkemuka dalam dan luar negeri untuk menghadirkan teknologi canggih dan performa optimal.',
+                'Dongguan Jiyian Machinery Technology Co., LTD berdiri di Guangdong dengan fokus penjualan dan rekayasa mesin pertukangan kayu, bermitra dengan produsen ternama untuk menghadirkan peralatan kayu solid, panel, dan suku cadang berkualitas tinggi.',
         },
         {
             year: '2023',
             location: 'Semarang, Indonesia',
-            title: 'PT Jian Machinery Indonesia',
+            image: '/images/factory-jian.jpg',
             description:
-                'Beroperasi resmi di Kecamatan Genuk, Kota Semarang dengan jaringan dukungan grup internasional (Tiongkok, Vietnam, Indonesia) untuk melayani pelaku UMKM hingga manufaktur mebel skala besar.',
+                'PT JIAN MACHINERY INDONESIA resmi beroperasi di Kecamatan Genuk, Kota Semarang, membawa layanan terpadu mulai dari perencanaan layout pabrik, penyediaan mesin CNC kayu, pelatihan operator, hingga stok suku cadang lokal.',
         },
     ],
-    categories: COMPANY_INFO.productCategories,
-    partnerBrands: COMPANY_INFO.partnerBrands,
-    branches: COMPANY_INFO.branches,
-    slogans: COMPANY_INFO.slogans,
     vision: COMPANY_INFO.vision,
     missions: COMPANY_INFO.missions,
+    team: [
+        { name: 'Manajemen Utama', role: 'Direksi & Strategi Bisnis', image: '/images/factory-jian.jpg' },
+        { name: 'Konsultan Mesin Kayu', role: 'Perencanaan Layout Pabrik', image: '/images/hero-workshop.jpg' },
+        { name: 'Kepala Teknisi CNC', role: 'Instalasi & Kalibrasi Presisi', image: '/images/cnc-machine.jpg' },
+        { name: 'Tim Pelatihan Operator', role: 'Edukasi CAD/CAM & Produksi', image: '/images/hero-workshop.jpg' },
+        { name: 'Layanan Purna Jual', role: 'Dukungan Teknis & Garansi', image: '/images/factory-jian.jpg' },
+        { name: 'Divisi Suku Cadang', role: 'Gudang Spare Parts Semarang', image: '/images/produk/asah-gergaji.jpg' },
+        { name: 'Divisi Mesin Panel', role: 'CNC Nesting & Edge Banding', image: '/images/produk/069.jpg' },
+        { name: 'Logistik & Pengiriman', role: 'Distribusi Seluruh Indonesia', image: '/images/produk/077.jpg' },
+    ],
+    certifications: [
+        { title: 'Legalitas Resmi PT Indonesia', subtitle: 'Terdaftar & Beroperasi di Semarang' },
+        { title: 'Standar Mutu Pabrik', subtitle: 'Inspeksi Kualitas Sebelum Kirim' },
+        { title: 'Garansi Unit & Layanan', subtitle: 'Jaminan Purna Jual Resmi' },
+        { title: 'Mitra SUBS & SUNMAC', subtitle: 'Teknologi Kayu Solid & Pintu' },
+        { title: 'Mitra HUAWEI & JUNRAN', subtitle: 'CNC 5-Sumbu & Industri' },
+        { title: 'Mitra HONFENG & BAOYING', subtitle: 'Mesin Tenon & Milling Presisi' },
+    ],
+    facilities: [
+        { title: 'Kantor Utama', image: '/images/factory-jian.jpg' },
+        { title: 'Gudang & Logistik', image: '/images/hero-workshop.jpg' },
+    ],
+    activities: [
+        { title: 'Showroom Mesin Semarang', image: '/images/factory-jian.jpg' },
+        { title: 'Uji Kalibrasi CNC Router', image: '/images/cnc-machine.jpg' },
+        { title: 'Instalasi Edge Banding', image: '/images/edge-banding.jpg' },
+        { title: 'Pengujian Hot Press 120T', image: '/images/produk/mh3248x120t.jpg' },
+        { title: 'Pelatihan Operator Workshop', image: '/images/hero-workshop.jpg' },
+        { title: 'Pengasahan Pisau Presisi', image: '/images/produk/asah-gergaji.jpg' },
+        { title: 'Setup Mesin Nesting 12 Alat', image: '/images/produk/069.jpg' },
+        { title: 'Pengecekan Pita Tepi Otomatis', image: '/images/produk/077.jpg' },
+        { title: 'Konsultasi Mitra Industri', image: '/images/hero-workshop.jpg' },
+    ],
 };
