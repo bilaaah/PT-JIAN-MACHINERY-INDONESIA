@@ -38,11 +38,11 @@ export default function WorkflowSection({ data, ctaLabel, ctaHref }) {
                                         <IconComponent className="h-[30px] w-[30px]" />
                                     </div>
 
-                                    <h3 className="font-figtree mt-5 flex min-h-[64px] items-center justify-center text-xl lg:text-[24px] xl:text-[29.12px] font-bold leading-tight xl:leading-[35px] text-[#3C3C3C]">
+                                    <h3 className="font-figtree mt-5 flex min-h-[54px] items-center justify-center text-lg lg:text-[20px] xl:text-[22px] font-bold leading-snug text-[#3C3C3C]">
                                         {item.title}
                                     </h3>
 
-                                    <p className="font-spectral mt-1.5 text-base sm:text-[18px] leading-[105%] text-[#3C3C3C]">
+                                    <p className="font-spectral mt-1.5 text-[14.5px] sm:text-[15.5px] leading-[1.35] text-[#3C3C3C]/90">
                                         {item.description}
                                     </p>
                                 </div>

@@ -25,15 +25,15 @@ export default function CoreValuesSection({ data }) {
                                 }`}
                             >
                                 <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
-                                    <span className="font-anton text-[88px] sm:text-[116px] xl:text-[140px] leading-none text-[#3C3C3C] shrink-0 text-left sm:text-center sm:w-[144px]">
+                                    <span className="font-anton text-[84px] sm:text-[108px] xl:text-[128px] leading-none text-[#3C3C3C] shrink-0 text-left sm:text-center sm:w-[136px]">
                                         {item.number}
                                     </span>
 
                                     <div className="flex-1 space-y-1.5">
-                                        <h3 className="font-figtree text-2xl sm:text-[36px] xl:text-[47.12px] font-bold leading-tight xl:leading-[45px] text-[#3C3C3C]">
+                                        <h3 className="font-figtree text-2xl sm:text-[30px] xl:text-[34px] font-bold leading-tight text-[#3C3C3C]">
                                             {item.title}
                                         </h3>
-                                        <p className="font-spectral text-justify text-base sm:text-[18px] leading-[115%] text-[#3C3C3C]">
+                                        <p className="font-spectral text-left text-[15px] sm:text-[16px] leading-[1.45] text-[#3C3C3C]/90">
                                             {item.description}
                                         </p>
                                     </div>

@@ -34,23 +34,23 @@ export default function Footer() {
             />
 
             <div className="jian-glass-card relative mx-auto max-w-[1340px] rounded-[30px] px-6 py-8 sm:px-[60px] sm:pt-[34px] sm:pb-[20px]">
-                <div className="flex flex-col justify-between gap-10 lg:flex-row">
+                <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
                     {/* Kiri: Logo + Perusahaan + Alamat + Box Lokasi */}
-                    <div className="max-w-[381px] space-y-3">
-                        <BrandLogo className="h-[69px] w-auto" />
+                    <div className="w-full max-w-[400px] space-y-3">
+                        <BrandLogo className="h-[58px] w-auto" />
 
                         <div>
-                            <p className="font-figtree text-2xl sm:text-[29.12px] font-bold leading-[35px] text-[#3C3C3C]">
+                            <p className="font-figtree text-[20px] sm:text-[22px] font-bold leading-snug text-[#3C3C3C]">
                                 PT Jian Machinery Indonesia
                             </p>
-                            <p className="font-spectral mt-1 text-base sm:text-[18px] leading-[115%] text-[#3C3C3C]">
+                            <p className="font-spectral mt-1 text-[14px] sm:text-[15px] leading-[1.5] text-[#3C3C3C]/90">
                                 {COMPANY_INFO.address}
                             </p>
                         </div>
 
-                        {/* Google Maps Lokasi PT JIAN MACHINERY INDONESIA (380x228.6) */}
-                        <div className="w-full max-w-[380px] space-y-2">
-                            <div className="h-[228px] w-full overflow-hidden rounded-xl border border-black/10 bg-[#D9D9D9]/60 shadow-2xs">
+                        {/* Google Maps Lokasi PT JIAN MACHINERY INDONESIA */}
+                        <div className="w-full max-w-[380px] space-y-2 pt-1">
+                            <div className="h-[210px] w-full overflow-hidden rounded-xl border border-black/10 bg-[#D9D9D9]/60 shadow-2xs">
                                 <iframe
                                     title="Lokasi PT JIAN MACHINERY INDONESIA di Google Maps"
                                     src={COMPANY_INFO.googleMapsEmbedUrl}
@@ -72,15 +72,15 @@ export default function Footer() {
                         </div>
                     </div>
 
-                    {/* Kanan: Navigasi + Hubungi Kami + Sosmed (selaras pojok kanan bawah blok atas) */}
-                    <div className="flex flex-col justify-end gap-8 lg:items-end">
-                        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:gap-10">
+                    {/* Kanan: Navigasi + Hubungi Kami + Sosmed */}
+                    <div className="flex flex-col justify-end gap-7 lg:items-end">
+                        <div className="flex flex-col gap-8 sm:flex-row sm:gap-12 lg:gap-14">
                             {/* Kolom Navigasi */}
-                            <div className="space-y-4">
-                                <h3 className="font-figtree text-[18px] font-bold leading-[22px] text-[#3C3C3C]">
+                            <div className="space-y-3">
+                                <h3 className="font-figtree text-[16px] font-bold leading-snug text-[#3C3C3C]">
                                     Navigasi
                                 </h3>
-                                <ul className="space-y-2.5 font-spectral text-[18px] leading-[100%] text-[#3C3C3C]">
+                                <ul className="space-y-2 font-spectral text-[15px] leading-[1.4] text-[#3C3C3C]">
                                     <li>
                                         <Link href="/" className="hover:text-[#E15616] transition-colors">
                                             Beranda
@@ -118,26 +118,34 @@ export default function Footer() {
                                             Galeri
                                         </Link>
                                     </li>
+                                    <li>
+                                        <Link
+                                            href="/kontak"
+                                            className="hover:text-[#E15616] transition-colors"
+                                        >
+                                            Kontak
+                                        </Link>
+                                    </li>
                                 </ul>
                             </div>
 
                             {/* Kolom Hubungi Kami */}
-                            <div className="space-y-4 max-w-[280px]">
-                                <h3 className="font-figtree text-[18px] font-bold leading-[22px] text-[#3C3C3C]">
+                            <div className="space-y-3">
+                                <h3 className="font-figtree text-[16px] font-bold leading-snug text-[#3C3C3C]">
                                     Hubungi Kami
                                 </h3>
-                                <div className="space-y-3 font-spectral text-[18px] leading-[115%] text-[#3C3C3C]">
-                                    <p>
-                                        Email:{' '}
+                                <div className="space-y-2.5 font-spectral text-[15px] leading-[1.5] text-[#3C3C3C]">
+                                    <div>
+                                        <span className="block text-[#3C3C3C]/80">Email:</span>
                                         <a
                                             href={`mailto:${COMPANY_INFO.email}`}
-                                            className="hover:text-[#E15616] transition-colors break-all"
+                                            className="whitespace-nowrap hover:text-[#E15616] transition-colors"
                                         >
                                             {COMPANY_INFO.email}
                                         </a>
-                                    </p>
+                                    </div>
                                     <div className="space-y-0.5">
-                                        <p>WhatsApp:</p>
+                                        <p className="text-[#3C3C3C]/80">WhatsApp:</p>
                                         <p>
                                             <a
                                                 href={buildQuickWhatsAppUrl(
@@ -146,7 +154,7 @@ export default function Footer() {
                                                 )}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="hover:text-[#E15616] transition-colors"
+                                                className="whitespace-nowrap hover:text-[#E15616] transition-colors"
                                             >
                                                 +62 812 5225 9862
                                             </a>
@@ -159,7 +167,7 @@ export default function Footer() {
                                                 )}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="hover:text-[#E15616] transition-colors"
+                                                className="whitespace-nowrap hover:text-[#E15616] transition-colors"
                                             >
                                                 +62 811 2917 136
                                             </a>
@@ -178,7 +186,7 @@ export default function Footer() {
                                 aria-label={`Instagram ${COMPANY_INFO.social.instagram.label}`}
                                 className="hover:text-[#E15616] transition-colors"
                             >
-                                <InstagramSolidIcon className="h-[35px] w-[35px]" />
+                                <InstagramSolidIcon className="h-[28px] w-[28px]" />
                             </a>
                             <a
                                 href={COMPANY_INFO.social.facebook.url}
@@ -187,14 +195,14 @@ export default function Footer() {
                                 aria-label={`Facebook ${COMPANY_INFO.social.facebook.label}`}
                                 className="hover:text-[#E15616] transition-colors"
                             >
-                                <FacebookSolidIcon className="h-[35px] w-[35px]" />
+                                <FacebookSolidIcon className="h-[28px] w-[28px]" />
                             </a>
                         </div>
                     </div>
                 </div>
 
                 {/* Divider & Copyright Bar */}
-                <div className="mt-8 border-t-[1.4px] border-[#666666]/50 pt-4 flex flex-col items-center justify-between gap-3 sm:flex-row font-spectral text-sm sm:text-[18px] leading-[100%] text-[#666666]">
+                <div className="mt-8 border-t border-[#666666]/35 pt-4 flex flex-col items-center justify-between gap-3 sm:flex-row font-spectral text-[13px] sm:text-[14px] leading-snug text-[#666666]">
                     <p>
                         Copyright &copy; 2026 : PT Jian Machinery Indonesia. All rights reserved.
                     </p>
