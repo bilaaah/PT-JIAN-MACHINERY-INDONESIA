@@ -131,3 +131,32 @@ Struktur item minimal untuk `featuredProducts.items` (di `Home.jsx`):
     'ctaLabel' => 'Lihat Detail',
 ]
 ```
+
+
+---
+
+## 6. Produk & Panel Admin (modul Alisya)
+
+Route frontend (semua dirender Inertia):
+
+| URL | Komponen | Catatan |
+| :--- | :--- | :--- |
+| `/produk` | `Products/Index` | Props opsional `products` (array). Tanpa props, memakai `data/catalog.js`. |
+| `/produk/{slug}` | `Products/Show` | Props opsional `product`. Slug lama (mis. `ht7-t8`) dikenali lewat `SLUG_ALIASES`. |
+| `/admin`, `/admin/produk` | `Admin/Products/Index` | Wajib diberi middleware auth + admin. |
+| `/admin/produk/tambah` | `Admin/Products/Form` | Mode tambah. |
+| `/admin/produk/{slug}/edit` | `Admin/Products/Form` | Props `product` (opsional jika `products` dikirim). |
+
+**Mode backend**: kirim prop `backend: true` (share lewat `HandleInertiaRequests`) dan `products` ke halaman admin. Tanpa itu, admin berjalan mode preview (data di localStorage browser).
+
+Bentuk produk: `{ slug, model, name, category, desc, specs: { "Parameter": "Nilai" }, image }`.
+
+Endpoint yang dipanggil frontend (Inertia `router`, multipart):
+
+| Aksi | Request | Field |
+| :--- | :--- | :--- |
+| Tambah | `POST /admin/produk` | `slug, model, name, category, desc, specs` (JSON string), `image` (file) |
+| Ubah | `POST /admin/produk/{slug}` + `_method=put` | sama; `image` boleh string path lama jika foto tidak diganti |
+| Hapus | `DELETE /admin/produk/{slug}` | - |
+
+Validasi di server (jangan hanya andalkan frontend): `model`, `name`, `category` wajib; `slug` unik; `image` jpg/png/webp maks. 8 MB; `specs` valid JSON objek string. Error dikembalikan sebagai `errors` Inertia dengan kunci sama seperti nama field; form menampilkannya di bawah kolom terkait. Setelah sukses, redirect ke `/admin/produk` (frontend menampilkan flash dari backend sesuai kebutuhan tim).

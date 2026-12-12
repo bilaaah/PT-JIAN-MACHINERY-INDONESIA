@@ -66,7 +66,7 @@ export const HOME_MOCK_PROPS = {
         accent: 'Kami',
         items: [
             {
-                id: 'mh3248-120t',
+                id: 'mh3248x120t',
                 name: 'MH3248×120T Hot Press',
                 description:
                     'Mesin press panas hidrolik 3 lapis bertekanan 120T (pelat 2500×1300 mm, 8 silinder terintegrasi anti-bocor) untuk laminasi pintu kayu & veneer.',
@@ -74,7 +74,7 @@ export const HOME_MOCK_PROPS = {
                 ctaLabel: 'Lihat Detail',
             },
             {
-                id: 'jn870d-grinder',
+                id: 'asah-gergaji',
                 name: 'JN870D Saw Grinder',
                 description:
                     'Mesin asah mata gergaji otomatis dengan panel kontrol layar sentuh digital untuk menjaga ketajaman serta presisi potongan pisau produksi.',
@@ -82,7 +82,7 @@ export const HOME_MOCK_PROPS = {
                 ctaLabel: 'Lihat Detail',
             },
             {
-                id: 'ht7-t8',
+                id: '069-ht7-t8',
                 name: 'HT7-T8 Pembuka CNC 12 Alat',
                 description:
                     'Mesin nesting CNC 12 alat otomatis (area kerja 2480×1240 mm, vacuum pump 7.5 kW) untuk pemotongan panel furniture sekali proses yang presisi.',
@@ -90,7 +90,7 @@ export const HOME_MOCK_PROPS = {
                 ctaLabel: 'Lihat Detail',
             },
             {
-                id: 'kl-468j',
+                id: '077-kl-468j',
                 name: 'KL-468J Pita Tepi Otomatis',
                 description:
                     'Automatic Edge Banding berkecepatan 17–25 m/menit dengan pisau pre-milling berlian 35 mm untuk hasil pengeleman dan pemotongan tepi panel yang rapi.',
