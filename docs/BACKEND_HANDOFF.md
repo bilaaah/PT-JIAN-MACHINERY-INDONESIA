@@ -160,3 +160,29 @@ Endpoint yang dipanggil frontend (Inertia `router`, multipart):
 | Hapus | `DELETE /admin/produk/{slug}` | - |
 
 Validasi di server (jangan hanya andalkan frontend): `model`, `name`, `category` wajib; `slug` unik; `image` jpg/png/webp maks. 8 MB; `specs` valid JSON objek string. Error dikembalikan sebagai `errors` Inertia dengan kunci sama seperti nama field; form menampilkannya di bawah kolom terkait. Setelah sukses, redirect ke `/admin/produk` (frontend menampilkan flash dari backend sesuai kebutuhan tim).
+
+---
+
+## 7. Penanganan Halaman Error / 404 (`Error.jsx`)
+
+Frontend sudah menyediakan halaman `resources/js/Pages/Error.jsx` yang mendukung status `404`, `403`, `500`, dan `503`. Di Laravel (`bootstrap/app.php`), arahkan respons error HTTP agar dirender oleh Inertia:
+
+```php
+use Illuminate\Http\Request;
+use Inertia\Inertia;
+use Symfony\Component\HttpFoundation\Response;
+
+->withExceptions(function (Exceptions $exceptions) {
+    $exceptions->respond(function (Response $response, Throwable $exception, Request $request) {
+        if (in_array($response->getStatusCode(), [403, 404, 500, 503], true)) {
+            return Inertia::render('Error', [
+                'status' => $response->getStatusCode(),
+            ])
+                ->toResponse($request)
+                ->setStatusCode($response->getStatusCode());
+        }
+
+        return $response;
+    });
+})
+```

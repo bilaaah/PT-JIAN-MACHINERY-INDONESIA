@@ -40,13 +40,28 @@ function matchInertiaRoute(cleanPath) {
 
 function resolveInertiaPayload(rawUrl = '/') {
     const cleanPath = rawUrl.split('?')[0].split('#')[0] || '/';
-    const matched = matchInertiaRoute(cleanPath) || INERTIA_ROUTE_MAP['/'];
+    const matched = matchInertiaRoute(cleanPath);
+
+    if (!matched) {
+        return {
+            found: false,
+            payload: {
+                component: 'Error',
+                props: { status: 404 },
+                url: rawUrl,
+                version: 'frontend-dev-1',
+            },
+        };
+    }
 
     return {
-        component: matched.component,
-        props: matched.props,
-        url: rawUrl,
-        version: 'frontend-dev-1',
+        found: true,
+        payload: {
+            component: matched.component,
+            props: matched.props,
+            url: rawUrl,
+            version: 'frontend-dev-1',
+        },
     };
 }
 
@@ -64,11 +79,10 @@ function inertiaDevMockPlugin() {
         configureServer(server) {
             server.middlewares.use((req, res, next) => {
                 const url = req.url || '/';
-                const cleanPath = url.split('?')[0].split('#')[0];
 
-                if (req.headers['x-inertia'] && matchInertiaRoute(cleanPath)) {
-                    const payload = resolveInertiaPayload(url);
-                    res.statusCode = 200;
+                if (req.headers['x-inertia']) {
+                    const { found, payload } = resolveInertiaPayload(url);
+                    res.statusCode = found ? 200 : 404;
                     res.setHeader('Content-Type', 'application/json');
                     res.setHeader('X-Inertia', 'true');
                     res.setHeader('Vary', 'X-Inertia');
@@ -80,7 +94,7 @@ function inertiaDevMockPlugin() {
             });
         },
         transformIndexHtml(html, ctx) {
-            const payload = resolveInertiaPayload(ctx.originalUrl || '/');
+            const { payload } = resolveInertiaPayload(ctx.originalUrl || '/');
             return html.replace('__INERTIA_PAGE__', escapeAttrJson(payload));
         },
     };
