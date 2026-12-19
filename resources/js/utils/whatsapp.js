@@ -5,8 +5,28 @@ import { sanitizePhone, sanitizeText, sanitizeMultilineText } from './sanitize.j
  * Membentuk URL WhatsApp yang aman terhadap parameter/URL injection.
  * Hanya mengizinkan nomor digit valid dan melakukan encoding URI penuh.
  */
-export function buildConsultationWhatsAppUrl(formData, targetNumber = COMPANY_INFO.whatsapp.primary) {
+const FORM_LABELS = {
+    id: {
+        greeting: 'Halo *PT JIAN MACHINERY INDONESIA*,',
+        intro: 'Saya ingin berkonsultasi mengenai mesin kayu CNC:',
+        name: 'Nama Lengkap',
+        phone: 'Nomor WhatsApp',
+        business: 'Jenis Usaha',
+        need: 'Kebutuhan Mesin',
+    },
+    en: {
+        greeting: 'Hello *PT JIAN MACHINERY INDONESIA*,',
+        intro: 'I would like to consult about CNC wood machinery:',
+        name: 'Full Name',
+        phone: 'WhatsApp Number',
+        business: 'Type of Business',
+        need: 'Machine Requirements',
+    },
+};
+
+export function buildConsultationWhatsAppUrl(formData, targetNumber = COMPANY_INFO.whatsapp.primary, lang = 'id') {
     const safeTarget = sanitizePhone(targetNumber) || COMPANY_INFO.whatsapp.primary;
+    const L = FORM_LABELS[lang] ?? FORM_LABELS.id;
 
     const fullName = [
         sanitizeText(formData?.firstName, 60),
@@ -20,13 +40,13 @@ export function buildConsultationWhatsAppUrl(formData, targetNumber = COMPANY_IN
     const machineNeed = sanitizeMultilineText(formData?.machineNeed, 500) || '-';
 
     const lines = [
-        'Halo *PT JIAN MACHINERY INDONESIA*,',
-        'Saya ingin berkonsultasi mengenai mesin kayu CNC:',
+        L.greeting,
+        L.intro,
         '',
-        `*Nama Lengkap:* ${fullName}`,
-        `*Nomor WhatsApp:* ${phone}`,
-        `*Jenis Usaha:* ${businessType}`,
-        `*Kebutuhan Mesin:* ${machineNeed}`,
+        `*${L.name}:* ${fullName}`,
+        `*${L.phone}:* ${phone}`,
+        `*${L.business}:* ${businessType}`,
+        `*${L.need}:* ${machineNeed}`,
     ];
 
     const encodedText = encodeURIComponent(lines.join('\n'));

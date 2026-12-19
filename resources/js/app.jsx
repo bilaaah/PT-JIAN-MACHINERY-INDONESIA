@@ -1,6 +1,7 @@
 import '../css/app.css';
 import { createRoot } from 'react-dom/client';
 import { createInertiaApp } from '@inertiajs/react';
+import { LanguageProvider } from './i18n/LanguageContext';
 
 const pages = import.meta.glob('./Pages/**/*.jsx');
 
@@ -15,7 +16,11 @@ createInertiaApp({
         return module.default;
     },
     setup({ el, App, props }) {
-        createRoot(el).render(<App {...props} />);
+        createRoot(el).render(
+            <LanguageProvider>
+                <App {...props} />
+            </LanguageProvider>
+        );
     },
     progress: {
         color: '#EA580C',

@@ -33,7 +33,7 @@ export const COMPANY_INFO = Object.freeze({
             company: 'PT JIAN MACHINERY INDONESIA',
             address:
                 'Jl. Raya Semarang - Demak KM 5.5 No. 569, Gebangsari, Kec. Genuk, Kota Semarang, Jawa Tengah 50117',
-            phone: '+62 812-5225-9862 / +62 811-2917-136',
+            phone: '+62 812-5225-9862',
             email: 'jianmachine.trade23@gmail.com',
         },
         {
@@ -109,9 +109,11 @@ export const COMPANY_INFO = Object.freeze({
     email: 'jianmachine.trade23@gmail.com',
     whatsapp: {
         primary: '6281252259862',
-        primaryDisplay: '0812-5225-9862',
-        secondary: '628112917136',
-        secondaryDisplay: '0811-2917-136',
+        primaryDisplay: '+62 812-5225-9862',
+        // Client hanya memberikan satu nomor resmi (17-18 Des 2026). Nomor kedua dari docx tidak ditampilkan.
+        // Isi `secondary` + `secondaryDisplay` bila tim memutuskan menampilkannya lagi.
+        secondary: null,
+        secondaryDisplay: null,
     },
     social: {
         instagram: {
@@ -153,3 +155,6 @@ export const COMPANY_INFO = Object.freeze({
     ],
     logoPath: '/images/logo-jian.png',
 });
+
+/** URL peta embed dengan bahasa antarmuka Google Maps mengikuti bahasa situs ('id' | 'en'). */
+export const mapEmbedUrl = (lang = 'id') => `${COMPANY_INFO.googleMapsEmbedUrl}&hl=${lang === 'en' ? 'en' : 'id'}`;

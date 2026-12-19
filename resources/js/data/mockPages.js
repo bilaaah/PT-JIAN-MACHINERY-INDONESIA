@@ -236,7 +236,7 @@ export const HOME_MOCK_PROPS = {
             {
                 id: 'faq-6',
                 question: 'Di mana lokasi kantor dan showroom PT Jian Machinery Indonesia?',
-                answer: `Kantor dan showroom kami berlokasi di ${COMPANY_INFO.address}. Hubungi kami via WhatsApp di 0812-5225-9862 atau 0811-2917-136 untuk jadwal kunjungan.`,
+                answer: `Kantor dan showroom kami berlokasi di ${COMPANY_INFO.address}. Hubungi kami via WhatsApp di ${COMPANY_INFO.whatsapp.primaryDisplay} untuk jadwal kunjungan.`,
             },
         ],
     },
