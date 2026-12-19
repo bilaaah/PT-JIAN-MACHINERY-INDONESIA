@@ -13,8 +13,8 @@ export default function AboutPreviewSection({ data }) {
     } = data;
 
     return (
-        <section className="jian-orange-banner relative overflow-hidden py-16 text-[#F5F5F5] sm:py-20">
-            {/* Top-Right Soft Circular Masked Photo (Mask group + Placeholder 1) */}
+        <section className="relative overflow-hidden bg-[#E15616] py-16 text-[#F5F5F5] sm:py-20">
+            {/* Top-Right Soft Circular Masked Photo */}
             <div className="pointer-events-none absolute -right-24 -top-24 h-[520px] w-[520px] sm:h-[680px] sm:w-[680px] lg:h-[780px] lg:w-[780px] rounded-full overflow-hidden opacity-75">
                 <img
                     src={image}
@@ -25,12 +25,12 @@ export default function AboutPreviewSection({ data }) {
                 />
                 <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-radial from-transparent via-[#E77631]/40 to-[#E15616]"
+                    className="absolute inset-0 bg-radial from-transparent via-[#E15616]/45 to-[#E15616]"
                 />
             </div>
 
             <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[70px]">
-                {/* Bagian Atas: TENTANG KAMI (Anton 140px) + 2006 & 2023 + Tombol Lihat Selengkapnya */}
+                {/* Bagian Atas: TENTANG KAMI + 2006 & 2023 + Tombol Lihat Selengkapnya */}
                 <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
                     <div className="lg:col-span-8">
                         <h2 className="font-anton text-[56px] sm:text-[96px] lg:text-[124px] xl:text-[140px] leading-none uppercase text-[#F5F5F5]">
@@ -54,47 +54,82 @@ export default function AboutPreviewSection({ data }) {
                     <div className="lg:col-span-4 flex lg:justify-end">
                         <Link
                             href="/tentang-kami"
-                            className="jian-btn-gradient inline-flex h-[52px] w-full sm:w-[320px] items-center justify-center rounded-[10px] px-7 font-figtree text-[17px] sm:text-[19px] font-bold leading-none text-white transition-all"
+                            className="inline-flex h-[54px] w-full sm:w-[340px] items-center justify-center rounded-[10px] bg-[linear-gradient(95.37deg,#E15616_36.92%,#DF761E_72.03%,#FFAB62_101.92%)] px-7 font-figtree text-[18px] sm:text-[22px] font-bold leading-none text-white shadow-[0_4px_12px_rgba(0,0,0,0.25)] transition-all hover:brightness-105"
                         >
                             {ctaLabel}
                         </Link>
                     </div>
                 </div>
 
-                {/* Bagian Bawah: Kartu Visi Kami & Misi Kami */}
+                {/* Bagian Bawah: Kartu Visi Kami & Misi Kami (Putih Bersih presisi) */}
                 <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
                     {/* Visi Kami */}
-                    <div className="jian-glass-card-orange lg:col-span-4 flex flex-col items-center justify-start rounded-[30px] px-6 py-8 sm:px-[30px] sm:py-9">
-                        <h3 className="font-figtree text-2xl sm:text-[32px] xl:text-[36px] font-bold leading-tight text-[#F5F5F5]">
-                            {visionTitle}
-                        </h3>
-                        <p className="font-figtree mt-6 text-center text-lg sm:text-[20px] xl:text-[22px] font-bold leading-[1.45] text-[#F5F5F5]">
-                            &ldquo;{visionText}&rdquo;
-                        </p>
-                    </div>
+                    {(() => {
+                        const vWords = String(visionTitle || '').trim().split(/\s+/);
+                        const vLast = vWords.length > 1 ? vWords.pop() : '';
 
-                    {/* Misi Kami (4 Kartu 2x2) */}
-                    <div className="jian-glass-card-orange lg:col-span-8 flex flex-col items-center rounded-[30px] px-6 py-8 sm:px-[30px] sm:py-9">
-                        <h3 className="font-figtree text-2xl sm:text-[32px] xl:text-[36px] font-bold leading-tight text-[#F5F5F5]">
-                            {missionTitle}
-                        </h3>
-
-                        <div className="mt-6 grid w-full grid-cols-1 gap-[22px] md:grid-cols-2">
-                            {missions.map((mission) => (
-                                <div
-                                    key={mission.id}
-                                    className="jian-glass-card-orange flex flex-col rounded-[8px] p-5"
-                                >
-                                    <h4 className="font-figtree text-[18px] font-bold leading-[22px] text-[#F5F5F5]">
-                                        {mission.title}
-                                    </h4>
-                                    <p className="font-spectral mt-2.5 text-justify text-base sm:text-[18px] leading-[110%] text-[#F5F5F5]">
-                                        {mission.description}
+                        return (
+                            <div className="lg:col-span-4 flex flex-col justify-between rounded-[30px] border border-white/70 bg-[#F5F5F5]/95 px-6 py-9 sm:px-[30px] sm:py-[38px] shadow-[0_24px_48px_rgba(60,60,60,0.16)] backdrop-blur-md">
+                                <h3 className="text-center font-figtree text-2xl sm:text-[32px] xl:text-[36px] font-bold leading-tight text-[#3C3C3C]">
+                                    {vWords.join(' ')}{' '}
+                                    {vLast && <span className="text-[#E15616]">{vLast}</span>}
+                                </h3>
+                                <div className="my-auto w-full py-6">
+                                    <svg
+                                        aria-hidden="true"
+                                        viewBox="0 0 36 28"
+                                        className="mb-3 h-5 w-7 text-[#E15616]"
+                                        fill="currentColor"
+                                    >
+                                        <path d="M2 26L7.5 2H16L10.5 26H2ZM19 26L24.5 2H33L27.5 26H19Z" />
+                                    </svg>
+                                    <p className="font-figtree text-center text-lg sm:text-[19px] xl:text-[21px] font-bold leading-[1.48] text-[#3C3C3C]">
+                                        {visionText}
                                     </p>
                                 </div>
-                            ))}
-                        </div>
-                    </div>
+                            </div>
+                        );
+                    })()}
+
+                    {/* Misi Kami (4 Kartu 2x2) */}
+                    {(() => {
+                        const mWords = String(missionTitle || '').trim().split(/\s+/);
+                        const mLast = mWords.length > 1 ? mWords.pop() : '';
+
+                        return (
+                            <div className="lg:col-span-8 flex flex-col items-center rounded-[30px] border border-white/70 bg-[#F5F5F5]/95 px-6 py-9 sm:px-[30px] sm:py-[38px] shadow-[0_24px_48px_rgba(60,60,60,0.16)] backdrop-blur-md">
+                                <h3 className="text-center font-figtree text-2xl sm:text-[32px] xl:text-[36px] font-bold leading-tight text-[#3C3C3C]">
+                                    {mWords.join(' ')}{' '}
+                                    {mLast && <span className="text-[#E15616]">{mLast}</span>}
+                                </h3>
+
+                                <div className="mt-7 grid w-full grid-cols-1 gap-5 md:grid-cols-2">
+                                    {missions.map((mission) => {
+                                        const words = String(mission.title || '').trim().split(/\s+/);
+                                        const lastWord = words.length > 1 ? words.pop() : '';
+                                        const prefixTitle = words.join(' ');
+
+                                        return (
+                                            <div
+                                                key={mission.id}
+                                                className="flex flex-col rounded-[14px] border border-black/8 bg-white p-5 shadow-[0_6px_18px_rgba(60,60,60,0.06)]"
+                                            >
+                                                <h4 className="font-figtree text-[16px] sm:text-[17px] font-bold leading-snug text-[#3C3C3C]">
+                                                    {prefixTitle}{' '}
+                                                    {lastWord && (
+                                                        <span className="text-[#E15616]">{lastWord}</span>
+                                                    )}
+                                                </h4>
+                                                <p className="font-spectral mt-2 text-[14.5px] sm:text-[15px] leading-[1.45] text-[#3C3C3C]/90">
+                                                    {mission.description}
+                                                </p>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        );
+                    })()}
                 </div>
             </div>
         </section>

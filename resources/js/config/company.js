@@ -115,6 +115,27 @@ export const COMPANY_INFO = Object.freeze({
         secondary: null,
         secondaryDisplay: null,
     },
+    operationalHours: {
+        weekdays: { id: 'Senin–Jumat: 08.00–16.00', en: 'Monday–Friday: 08:00–16:00' },
+        saturday: { id: 'Sabtu: 08.00–12.00', en: 'Saturday: 08:00–12:00' },
+        holidays: { id: 'Tanggal merah: Libur', en: 'Public holidays: Closed' },
+        responsePolicy: {
+            id: 'Respons pelanggan: Sesuai jam operasional',
+            en: 'Customer response: Within operational hours',
+        },
+    },
+    organization: [
+        {
+            roleId: 'Direktur',
+            roleEn: 'Director',
+            name: 'Wang Fangcun',
+        },
+        {
+            roleId: 'Manajemen Marketing',
+            roleEn: 'Marketing Management',
+            name: 'Joko Aji Pamungkas',
+        },
+    ],
     social: {
         instagram: {
             label: 'PT JIAN MACHINERY INDONESIA',

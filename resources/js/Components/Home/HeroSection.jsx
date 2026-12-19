@@ -1,9 +1,15 @@
 import { Link } from '@inertiajs/react';
 import WhatsAppIcon from '../Common/WhatsAppIcon';
+import { useLang } from '../../i18n/LanguageContext';
 import { buildQuickWhatsAppUrl } from '../../utils/whatsapp';
 
 export default function HeroSection({ data }) {
     const { eyebrow, titleParts, subtitle, primaryCta, secondaryCta } = data;
+    const { lang } = useLang();
+    const waText =
+        lang === 'en'
+            ? 'Hello PT JIAN MACHINERY INDONESIA, I would like to consult about CNC woodworking machinery.'
+            : 'Halo PT JIAN MACHINERY INDONESIA, saya ingin konsultasi mengenai mesin CNC kayu.';
 
     return (
         <section className="relative min-h-[780px] lg:min-h-[980px] overflow-hidden bg-[#F5F5F5] pt-28 sm:pt-36 lg:pt-[174px] pb-16 lg:pb-24">
@@ -84,7 +90,7 @@ export default function HeroSection({ data }) {
                             </Link>
 
                             <a
-                                href={buildQuickWhatsAppUrl()}
+                                href={buildQuickWhatsAppUrl(waText)}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="jian-btn-gradient inline-flex h-[44.33px] items-center justify-center gap-2 rounded-[10px] px-8 font-figtree text-[18px] font-bold leading-[22px] text-white transition-all"

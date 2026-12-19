@@ -177,6 +177,26 @@ export default function Footer() {
                                         </p>
 )}
                                     </div>
+                                    <div className="space-y-0.5 pt-1 text-[13.5px] leading-snug text-[#3C3C3C]/85">
+                                        <p className="font-figtree font-bold text-[#3C3C3C]">
+                                            {lang === 'en' ? 'Operational Hours' : 'Jam Operasional'}
+                                        </p>
+                                        <p>
+                                            {lang === 'en'
+                                                ? COMPANY_INFO.operationalHours.weekdays.en
+                                                : COMPANY_INFO.operationalHours.weekdays.id}
+                                        </p>
+                                        <p>
+                                            {lang === 'en'
+                                                ? COMPANY_INFO.operationalHours.saturday.en
+                                                : COMPANY_INFO.operationalHours.saturday.id}
+                                        </p>
+                                        <p>
+                                            {lang === 'en'
+                                                ? COMPANY_INFO.operationalHours.holidays.en
+                                                : COMPANY_INFO.operationalHours.holidays.id}
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
                         </div>

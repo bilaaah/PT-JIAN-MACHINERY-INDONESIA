@@ -1,48 +1,45 @@
 import { Head } from '@inertiajs/react';
 import MainLayout from '../Layouts/MainLayout';
 import HeroSection from '../Components/Home/HeroSection';
-import CoreValuesSection from '../Components/Home/CoreValuesSection';
 import FeaturedProductsSection from '../Components/Home/FeaturedProductsSection';
-import BusinessScaleSection from '../Components/Home/BusinessScaleSection';
-import WorkflowSection from '../Components/Home/WorkflowSection';
-import TestimonialsSection from '../Components/Home/TestimonialsSection';
 import AboutPreviewSection from '../Components/Home/AboutPreviewSection';
-import FaqSection from '../Components/Home/FaqSection';
 import ContactCtaSection from '../Components/Home/ContactCtaSection';
-import { HOME_MOCK_PROPS } from '../data/mockPages';
+import { useLang } from '../i18n/LanguageContext';
+import { HOME_MOCK_PROPS, HOME_MOCK_PROPS_EN } from '../data/mockPages';
 
 /**
  * Halaman Utama / Beranda PT JIAN MACHINERY INDONESIA.
- * Menerima props langsung dari Laravel HomeController (dengan fallback mock terstruktur).
+ * Memuat 4 bagian inti: Hero + Tagline, Produk Unggulan, Tentang Singkat, & Tombol/Form WhatsApp.
  */
 export default function Home({
-    hero = HOME_MOCK_PROPS.hero,
-    coreValues = HOME_MOCK_PROPS.coreValues,
-    featuredProducts = HOME_MOCK_PROPS.featuredProducts,
-    businessScales = HOME_MOCK_PROPS.businessScales,
-    workflow = HOME_MOCK_PROPS.workflow,
-    testimonials = HOME_MOCK_PROPS.testimonials,
-    aboutPreview = HOME_MOCK_PROPS.aboutPreview,
-    faqs = HOME_MOCK_PROPS.faqs,
-    ctaBanner = HOME_MOCK_PROPS.ctaBanner,
+    hero,
+    featuredProducts,
+    aboutPreview,
+    ctaBanner,
 }) {
+    const { lang } = useLang();
+    const isEn = lang === 'en';
+    const localized = isEn ? HOME_MOCK_PROPS_EN : HOME_MOCK_PROPS;
+
+    const heroData = hero || localized.hero;
+    const featuredData = featuredProducts || localized.featuredProducts;
+    const aboutData = aboutPreview || localized.aboutPreview;
+    const ctaData = ctaBanner || localized.ctaBanner;
+
     return (
         <MainLayout>
-            <Head title="Beranda — PT JIAN MACHINERY INDONESIA | Mesin CNC Kayu Presisi" />
-
-            <HeroSection data={hero} />
-            <CoreValuesSection data={coreValues} />
-            <FeaturedProductsSection data={featuredProducts} />
-            <BusinessScaleSection data={businessScales} />
-            <WorkflowSection
-                data={workflow}
-                ctaLabel="Lihat Layanan Lengkap"
-                ctaHref="/layanan"
+            <Head
+                title={
+                    isEn
+                        ? 'Home — PT JIAN MACHINERY INDONESIA | Precision CNC Wood Machinery'
+                        : 'Beranda — PT JIAN MACHINERY INDONESIA | Mesin CNC Kayu Presisi'
+                }
             />
-            <TestimonialsSection data={testimonials} />
-            <AboutPreviewSection data={aboutPreview} />
-            <FaqSection data={faqs} />
-            <ContactCtaSection data={ctaBanner} />
+
+            <HeroSection data={heroData} />
+            <FeaturedProductsSection data={featuredData} />
+            <AboutPreviewSection data={aboutData} />
+            <ContactCtaSection data={ctaData} />
         </MainLayout>
     );
 }

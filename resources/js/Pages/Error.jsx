@@ -3,32 +3,65 @@ import { ArrowLeft, Compass, Home } from 'lucide-react';
 import MainLayout from '../Layouts/MainLayout';
 import WhatsAppIcon from '../Components/Common/WhatsAppIcon';
 import { COMPANY_INFO } from '../config/company';
+import { useLang } from '../i18n/LanguageContext';
 import { buildQuickWhatsAppUrl } from '../utils/whatsapp';
 
 const STATUS_CONTENT = Object.freeze({
     404: {
-        badge: 'Halaman Tidak Ditemukan',
-        title: 'Halaman yang Anda Cari Tidak Tersedia',
-        description:
-            'Tautan mungkin telah dipindahkan, dihapus, atau alamat halaman yang dituju tidak tersedia. Silakan kembali ke beranda atau jelajahi katalog mesin kayu CNC kami.',
+        id: {
+            badge: 'Halaman Tidak Ditemukan',
+            title: 'Halaman yang Anda Cari Tidak Tersedia',
+            description:
+                'Tautan mungkin telah dipindahkan, dihapus, atau alamat halaman yang dituju tidak tersedia. Silakan kembali ke beranda atau jelajahi katalog mesin kayu CNC kami.',
+        },
+        en: {
+            badge: 'Page Not Found',
+            title: 'The Page You Are Looking For Is Unavailable',
+            description:
+                'The link may have been moved, removed, or the requested address does not exist. Please return to home or explore our CNC wood machinery catalog.',
+        },
     },
     403: {
-        badge: 'Akses Dibatasi',
-        title: 'Akses ke Halaman Ini Tidak Diizinkan',
-        description:
-            'Anda tidak memiliki izin untuk mengakses halaman ini. Silakan kembali ke beranda atau hubungi tim kami apabila membutuhkan bantuan.',
+        id: {
+            badge: 'Akses Dibatasi',
+            title: 'Akses ke Halaman Ini Tidak Diizinkan',
+            description:
+                'Anda tidak memiliki izin untuk mengakses halaman ini. Silakan kembali ke beranda atau hubungi tim kami apabila membutuhkan bantuan.',
+        },
+        en: {
+            badge: 'Access Restricted',
+            title: 'You Do Not Have Access to This Page',
+            description:
+                'You do not have permission to view this page. Please return to home or contact our team if you need assistance.',
+        },
     },
     500: {
-        badge: 'Gangguan Server',
-        title: 'Terjadi Kendala Sementara di Sistem',
-        description:
-            'Mohon maaf atas ketidaknyamanannya. Silakan muat ulang halaman beberapa saat lagi atau hubungi tim kami melalui WhatsApp.',
+        id: {
+            badge: 'Gangguan Server',
+            title: 'Terjadi Kendala Sementara di Sistem',
+            description:
+                'Mohon maaf atas ketidaknyamanannya. Silakan muat ulang halaman beberapa saat lagi atau hubungi tim kami melalui WhatsApp.',
+        },
+        en: {
+            badge: 'Server Error',
+            title: 'A Temporary System Issue Occurred',
+            description:
+                'We apologize for the inconvenience. Please refresh the page shortly or contact our team via WhatsApp.',
+        },
     },
     503: {
-        badge: 'Pemeliharaan Sistem',
-        title: 'Layanan Sedang Dalam Pemeliharaan',
-        description:
-            'Kami sedang melakukan pembaruan sistem untuk menjaga keandalan layanan. Silakan coba kembali beberapa saat lagi.',
+        id: {
+            badge: 'Pemeliharaan Sistem',
+            title: 'Layanan Sedang Dalam Pemeliharaan',
+            description:
+                'Kami sedang melakukan pembaruan sistem untuk menjaga keandalan layanan. Silakan coba kembali beberapa saat lagi.',
+        },
+        en: {
+            badge: 'System Maintenance',
+            title: 'Service Currently Under Maintenance',
+            description:
+                'We are performing system updates to maintain reliability. Please try again in a moment.',
+        },
     },
 });
 
@@ -39,16 +72,18 @@ const ALLOWED_STATUSES = new Set([403, 404, 500, 503]);
  * Seluruh teks berasal dari whitelist statis tanpa memantulkan URL/input pengguna.
  */
 export default function ErrorPage({ status = 404 }) {
+    const { lang } = useLang();
+    const isEn = lang === 'en';
     const parsedStatus = Number(status);
     const numericStatus = ALLOWED_STATUSES.has(parsedStatus) ? parsedStatus : 404;
-    const copy = STATUS_CONTENT[numericStatus];
+    const entry = STATUS_CONTENT[numericStatus];
+    const copy = isEn ? entry.en : entry.id;
 
     return (
         <MainLayout>
             <Head title={`${numericStatus} — ${copy.badge} | ${COMPANY_INFO.name}`} />
 
             <section className="relative flex min-h-[78vh] items-center justify-center overflow-hidden bg-[#F5F5F5] px-4 pt-36 pb-20 sm:px-8">
-                {/* Ambient Orbs halus */}
                 <div
                     aria-hidden="true"
                     className="jian-ambient-orb pointer-events-none absolute -left-48 top-10 h-[520px] w-[520px] rounded-full opacity-80"
@@ -82,14 +117,13 @@ export default function ErrorPage({ status = 404 }) {
                         {copy.description}
                     </p>
 
-                    {/* Tombol Aksi Utama */}
                     <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
                         <Link
                             href="/"
                             className="jian-btn-gradient inline-flex h-[46px] items-center justify-center gap-2 rounded-[10px] px-7 font-figtree text-[16px] font-bold text-white transition-all"
                         >
                             <Home className="h-4 w-4" />
-                            <span>Kembali ke Beranda</span>
+                            <span>{isEn ? 'Back to Home' : 'Kembali ke Beranda'}</span>
                         </Link>
 
                         <Link
@@ -97,39 +131,40 @@ export default function ErrorPage({ status = 404 }) {
                             className="jian-glass-card inline-flex h-[46px] items-center justify-center gap-2 rounded-[10px] px-6 font-figtree text-[16px] font-bold text-[#3C3C3C] transition-all hover:bg-white/75"
                         >
                             <Compass className="h-4 w-4 text-[#E15616]" />
-                            <span>Lihat Katalog Mesin</span>
+                            <span>{isEn ? 'View Machine Catalog' : 'Lihat Katalog Mesin'}</span>
                         </Link>
 
                         <a
                             href={buildQuickWhatsAppUrl(
-                                'Halo PT JIAN MACHINERY INDONESIA, saya ingin berkonsultasi mengenai mesin kayu CNC.'
+                                isEn
+                                    ? 'Hello PT JIAN MACHINERY INDONESIA, I would like to consult about CNC woodworking machinery.'
+                                    : 'Halo PT JIAN MACHINERY INDONESIA, saya ingin berkonsultasi mengenai mesin kayu CNC.'
                             )}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex h-[46px] items-center justify-center gap-2 rounded-[10px] border border-[#E15616]/35 bg-white/60 px-6 font-figtree text-[16px] font-bold text-[#E15616] transition-colors hover:bg-[#E15616] hover:text-white"
                         >
                             <WhatsAppIcon className="h-4 w-4" />
-                            <span>Hubungi Tim Kami</span>
+                            <span>{isEn ? 'Contact Our Team' : 'Hubungi Tim Kami'}</span>
                         </a>
                     </div>
 
-                    {/* Tautan Cepat Tambahan */}
                     <div className="mt-8 border-t border-black/10 pt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-figtree text-sm font-bold text-[#3C3C3C]/80">
                         <Link
                             href="/layanan"
                             className="inline-flex items-center gap-1 hover:text-[#E15616] transition-colors"
                         >
                             <ArrowLeft className="h-3.5 w-3.5" />
-                            <span>Layanan Kami</span>
+                            <span>{isEn ? 'Services' : 'Layanan Kami'}</span>
                         </Link>
                         <Link href="/tentang-kami" className="hover:text-[#E15616] transition-colors">
-                            Tentang Kami
+                            {isEn ? 'About Us' : 'Tentang Kami'}
                         </Link>
                         <Link href="/galeri" className="hover:text-[#E15616] transition-colors">
-                            Galeri
+                            {isEn ? 'Gallery' : 'Galeri'}
                         </Link>
                         <Link href="/kontak" className="hover:text-[#E15616] transition-colors">
-                            Kontak
+                            {isEn ? 'Contact' : 'Kontak'}
                         </Link>
                     </div>
                 </div>
