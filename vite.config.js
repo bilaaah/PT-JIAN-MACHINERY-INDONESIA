@@ -11,7 +11,7 @@ const INERTIA_ROUTE_MAP = {
     '/layanan': { component: 'Services', props: {} },
     '/tentang-kami': { component: 'About', props: {} },
     '/produk': { component: 'Products/Index', props: {} },
-    '/galeri': { component: 'Contact', props: {} },
+    '/galeri': { component: 'Gallery', props: {} },
     '/kontak': { component: 'Contact', props: {} },
     '/admin': { component: 'Admin/Products/Index', props: {} },
     '/admin/produk': { component: 'Admin/Products/Index', props: {} },

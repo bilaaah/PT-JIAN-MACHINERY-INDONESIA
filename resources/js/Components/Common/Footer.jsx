@@ -1,8 +1,9 @@
 import { Link } from '@inertiajs/react';
 import { ExternalLink } from 'lucide-react';
 import BrandLogo from './BrandLogo';
-import { COMPANY_INFO } from '../../config/company';
+import { COMPANY_INFO, mapEmbedUrl } from '../../config/company';
 import { buildQuickWhatsAppUrl } from '../../utils/whatsapp';
+import { useLang } from '../../i18n/LanguageContext';
 
 function InstagramSolidIcon({ className = 'h-[35px] w-[35px]' }) {
     return (
@@ -21,6 +22,7 @@ function FacebookSolidIcon({ className = 'h-[35px] w-[35px]' }) {
 }
 
 export default function Footer() {
+    const { t, lang } = useLang();
     return (
         <footer className="relative bg-[#F5F5F5] px-4 py-12 sm:px-8 overflow-hidden">
             {/* Ambient Orbs halus (Ellipse 133 & 134) */}
@@ -53,7 +55,7 @@ export default function Footer() {
                             <div className="h-[210px] w-full overflow-hidden rounded-xl border border-black/10 bg-[#D9D9D9]/60 shadow-2xs">
                                 <iframe
                                     title="Lokasi PT JIAN MACHINERY INDONESIA di Google Maps"
-                                    src={COMPANY_INFO.googleMapsEmbedUrl}
+                                    src={mapEmbedUrl(lang)}
                                     className="h-full w-full border-0"
                                     loading="lazy"
                                     referrerPolicy="no-referrer-when-downgrade"
@@ -66,7 +68,7 @@ export default function Footer() {
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1.5 font-figtree text-xs font-bold text-[#E15616] hover:underline"
                             >
-                                <span>Buka di Google Maps</span>
+                                <span>{t('footer.maps')}</span>
                                 <ExternalLink className="h-3.5 w-3.5" />
                             </a>
                         </div>
@@ -78,12 +80,12 @@ export default function Footer() {
                             {/* Kolom Navigasi */}
                             <div className="space-y-3">
                                 <h3 className="font-figtree text-[16px] font-bold leading-snug text-[#3C3C3C]">
-                                    Navigasi
+                                    {t('footer.nav')}
                                 </h3>
                                 <ul className="space-y-2 font-spectral text-[15px] leading-[1.4] text-[#3C3C3C]">
                                     <li>
                                         <Link href="/" className="hover:text-[#E15616] transition-colors">
-                                            Beranda
+                                            {t('nav.home')}
                                         </Link>
                                     </li>
                                     <li>
@@ -91,7 +93,7 @@ export default function Footer() {
                                             href="/produk"
                                             className="hover:text-[#E15616] transition-colors"
                                         >
-                                            Produk
+                                            {t('nav.products')}
                                         </Link>
                                     </li>
                                     <li>
@@ -99,7 +101,7 @@ export default function Footer() {
                                             href="/layanan"
                                             className="hover:text-[#E15616] transition-colors"
                                         >
-                                            Layanan
+                                            {t('nav.services')}
                                         </Link>
                                     </li>
                                     <li>
@@ -107,7 +109,7 @@ export default function Footer() {
                                             href="/tentang-kami"
                                             className="hover:text-[#E15616] transition-colors"
                                         >
-                                            Tentang Kami
+                                            {t('nav.about')}
                                         </Link>
                                     </li>
                                     <li>
@@ -115,7 +117,7 @@ export default function Footer() {
                                             href="/galeri"
                                             className="hover:text-[#E15616] transition-colors"
                                         >
-                                            Galeri
+                                            {t('nav.gallery')}
                                         </Link>
                                     </li>
                                     <li>
@@ -123,7 +125,7 @@ export default function Footer() {
                                             href="/kontak"
                                             className="hover:text-[#E15616] transition-colors"
                                         >
-                                            Kontak
+                                            {t('nav.contact')}
                                         </Link>
                                     </li>
                                 </ul>
@@ -132,11 +134,11 @@ export default function Footer() {
                             {/* Kolom Hubungi Kami */}
                             <div className="space-y-3">
                                 <h3 className="font-figtree text-[16px] font-bold leading-snug text-[#3C3C3C]">
-                                    Hubungi Kami
+                                    {t('footer.contact')}
                                 </h3>
                                 <div className="space-y-2.5 font-spectral text-[15px] leading-[1.5] text-[#3C3C3C]">
                                     <div>
-                                        <span className="block text-[#3C3C3C]/80">Email:</span>
+                                        <span className="block text-[#3C3C3C]/80">{t('footer.email')}</span>
                                         <a
                                             href={`mailto:${COMPANY_INFO.email}`}
                                             className="whitespace-nowrap hover:text-[#E15616] transition-colors"
@@ -145,33 +147,35 @@ export default function Footer() {
                                         </a>
                                     </div>
                                     <div className="space-y-0.5">
-                                        <p className="text-[#3C3C3C]/80">WhatsApp:</p>
+                                        <p className="text-[#3C3C3C]/80">{t('footer.whatsapp')}</p>
                                         <p>
                                             <a
                                                 href={buildQuickWhatsAppUrl(
-                                                    'Halo PT JIAN MACHINERY INDONESIA, saya ingin konsultasi mesin CNC kayu.',
+                                                    t('wa.default'),
                                                     COMPANY_INFO.whatsapp.primary
                                                 )}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 className="whitespace-nowrap hover:text-[#E15616] transition-colors"
                                             >
-                                                +62 812 5225 9862
+                                                {COMPANY_INFO.whatsapp.primaryDisplay}
                                             </a>
                                         </p>
-                                        <p>
+                                        {COMPANY_INFO.whatsapp.secondary && (
+<p>
                                             <a
                                                 href={buildQuickWhatsAppUrl(
-                                                    'Halo PT JIAN MACHINERY INDONESIA, saya ingin konsultasi mesin CNC kayu.',
+                                                    t('wa.default'),
                                                     COMPANY_INFO.whatsapp.secondary
                                                 )}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 className="whitespace-nowrap hover:text-[#E15616] transition-colors"
                                             >
-                                                +62 811 2917 136
+                                                {COMPANY_INFO.whatsapp.secondaryDisplay}
                                             </a>
                                         </p>
+)}
                                     </div>
                                 </div>
                             </div>
@@ -204,14 +208,14 @@ export default function Footer() {
                 {/* Divider & Copyright Bar */}
                 <div className="mt-8 border-t border-[#666666]/35 pt-4 flex flex-col items-center justify-between gap-3 sm:flex-row font-spectral text-[13px] sm:text-[14px] leading-snug text-[#666666]">
                     <p>
-                        Copyright &copy; 2026 : PT Jian Machinery Indonesia. All rights reserved.
+                        {t('footer.copyright')}
                     </p>
                     <div className="flex items-center gap-5">
                         <Link href="/tentang-kami" className="hover:text-[#E15616] transition-colors">
-                            Privacy Policy
+                            {t('footer.privacy')}
                         </Link>
                         <Link href="/layanan" className="hover:text-[#E15616] transition-colors">
-                            Terms of Service
+                            {t('footer.terms')}
                         </Link>
                     </div>
                 </div>
