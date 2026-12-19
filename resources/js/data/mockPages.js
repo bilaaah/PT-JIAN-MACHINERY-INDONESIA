@@ -460,8 +460,13 @@ export const ABOUT_MOCK_PROPS = {
             'Didukung grup manufaktur Dongguan Jiyian Machinery Technology Co., LTD sejak 2006, PT JIAN MACHINERY INDONESIA hadir di Semarang untuk menjembatani pelaku UMKM hingga industri manufaktur kayu skala besar dengan mesin CNC yang presisi, handal, dan efisien serta layanan purna jual terpercaya.',
         image: '/images/factory-jian.jpg',
     },
+    whoWeAre: {
+        title: 'Siapakah',
+        accent: 'Kami?',
+        description: COMPANY_INFO.shortDescription,
+    },
     sectionTitles: {
-        history: 'Profil & Sejarah Perusahaan',
+        history: 'Sejarah Perusahaan',
         visionMission: 'Visi dan Misi',
         visionCard: 'Visi',
         visionAccent: 'Kami',
@@ -500,8 +505,13 @@ export const ABOUT_MOCK_PROPS_EN = {
             'Backed by Dongguan Jiyian Machinery Technology Co., LTD since 2006, PT JIAN MACHINERY INDONESIA operates in Semarang to connect SMEs through large-scale wood manufacturers with precise, reliable, and efficient CNC woodworking machinery.',
         image: '/images/factory-jian.jpg',
     },
+    whoWeAre: {
+        title: 'Who Are',
+        accent: 'We?',
+        description: HOME_MOCK_PROPS_EN.hero.subtitle,
+    },
     sectionTitles: {
-        history: 'Company Profile & History',
+        history: 'Company History',
         visionMission: 'Vision and Mission',
         visionCard: 'Our',
         visionAccent: 'Vision',

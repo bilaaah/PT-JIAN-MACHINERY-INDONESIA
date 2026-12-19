@@ -69,50 +69,91 @@ export default function About({
                     className="jian-ambient-orb pointer-events-none absolute -left-[140px] top-[2750px] h-[540px] w-[540px] rounded-full opacity-80"
                 />
 
-                {/* 1. HERO BANNER TENTANG KAMI */}
-                <section className="jian-orange-banner relative min-h-[560px] overflow-hidden text-white lg:min-h-[680px] xl:min-h-[760px]">
+                {/* 1. HERO TERANG + FRAME 9 GLASS KIRI + FOTO KANAN + DESKRIPSI FULL WIDTH (1300px) */}
+                <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-[#F5F5F5] pt-28 pb-16 sm:pt-32 lg:pt-[142px] lg:pb-20">
+                    {/* Ambient Glow halus di kiri (Ellipse 135) */}
                     <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-y-0 right-0 w-full opacity-35 lg:w-[54%] lg:opacity-95"
+                        className="jian-ambient-orb pointer-events-none absolute -left-40 top-10 h-[580px] w-[580px] rounded-full opacity-85"
+                    />
+
+                    {/* Foto Sisi Kanan menyatu halus ke kiri & bawah ke #F5F5F5 */}
+                    <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute right-0 top-0 h-full max-h-[860px] w-full lg:w-[62%]"
                     >
                         <img
                             src={heroData.image || '/images/factory-jian.jpg'}
                             alt="Fasilitas PT Jian Machinery Indonesia"
-                            className="h-full w-full object-cover object-center"
+                            className="h-full w-full object-cover object-center opacity-45 lg:opacity-90"
                         />
                         <div
                             className="absolute inset-0"
                             style={{
                                 background:
-                                    'linear-gradient(90deg, #E15616 0%, rgba(225,86,22,0.88) 28%, rgba(235,134,58,0.35) 68%, rgba(225,86,22,0.12) 100%)',
+                                    'linear-gradient(90deg, #F5F5F5 0%, rgba(245,245,245,0.88) 28%, rgba(245,245,245,0.18) 68%, rgba(245,245,245,0) 100%)',
                             }}
                         />
                         <div
                             className="absolute inset-0"
                             style={{
                                 background:
-                                    'linear-gradient(180deg, rgba(225,86,22,0.55) 0%, rgba(225,86,22,0) 28%, rgba(225,86,22,0.72) 100%)',
+                                    'linear-gradient(180deg, rgba(245,245,245,0.12) 0%, rgba(245,245,245,0) 42%, rgba(245,245,245,0.85) 82%, #F5F5F5 100%)',
                             }}
                         />
                     </div>
 
-                    <div className="relative z-10 mx-auto flex min-h-[560px] max-w-[1440px] flex-col justify-end px-6 pb-14 pt-32 sm:px-10 lg:min-h-[680px] lg:px-[75px] lg:pb-[68px] xl:min-h-[760px]">
-                        <div className="max-w-[780px]">
-                            <h1 className="font-anton text-[56px] font-normal uppercase leading-none tracking-tight sm:text-[96px] lg:text-[124px] xl:text-[140px]">
-                                <span className="bg-gradient-to-b from-[#F5F5F5] from-[63.56%] to-[#F5F5F5]/20 bg-clip-text text-transparent">
-                                    {heroData.title}
-                                </span>
-                            </h1>
+                    {/* Container Konten Hero + Glass Card Backdrop Frame 9 */}
+                    <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-[70px]">
+                        {/* Glass Background Card kiri (Frame 9) */}
+                        <div
+                            aria-hidden="true"
+                            className="jian-glass-card hidden lg:block absolute left-[37px] top-0 h-[465px] xl:h-[505px] w-[58%] xl:w-[810px] rounded-[36px]"
+                        />
 
-                            <p className="mt-5 max-w-[700px] font-spectral text-[16px] leading-[1.55] text-[#F5F5F5]/95 sm:text-[17px]">
-                                {heroData.description}
+                        {(() => {
+                            const titleWords = String(heroData.title || 'TENTANG KAMI')
+                                .trim()
+                                .split(/\s+/);
+                            const lastWord = titleWords.length > 1 ? titleWords.pop() : '';
+
+                            return (
+                                <div className="relative z-10 pt-16 pb-6 sm:pt-24 lg:pt-[205px] xl:pt-[225px] lg:pb-10">
+                                    <h1 className="font-anton text-[56px] font-normal uppercase leading-none tracking-tight text-[#3C3C3C] sm:text-[96px] lg:text-[124px] xl:text-[140px]">
+                                        {titleWords.join(' ')}{' '}
+                                        {lastWord && <span className="text-[#E15616]">{lastWord}</span>}
+                                    </h1>
+
+                                    <p className="mt-5 max-w-[1300px] font-spectral text-[15.5px] leading-[1.55] text-[#3C3C3C] sm:text-[18px]">
+                                        {heroData.description}
+                                    </p>
+                                </div>
+                            );
+                        })()}
+                    </div>
+                </section>
+
+                {/* 2. KARTU "SIAPAKAH KAMI?" */}
+                <section className="relative z-10 mx-auto max-w-[1440px] px-4 pt-12 pb-12 sm:px-8 lg:px-[70px] lg:pt-16 lg:pb-16">
+                    <div className="jian-glass-card mx-auto grid max-w-[1300px] grid-cols-1 items-center gap-8 rounded-[30px] bg-white/70 px-7 py-10 sm:px-12 sm:py-12 md:grid-cols-12 md:gap-10 lg:px-16 lg:py-14">
+                        <div className="flex items-center justify-center md:col-span-5">
+                            <BrandLogo className="h-28 w-auto sm:h-36 lg:h-40" />
+                        </div>
+
+                        <div className="space-y-4 md:col-span-7 md:border-l md:border-black/10 md:pl-10 lg:pl-12">
+                            <h2 className="font-figtree text-[30px] font-bold leading-tight text-[#3C3C3C] sm:text-[38px] xl:text-[44px]">
+                                {localized.whoWeAre.title}{' '}
+                                <span className="text-[#E15616]">{localized.whoWeAre.accent}</span>
+                            </h2>
+                            <p className="font-spectral text-[15.5px] leading-[1.6] text-[#3C3C3C]/90 sm:text-[17.5px]">
+                                {localized.whoWeAre.description}
                             </p>
                         </div>
                     </div>
                 </section>
 
-                {/* 2. PROFIL & SEJARAH PERUSAHAAN */}
-                <section className="relative z-10 mx-auto max-w-[1440px] px-6 py-16 sm:px-10 lg:px-[75px] lg:py-20">
+                {/* 3. SEJARAH PERUSAHAAN */}
+                <section className="relative z-10 mx-auto max-w-[1440px] px-6 py-12 sm:px-10 lg:px-[75px] lg:py-16">
                     <SectionHeading title={titles.history} align="center" />
 
                     {/* Horizontal Timeline Bar (Desktop) */}
