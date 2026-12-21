@@ -1,11 +1,16 @@
-import { Head, Link, usePage } from '@inertiajs/react';
-import { ExternalLink, Package } from 'lucide-react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
+import { ExternalLink, LogOut, Package } from 'lucide-react';
 import BrandLogo from '../Components/Common/BrandLogo';
 
 export default function AdminLayout({ title, children }) {
     const { props, url } = usePage();
     const backend = props.backend === true;
+    const user = props.auth?.user;
     const onProducts = url.startsWith('/admin');
+
+    const logout = () => {
+        router.post('/admin/logout');
+    };
 
     return (
         <div className="min-h-screen bg-[#F5F5F5] text-[#3C3C3C]">
@@ -26,6 +31,21 @@ export default function AdminLayout({ title, children }) {
                     <a href="/produk" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-heading text-sm font-bold hover:text-brand-orange">
                         Lihat situs <ExternalLink className="h-4 w-4" />
                     </a>
+                    {backend && user && (
+                        <div className="flex items-center gap-3 border-l border-black/10 pl-4">
+                            <span className="hidden font-heading text-sm font-bold text-[#3C3C3C] sm:inline" title={user.email}>
+                                {user.name}
+                            </span>
+                            <button
+                                type="button"
+                                onClick={logout}
+                                className="inline-flex items-center gap-1.5 rounded-lg bg-neutral-100 px-3 py-1.5 font-heading text-sm font-bold text-red-600 transition-colors hover:bg-red-50"
+                            >
+                                <LogOut className="h-4 w-4" />
+                                <span>Keluar</span>
+                            </button>
+                        </div>
+                    )}
                 </div>
             </header>
             <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">{children}</main>

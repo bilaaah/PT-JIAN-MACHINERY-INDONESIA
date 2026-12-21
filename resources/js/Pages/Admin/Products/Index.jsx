@@ -10,7 +10,9 @@ const PER_PAGE = 15;
 const btn = 'inline-flex items-center gap-2 rounded-lg px-4 py-2 font-heading text-sm font-bold';
 
 export default function Index(props) {
-    const backend = usePage().props.backend === true;
+    const pageProps = usePage().props;
+    const backend = pageProps.backend === true;
+    const flash = pageProps.flash || {};
     const [local, setLocal] = useState(() => (backend ? [] : loadProducts()));
     const products = backend ? props.products ?? [] : local;
     const [query, setQuery] = useState('');
@@ -21,6 +23,8 @@ export default function Index(props) {
     const [notice, setNotice] = useState(() => {
         try { const f = sessionStorage.getItem('jian.flash'); sessionStorage.removeItem('jian.flash'); return f; } catch { return null; }
     });
+    const activeNotice = flash.success || notice;
+    const activeError = flash.error || null;
 
     const cats = useMemo(() => categoriesOf(products), [products]);
     const q = query.trim().toLowerCase();
@@ -65,7 +69,8 @@ export default function Index(props) {
                 </div>
             </div>
 
-            {notice && <p role="status" className="mt-4 rounded-lg bg-emerald-50 px-4 py-3 font-heading text-sm font-bold text-emerald-800">{notice}</p>}
+            {activeNotice && <p role="status" className="mt-4 rounded-lg bg-emerald-50 px-4 py-3 font-heading text-sm font-bold text-emerald-800">{activeNotice}</p>}
+            {activeError && <p role="alert" className="mt-4 rounded-lg bg-red-50 px-4 py-3 font-heading text-sm font-bold text-red-700">{activeError}</p>}
 
             <div className="mt-5 flex flex-wrap gap-3">
                 <input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} aria-label="Cari produk" placeholder="Cari model / nama / slug..." className="w-full rounded-lg border border-neutral-300 bg-white px-4 py-2.5 sm:w-80" />

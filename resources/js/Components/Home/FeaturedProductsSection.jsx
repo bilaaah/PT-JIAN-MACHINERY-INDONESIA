@@ -1,14 +1,17 @@
 import { useMemo } from 'react';
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import SectionHeading from '../Common/SectionHeading';
 import { findProduct } from '../../data/catalog';
 import { loadProducts } from '../../data/productStore';
 
 export default function FeaturedProductsSection({ data }) {
     const { title, accent, items } = data;
+    const backend = usePage()?.props?.backend === true;
 
-    // Sinkronkan kartu produk unggulan Beranda dengan data katalog/admin terbaru
+    // Saat terhubung backend, gunakan data dari DB secara langsung.
+    // Pada mode preview standalone, sinkronkan dengan localStorage katalog/admin terbaru.
     const syncedItems = useMemo(() => {
+        if (backend) return items;
         const catalogList = loadProducts();
         return items.map((item) => {
             const matched = findProduct(catalogList, item.id);
@@ -19,7 +22,7 @@ export default function FeaturedProductsSection({ data }) {
                 image: matched.image || item.image,
             };
         });
-    }, [items]);
+    }, [items, backend]);
 
     return (
         <section id="produk-unggulan" className="relative bg-[#F5F5F5] py-16 sm:py-24 overflow-hidden">
