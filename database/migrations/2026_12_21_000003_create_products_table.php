@@ -10,23 +10,28 @@ return new class extends Migration
     {
         Schema::create('products', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('category_id')->nullable()->constrained('categories')->nullOnDelete();
-            $table->string('slug', 120)->unique();
-            $table->string('model_code', 100)->index();
-            $table->string('name', 160)->index();
+            $table->foreignId('category_id')
+                ->constrained('categories')
+                ->restrictOnDelete()
+                ->cascadeOnUpdate();
+
+            $table->string('name', 200);
+            $table->string('model_code', 100)->nullable();
+            $table->string('slug', 220)->unique();
             $table->string('brand', 100)->nullable();
-            $table->string('business_scale', 60)->nullable();
+            $table->string('business_scale', 100)->nullable();
             $table->text('short_description')->nullable();
             $table->longText('description')->nullable();
             $table->json('specifications')->nullable();
-            $table->json('i18n')->nullable();
-            $table->string('primary_image_path', 255)->nullable();
-            $table->boolean('is_featured')->default(false)->index();
-            $table->string('status', 20)->default('published')->index();
-            $table->unsignedInteger('sort_order')->default(0);
-            $table->timestamps();
+            $table->boolean('is_featured')->default(false);
+            $table->enum('status', ['draft', 'published', 'archived'])->default('published');
+            $table->timestamp('created_at')->useCurrent();
+            $table->timestamp('updated_at')->useCurrent()->useCurrentOnUpdate();
 
-            $table->index(['category_id', 'status']);
+            $table->index('model_code', 'idx_products_model_code');
+            $table->index('name', 'idx_products_name');
+            $table->index('is_featured', 'idx_products_featured');
+            $table->index('status', 'idx_products_status');
         });
     }
 

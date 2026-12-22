@@ -90,10 +90,15 @@ export default function Index({
 
     const raw = useMemo(() => (backend ? apiProducts : (provided ?? loadProducts())), [backend, apiProducts, provided]);
     const products = useMemo(() => raw.map((p) => localizeProduct(p, lang)), [raw, lang]);
-    const categories = useMemo(
-        () => (Array.isArray(serverCategories) && serverCategories.length > 0 ? [ALL, ...serverCategories] : categoriesOf(raw)),
-        [serverCategories, raw]
-    );
+    const categories = useMemo(() => {
+        if (Array.isArray(serverCategories) && serverCategories.length > 0) {
+            const names = serverCategories
+                .map((c) => (typeof c === 'string' ? c : c?.name ?? ''))
+                .filter(Boolean);
+            return [ALL, ...names];
+        }
+        return categoriesOf(raw);
+    }, [serverCategories, raw]);
 
     // Filter client-side hanya dipakai pada mode preview standalone (tanpa backend).
     const q = query.trim().toLowerCase();

@@ -7,10 +7,6 @@ use App\Models\User;
 
 class ProductPolicy
 {
-    /**
-     * Semua pengunjung dapat melihat daftar produk terpublikasi.
-     * Admin dapat melihat seluruh status (termasuk draft).
-     */
     public function viewAny(?User $user): bool
     {
         return true;
@@ -22,21 +18,49 @@ class ProductPolicy
             return true;
         }
 
-        return $user?->isAdmin() ?? false;
+        return $this->isAdmin($user);
     }
 
     public function create(User $user): bool
     {
-        return $user->isAdmin();
+        return $this->isAdmin($user);
     }
 
     public function update(User $user, Product $product): bool
     {
-        return $user->isAdmin();
+        return $this->isAdmin($user);
     }
 
     public function delete(User $user, Product $product): bool
     {
-        return $user->isAdmin();
+        return $this->isAdmin($user);
+    }
+
+    public function restore(User $user, Product $product): bool
+    {
+        return $this->isAdmin($user);
+    }
+
+    public function forceDelete(User $user, Product $product): bool
+    {
+        return $this->isAdmin($user);
+    }
+
+    private function isAdmin(?User $user): bool
+    {
+        if ($user === null) {
+            return false;
+        }
+
+        if (method_exists($user, 'isAdmin')) {
+            return (bool) $user->isAdmin();
+        }
+
+        $role = $user->role ?? $user->user_type ?? null;
+        if (is_string($role) && in_array(strtolower($role), ['admin', 'super_admin', 'superadmin'], true)) {
+            return true;
+        }
+
+        return (bool) ($user->is_admin ?? false);
     }
 }

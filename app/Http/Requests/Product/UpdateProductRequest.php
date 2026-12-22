@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Product;
 
 use App\Models\Product;
+use Illuminate\Validation\Rule;
 
 class UpdateProductRequest extends ProductFormRequest
 {
@@ -11,12 +12,25 @@ class UpdateProductRequest extends ProductFormRequest
      */
     public function rules(): array
     {
-        $slug = (string) ($this->route('product') instanceof Product
-            ? $this->route('product')->slug
-            : $this->route('slug', $this->route('product')));
+        $product = $this->route('product');
+        $productId = $product instanceof Product ? $product->id : $product;
 
-        $existing = Product::resolveBySlugOrAlias($slug);
+        $rules = [];
+        foreach ($this->baseRules() as $field => $fieldRules) {
+            $rules[$field] = array_merge(['sometimes'], (array) $fieldRules);
+        }
 
-        return $this->baseRules($existing);
+        $rules['slug'] = [
+            'sometimes',
+            'nullable',
+            'string',
+            'max:220',
+            Rule::unique('products', 'slug')->ignore($productId),
+            Rule::unique('product_slug_aliases', 'slug')->where(
+                fn ($query) => $query->where('product_id', '!=', $productId)
+            ),
+        ];
+
+        return $rules;
     }
 }

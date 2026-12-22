@@ -10,9 +10,14 @@ return new class extends Migration
     {
         Schema::create('product_slug_aliases', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('product_id')->constrained('products')->cascadeOnDelete();
-            $table->string('alias', 120)->unique();
-            $table->timestamps();
+            $table->foreignId('product_id')
+                ->constrained('products')
+                ->cascadeOnDelete()
+                ->cascadeOnUpdate();
+
+            $table->string('slug', 220)->unique();
+            $table->timestamp('created_at')->useCurrent();
+            $table->timestamp('updated_at')->useCurrent()->useCurrentOnUpdate();
         });
     }
 

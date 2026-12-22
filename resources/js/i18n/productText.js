@@ -5,6 +5,10 @@
 // Field yang tidak diisi jatuh ke teks dasar.
 
 const CATEGORY_EN = {
+    'Peralatan Kayu Solid': 'Solid Wood Equipment',
+    'Peralatan Panel': 'Panel Equipment',
+    'Peralatan Umum': 'General Equipment',
+    'Suku Cadang Mesin': 'Machine Spare Parts',
     'Pemotongan Kayu Solid': 'Solid Wood Cutting',
     'Penggilingan Kayu': 'Wood Planing',
     'Milling Kayu Solid': 'Solid Wood Milling',
@@ -127,11 +131,13 @@ export function specLabel(key, lang) {
 export function localizeProduct(product, lang) {
     if (!product) return product;
     const override = product.i18n?.[lang] ?? {};
+    const baseDesc = product.desc ?? product.description ?? '';
+    const baseSpecs = product.specs ?? product.specifications ?? {};
     return {
         ...product,
         name: override.name ?? product.name,
-        desc: override.desc ?? product.desc,
+        desc: override.desc ?? baseDesc,
         category: override.category ?? localizeCategory(product.category, lang),
-        specs: override.specs ?? Object.fromEntries(Object.entries(product.specs || {}).map(([k, v]) => [specLabel(k, lang), v])),
+        specs: override.specs ?? Object.fromEntries(Object.entries(baseSpecs).map(([k, v]) => [specLabel(k, lang), v])),
     };
 }
