@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Http\Controllers\Api\V1;
+
+use App\Http\Controllers\Controller;
+use App\Http\Resources\CategoryResource;
+use App\Models\Category;
+use App\Models\Product;
+use Illuminate\Http\JsonResponse;
+
+class CategoryController extends Controller
+{
+    public function index(): JsonResponse
+    {
+        $categories = Category::query()
+            ->active()
+            ->withCount([
+                'products' => fn ($query) => $query->where('status', Product::STATUS_PUBLISHED),
+            ])
+            ->orderBy('sort_order')
+            ->orderBy('name')
+            ->get();
+
+        return response()->json([
+            'success' => true,
+            'data' => CategoryResource::collection($categories),
+        ]);
+    }
+}
