@@ -22,7 +22,7 @@ export default function Gallery() {
     return (
         <MainLayout>
             <Head title={`${t('gallery.title')} — PT JIAN MACHINERY INDONESIA`} />
-            <section className="mx-auto max-w-6xl px-5 pt-36 pb-16">
+            <section className="mx-auto max-w-[1348px] px-3 pt-36 sm:px-6 pb-16">
                 <div className="flex flex-wrap items-center justify-between gap-5 rounded-2xl bg-neutral-200 p-5">
                     <h1 className="font-heading text-4xl font-extrabold sm:text-5xl">{t('gallery.title')}</h1>
                     <div role="group" className="grid w-full grid-cols-3 gap-3 sm:w-auto">
@@ -43,7 +43,7 @@ export default function Gallery() {
                 ) : (
                     <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                         {current.photos.map(({ file, caption }) => (
-                            <figure key={file} className="overflow-hidden rounded-xl bg-white shadow">
+                            <figure key={file} className="jian-glass-card overflow-hidden rounded-[20px]">
                                 <img src={`/images/${file}.jpg`} alt={t(caption)} loading="lazy" className="aspect-[4/3] w-full object-cover" />
                                 <figcaption className="p-3 font-heading font-bold">{t(caption)}</figcaption>
                             </figure>
@@ -54,10 +54,10 @@ export default function Gallery() {
                 <h2 className="mt-14 text-center font-heading text-3xl font-extrabold">{t('gallery.downloads')}</h2>
                 <div className="mt-6 grid gap-5 sm:grid-cols-2">
                     {DOWNLOADS.map((d) => (
-                        <div key={d} className="rounded-xl bg-white p-5 shadow">
+                        <div key={d} className="jian-glass-card rounded-[20px] p-5">
                             <h3 className="font-heading text-lg font-bold">{t(`gallery.${d}`)}</h3>
                             <p className="mt-1 text-sm">{t(`gallery.${d}.desc`)}</p>
-                            <a href={buildQuickWhatsAppUrl(t(`gallery.${d}.wa`))} target="_blank" rel="noopener noreferrer" className="jian-btn-gradient mt-4 inline-block rounded-md px-6 py-2 font-heading font-bold text-white">{t(`gallery.${d}.btn`)}</a>
+                            <a href={buildQuickWhatsAppUrl(t(`gallery.${d}.wa`))} target="_blank" rel="noopener noreferrer" className="jian-btn-gradient mt-4 inline-block rounded-[10px] px-6 py-2 font-heading font-bold text-white">{t(`gallery.${d}.btn`)}</a>
                         </div>
                     ))}
                 </div>
