@@ -2,7 +2,7 @@ import { COMPANY_INFO } from '../config/company.js';
 
 export const HOME_MOCK_PROPS = {
     hero: {
-        eyebrow: 'Berdiri 2006 di Tiongkok, 2023 di Indonesia',
+        eyebrow: 'Berdiri 2006 di China, 2023 di Indonesia',
         titleParts: {
             topFirst: 'PRESISI',
             topHighlight: 'DIGITAL',
@@ -12,6 +12,56 @@ export const HOME_MOCK_PROPS = {
         subtitle: COMPANY_INFO.shortDescription,
         primaryCta: 'Konsultasi Via WhatsApp',
         secondaryCta: 'Lihat Mesin',
+    },
+    coreValues: {
+        title: 'Nilai Utama',
+        accent: 'Kami',
+        subtitle:
+            'Teknologi Tepat untuk Hasil Kayu Lebih Akurat — Mitra Terbaik untuk Detail Sempurna Woodworking Anda.',
+        items: [
+            {
+                number: '01',
+                title: 'Teknologi Presisi High-End',
+                description:
+                    'Menghadirkan rangkaian mesin CNC kayu berteknologi mutakhir yang andal, presisi tinggi, dan efisien untuk berbagai skala usaha (UKM hingga industri manufaktur skala besar).',
+                image: '/images/cnc-machine.jpg',
+                imageAlt: 'Mesin CNC kayu berpresisi tinggi PT Jian Machinery Indonesia',
+            },
+            {
+                number: '02',
+                title: 'Dukungan Purna Jual Terbaik',
+                description:
+                    'Memberikan jaminan layanan purna jual (after-sales service) secara responsif serta didukung tim teknisi berpengalaman sesuai jam operasional perusahaan.',
+                image: '/images/value-service.jpg',
+                imageClass: '-scale-x-100 object-center',
+                imageAlt: 'Dukungan teknis dan layanan purna jual PT Jian Machinery Indonesia',
+            },
+            {
+                number: '03',
+                title: 'Suku Cadang Lengkap',
+                description:
+                    'Menjamin ketersediaan suku cadang (spare parts) secara lengkap bersama dukungan tim teknisi berpengalaman untuk menjaga keandalan mesin Anda.',
+                image: '/images/value-parts.jpg',
+                imageClass: '-scale-x-100 object-center',
+                imageAlt: 'Ketersediaan suku cadang lengkap mesin CNC kayu',
+            },
+            {
+                number: '04',
+                title: 'Edukasi & Pelatihan',
+                description:
+                    'Memberikan pelatihan operasional dan perawatan mesin secara komprehensif kepada pelanggan untuk memaksimalkan produktivitas dan hasil produksi kayu.',
+                image: '/images/value-training.jpg',
+                imageAlt: 'Pelatihan operasional dan perawatan mesin CNC kayu',
+            },
+            {
+                number: '05',
+                title: 'Solusi Kustomisasi Terintegrasi',
+                description:
+                    'Menyediakan konsultasi bisnis dan rekomendasi mesin yang tepat sasaran sesuai kebutuhan spesifik, anggaran, dan target produksi mitra usaha.',
+                image: '/images/value-custom.jpg',
+                imageAlt: 'Solusi kustomisasi mesin CNC kayu sesuai target produksi',
+            },
+        ],
     },
     featuredProducts: {
         title: 'Produk Unggulan',
@@ -51,16 +101,45 @@ export const HOME_MOCK_PROPS = {
             },
         ],
     },
+    businessScales: {
+        title: 'Pilih Mesin Sesuai Usaha Anda',
+        items: [
+            {
+                id: 'umkm',
+                title: 'UMKM',
+                description:
+                    'Menjembatani pelaku UMKM dengan pilihan mesin CNC kayu yang presisi, handal, dan efisien sesuai kebutuhan spesifik serta anggaran usaha Anda — Mesin Tangguh, Potongan Akurat.',
+                ctaLabel: 'Lihat Produk',
+                href: '/produk',
+            },
+            {
+                id: 'menengah',
+                title: 'Usaha Menengah',
+                description:
+                    'Memberikan konsultasi bisnis dan rekomendasi mesin tepat sasaran beserta pelatihan operasional dan perawatan untuk memaksimalkan produktivitas serta hasil produksi kayu.',
+                ctaLabel: 'Lihat Produk',
+                href: '/produk',
+            },
+            {
+                id: 'manufaktur',
+                title: 'Manufaktur',
+                description:
+                    'Menghadirkan teknologi mesin CNC kayu modern untuk menggerakkan digitalisasi serta efisiensi industri perkayuan dan mebel dengan dukungan layanan purna jual terbaik.',
+                ctaLabel: 'Lihat Produk',
+                href: '/produk',
+            },
+        ],
+    },
     aboutPreview: {
         title: 'TENTANG KAMI',
         milestones: [
             {
                 year: '2006',
-                text: 'Bermula dari Dongguan Jiyian Machinery Technology Co., LTD di Tiongkok, kami membangun fondasi manufaktur serta kemitraan dengan produsen mesin woodworking ternama untuk menghadirkan peralatan kayu solid, panel, dan suku cadang berstandar industri.',
+                text: 'Berdiri sejak tahun 2006 di China pada bidang penjualan mesin kayu (CNC), menghadirkan teknologi tepat untuk hasil kayu lebih akurat dan detail sempurna woodworking.',
             },
             {
                 year: '2023',
-                text: 'PT JIAN MACHINERY INDONESIA resmi beroperasi di Kecamatan Genuk, Kota Semarang, membawa layanan terpadu mulai dari perencanaan pra-penjualan seluruh pabrik, jaminan kualitas, pelatihan operator, hingga penyediaan suku cadang lengkap bagi industri perkayuan Indonesia.',
+                text: 'Berdiri di Indonesia pada tahun 2023 sebagai PT JIAN MACHINERY INDONESIA di Jl. Raya Semarang–Demak KM 5.5 No. 569, Kec. Genuk, Kota Semarang, untuk menjembatani pelaku UMKM hingga industri manufaktur kayu skala besar.',
             },
         ],
         ctaLabel: 'Lihat Selengkapnya',
@@ -73,7 +152,7 @@ export const HOME_MOCK_PROPS = {
     ctaBanner: {
         headlineLines: ['KEMBANGKAN', 'USAHA ANDA', 'SEKARANG'],
         image: '/images/hero-workshop.jpg',
-        hoursNote: `${COMPANY_INFO.operationalHours.weekdays.id} • ${COMPANY_INFO.operationalHours.saturday.id} • ${COMPANY_INFO.operationalHours.holidays.id}`,
+        hoursNote: `${COMPANY_INFO.operationalHours.weekdays.id} • ${COMPANY_INFO.operationalHours.saturday.id} • ${COMPANY_INFO.operationalHours.holidays.id} • ${COMPANY_INFO.operationalHours.responsePolicy.id}`,
     },
 };
 
@@ -90,6 +169,56 @@ export const HOME_MOCK_PROPS_EN = {
             'PT JIAN MACHINERY INDONESIA is your trusted partner for woodworking machinery needs. We connect SMEs to large-scale wood manufacturing industries with precise, reliable, and efficient CNC machines.',
         primaryCta: 'Consult via WhatsApp',
         secondaryCta: 'View Machines',
+    },
+    coreValues: {
+        title: 'Our Core',
+        accent: 'Values',
+        subtitle:
+            'The Right Technology for More Accurate Wood Results — Your Best Partner for Perfect Woodworking Detail.',
+        items: [
+            {
+                number: '01',
+                title: 'High-End Precision Technology',
+                description:
+                    'Delivering a lineup of advanced CNC woodworking machines that are reliable, high-precision, and efficient across business scales (SMEs to large-scale manufacturing).',
+                image: '/images/cnc-machine.jpg',
+                imageAlt: 'High-precision CNC woodworking machine from PT Jian Machinery Indonesia',
+            },
+            {
+                number: '02',
+                title: 'Best After-Sales Support',
+                description:
+                    'Providing responsive after-sales service backed by an experienced technical team within our official operational hours.',
+                image: '/images/value-service.jpg',
+                imageClass: '-scale-x-100 object-center',
+                imageAlt: 'After-sales technical support PT Jian Machinery Indonesia',
+            },
+            {
+                number: '03',
+                title: 'Complete Spare Parts',
+                description:
+                    'Ensuring comprehensive availability of spare parts alongside experienced technical support to maintain your CNC wood machinery performance.',
+                image: '/images/value-parts.jpg',
+                imageClass: '-scale-x-100 object-center',
+                imageAlt: 'Complete CNC woodworking spare parts availability',
+            },
+            {
+                number: '04',
+                title: 'Education & Training',
+                description:
+                    'Providing comprehensive machine operation and maintenance training for customers to maximize productivity and woodworking output.',
+                image: '/images/value-training.jpg',
+                imageAlt: 'Comprehensive machine operation and maintenance training',
+            },
+            {
+                number: '05',
+                title: 'Integrated Customization',
+                description:
+                    'Providing business consultation and targeted machine recommendations tailored to specific partner needs, budget, and production targets.',
+                image: '/images/value-custom.jpg',
+                imageAlt: 'Customized CNC woodworking machinery solutions',
+            },
+        ],
     },
     featuredProducts: {
         title: 'Our Featured',
@@ -129,16 +258,45 @@ export const HOME_MOCK_PROPS_EN = {
             },
         ],
     },
+    businessScales: {
+        title: 'Choose Machines for Your Scale',
+        items: [
+            {
+                id: 'umkm',
+                title: 'SMEs (UMKM)',
+                description:
+                    'Connecting SMEs with precise, reliable, and efficient CNC woodworking machinery matched to your workshop needs and budget — Robust Machines, Accurate Cuts.',
+                ctaLabel: 'View Products',
+                href: '/produk',
+            },
+            {
+                id: 'menengah',
+                title: 'Medium Enterprise',
+                description:
+                    'Providing business consultation and targeted machine recommendations along with operation and maintenance training to maximize woodworking productivity.',
+                ctaLabel: 'View Products',
+                href: '/produk',
+            },
+            {
+                id: 'manufaktur',
+                title: 'Manufacturing',
+                description:
+                    'Delivering modern CNC wood machinery technology to drive digitalization and efficiency in the woodworking and furniture industry with responsive after-sales service.',
+                ctaLabel: 'View Products',
+                href: '/produk',
+            },
+        ],
+    },
     aboutPreview: {
         title: 'ABOUT US',
         milestones: [
             {
                 year: '2006',
-                text: 'Starting from Dongguan Jiyian Machinery Technology Co., LTD in China, we built a manufacturing foundation and partnerships with leading woodworking machinery makers to deliver solid wood, panel, and industrial spare-part equipment.',
+                text: 'Established in 2006 in China focusing on CNC woodworking machinery sales, bringing the right technology for more accurate cuts and quality woodcraft.',
             },
             {
                 year: '2023',
-                text: 'PT JIAN MACHINERY INDONESIA officially began operations in Genuk District, Semarang, bringing integrated services from factory pre-sales planning, quality assurance, operator training, to complete spare parts for Indonesia’s woodworking industry.',
+                text: 'Established in 2023 in Indonesia as PT JIAN MACHINERY INDONESIA at Jl. Raya Semarang–Demak KM 5.5 No. 569, Genuk, Semarang, connecting SMEs to large-scale wood manufacturing industries.',
             },
         ],
         ctaLabel: 'Learn More',
@@ -177,7 +335,7 @@ export const HOME_MOCK_PROPS_EN = {
     ctaBanner: {
         headlineLines: ['GROW YOUR', 'BUSINESS', 'NOW'],
         image: '/images/hero-workshop.jpg',
-        hoursNote: `${COMPANY_INFO.operationalHours.weekdays.en} • ${COMPANY_INFO.operationalHours.saturday.en} • ${COMPANY_INFO.operationalHours.holidays.en}`,
+        hoursNote: `${COMPANY_INFO.operationalHours.weekdays.en} • ${COMPANY_INFO.operationalHours.saturday.en} • ${COMPANY_INFO.operationalHours.holidays.en} • ${COMPANY_INFO.operationalHours.responsePolicy.en}`,
     },
 };
 
@@ -187,25 +345,25 @@ export const SERVICES_MOCK_PROPS = {
         {
             id: 'layanan-purna-jual',
             title: 'Layanan Purna Jual',
-            image: '/images/factory-jian.jpg',
+            image: '/images/value-service.jpg',
             ctaLabel: 'Lihat Detail',
         },
         {
             id: 'suku-cadang',
             title: 'Suku Cadang',
-            image: '/images/produk/asah-gergaji.jpg',
+            image: '/images/value-parts.jpg',
             ctaLabel: 'Lihat Detail',
         },
         {
             id: 'pelatihan',
             title: 'Pelatihan',
-            image: '/images/hero-workshop.jpg',
+            image: '/images/value-training.jpg',
             ctaLabel: 'Lihat Detail',
         },
         {
             id: 'kustomisasi',
             title: 'Kustomisasi',
-            image: '/images/produk/069.jpg',
+            image: '/images/value-custom.jpg',
             ctaLabel: 'Lihat Detail',
         },
     ],
@@ -214,25 +372,25 @@ export const SERVICES_MOCK_PROPS = {
             id: 'layanan-purna-jual',
             title: 'Layanan Purna Jual',
             caption: '01 / Layanan Purna Jual',
-            image: '/images/factory-jian.jpg',
+            image: '/images/value-service.jpg',
             ctaLabel: 'Hubungi Layanan Purna Jual via WhatsApp',
             whatsappText:
                 'Halo PT JIAN MACHINERY INDONESIA, saya ingin berkonsultasi mengenai layanan purna jual mesin.',
             subCards: [
                 {
-                    title: 'Respons Pelanggan Sesuai Jam Operasional',
+                    title: 'Layanan Purna Jual Responsif',
                     description:
-                        'Tim kami melayani pertanyaan teknis dan kebutuhan purna jual sesuai jam operasional perusahaan: Senin–Jumat pukul 08.00–16.00 dan Sabtu pukul 08.00–12.00 (tanggal merah libur).',
+                        'Memberikan jaminan layanan purna jual (after-sales service) secara responsif untuk menunjang keandalan mesin CNC kayu Anda.',
                 },
                 {
-                    title: 'Dukungan Teknis & Debugging Mesin',
+                    title: 'Didukung Tim Teknisi Berpengalaman',
                     description:
-                        'Memberikan bimbingan teknis, penyetelan awal (debugging), serta dukungan purna jual oleh tim teknisi berpengalaman agar performa mesin tetap terjaga.',
+                        'Menghadirkan dukungan layanan teknis terbaik yang ditangani oleh tim teknisi berpengalaman di bidang mesin kayu CNC.',
                 },
                 {
-                    title: 'Jaminan Kualitas Penjualan',
+                    title: 'Respons Sesuai Jam Operasional',
                     description:
-                        'Komitmen mutu unit mesin dan layanan berkelanjutan untuk menunjang kelancaran operasional industri perkayuan dan mebel Anda.',
+                        'Tim kami melayani konsultasi dan dukungan teknis pada Senin–Jumat pukul 08.00–16.00 dan Sabtu pukul 08.00–12.00 (tanggal merah libur).',
                 },
             ],
         },
@@ -240,7 +398,7 @@ export const SERVICES_MOCK_PROPS = {
             id: 'suku-cadang',
             title: 'Suku Cadang',
             caption: '02 / Suku Cadang',
-            image: '/images/produk/asah-gergaji.jpg',
+            image: '/images/value-parts.jpg',
             ctaLabel: 'Tanyakan Suku Cadang via WhatsApp',
             whatsappText:
                 'Halo PT JIAN MACHINERY INDONESIA, saya ingin menanyakan ketersediaan suku cadang (spare parts) mesin.',
@@ -248,17 +406,17 @@ export const SERVICES_MOCK_PROPS = {
                 {
                     title: 'Ketersediaan Suku Cadang Lengkap',
                     description:
-                        'Mendukung penyediaan suku cadang kategori peralatan penggilingan & asah pisau, peralatan pengumpanan & konveyor, sistem pengisap debu, serta bahan aksesoris dan mata pisau habis pakai.',
+                        'Menjamin ketersediaan suku cadang (spare parts) yang lengkap sebagai bagian dari dukungan purna jual dan layanan teknis terbaik.',
                 },
                 {
-                    title: 'Konsultasi Kecocokan Komponen',
+                    title: 'Menjaga Keandalan & Efisiensi Mesin',
                     description:
-                        'Kirimkan informasi tipe mesin atau kebutuhan part Anda melalui WhatsApp resmi agar tim kami memastikan spesifikasi yang tepat.',
+                        'Mendukung mesin CNC kayu Anda tetap presisi, handal, dan efisien untuk operasional UMKM hingga industri manufaktur kayu skala besar.',
                 },
                 {
-                    title: 'Layanan Pemesanan Sesuai Jam Operasional',
+                    title: 'Pengecekan via WhatsApp Resmi',
                     description:
-                        'Pemesanan dan pengecekan suku cadang diproses setiap Senin–Jumat (08.00–16.00) dan Sabtu (08.00–12.00), kecuali tanggal merah.',
+                        'Informasi dan kebutuhan suku cadang dilayani melalui WhatsApp resmi setiap Senin–Jumat (08.00–16.00) dan Sabtu (08.00–12.00), tanggal merah libur.',
                 },
             ],
         },
@@ -266,7 +424,7 @@ export const SERVICES_MOCK_PROPS = {
             id: 'pelatihan',
             title: 'Pelatihan',
             caption: '03 / Pelatihan',
-            image: '/images/hero-workshop.jpg',
+            image: '/images/value-training.jpg',
             ctaLabel: 'Konsultasi Pelatihan via WhatsApp',
             whatsappText:
                 'Halo PT JIAN MACHINERY INDONESIA, saya ingin berkonsultasi mengenai pelatihan operasional mesin.',
@@ -274,17 +432,17 @@ export const SERVICES_MOCK_PROPS = {
                 {
                     title: 'Edukasi & Transfer Pengetahuan',
                     description:
-                        'Memberikan pelatihan operasional serta perawatan mesin secara komprehensif kepada pelanggan agar hasil produksi kayu lebih akurat dan konsisten.',
+                        'Menghadirkan program edukasi dan transfer pengetahuan agar pelanggan menguasai teknologi mesin CNC kayu secara optimal.',
                 },
                 {
                     title: 'Pelatihan Operasional & Perawatan',
                     description:
-                        'Membantu operator memahami pengoperasian mesin CNC kayu maupun peralatan konvensional serta langkah perawatan berkala untuk memaksimalkan produktivitas.',
+                        'Memberikan pelatihan operasional serta perawatan mesin secara komprehensif kepada pelanggan untuk memaksimalkan produktivitas dan hasil produksi kayu.',
                 },
                 {
-                    title: 'Pendampingan Tim Berpengalaman',
+                    title: 'Hasil Kayu Lebih Akurat',
                     description:
-                        'Pelaksanaan dan koordinasi jadwal pelatihan dibantu langsung oleh tim teknisi kami sesuai kesepakatan operasional.',
+                        'Membantu mitra usaha menerapkan teknologi tepat untuk hasil kayu lebih akurat dan detail sempurna woodworking Anda.',
                 },
             ],
         },
@@ -292,25 +450,25 @@ export const SERVICES_MOCK_PROPS = {
             id: 'kustomisasi',
             title: 'Kustomisasi',
             caption: '04 / Kustomisasi',
-            image: '/images/produk/069.jpg',
+            image: '/images/value-custom.jpg',
             ctaLabel: 'Konsultasi Kustomisasi via WhatsApp',
             whatsappText:
                 'Halo PT JIAN MACHINERY INDONESIA, saya ingin berkonsultasi mengenai rekomendasi & kustomisasi mesin.',
             subCards: [
                 {
-                    title: 'Perencanaan Pra-Penjualan Seluruh Pabrik',
+                    title: 'Solusi Kustomisasi Terintegrasi',
                     description:
-                        'Layanan konsultasi perencanaan kebutuhan mesin pabrik secara menyeluruh agar tata letak dan alur kerja workshop berjalan efisien.',
+                        'Menyediakan konsultasi bisnis untuk menentukan solusi mesin CNC kayu modern sesuai alur dan kebutuhan usaha Anda.',
                 },
                 {
-                    title: '4 Kategori Mesin & Peralatan Terpadu',
+                    title: 'Rekomendasi Mesin Tepat Sasaran',
                     description:
-                        'Menyediakan solusi kategori Peralatan Kayu Solid (A), Peralatan Panel (B), Peralatan Umum (C), hingga Suku Cadang Mesin (D).',
+                        'Memberikan rekomendasi mesin yang tepat sasaran sesuai kebutuhan spesifik, anggaran, serta target produksi mitra usaha.',
                 },
                 {
-                    title: 'Sesuai Kebutuhan, Anggaran & Target Produksi',
+                    title: 'Untuk UMKM hingga Skala Besar',
                     description:
-                        'Rekomendasi mesin yang tepat sasaran dari skala UMKM hingga industri manufaktur kayu skala besar sesuai kebutuhan spesifik mitra usaha.',
+                        'Menjembatani pelaku UMKM hingga industri manufaktur kayu skala besar dengan mesin-mesin yang presisi, handal, dan efisien.',
                 },
             ],
         },
@@ -323,25 +481,25 @@ export const SERVICES_MOCK_PROPS_EN = {
         {
             id: 'layanan-purna-jual',
             title: 'After-Sales Service',
-            image: '/images/factory-jian.jpg',
+            image: '/images/value-service.jpg',
             ctaLabel: 'View Details',
         },
         {
             id: 'suku-cadang',
             title: 'Spare Parts',
-            image: '/images/produk/asah-gergaji.jpg',
+            image: '/images/value-parts.jpg',
             ctaLabel: 'View Details',
         },
         {
             id: 'pelatihan',
             title: 'Training',
-            image: '/images/hero-workshop.jpg',
+            image: '/images/value-training.jpg',
             ctaLabel: 'View Details',
         },
         {
             id: 'kustomisasi',
             title: 'Customization',
-            image: '/images/produk/069.jpg',
+            image: '/images/value-custom.jpg',
             ctaLabel: 'View Details',
         },
     ],
@@ -350,25 +508,25 @@ export const SERVICES_MOCK_PROPS_EN = {
             id: 'layanan-purna-jual',
             title: 'After-Sales Service',
             caption: '01 / After-Sales Service',
-            image: '/images/factory-jian.jpg',
+            image: '/images/value-service.jpg',
             ctaLabel: 'Contact After-Sales via WhatsApp',
             whatsappText:
                 'Hello PT JIAN MACHINERY INDONESIA, I would like to inquire about after-sales machine service.',
             subCards: [
                 {
-                    title: 'Customer Response Within Operational Hours',
+                    title: 'Responsive After-Sales Support',
                     description:
-                        'Our team handles technical inquiries and after-sales support during official operational hours: Monday–Friday 08:00–16:00 and Saturday 08:00–12:00 (closed on public holidays).',
+                        'Providing responsive after-sales service assurance to maintain the reliability of your CNC woodworking machinery.',
                 },
                 {
-                    title: 'Technical Support & Debugging',
+                    title: 'Experienced Technical Team',
                     description:
-                        'Providing technical guidance, machine debugging, and after-sales support by experienced technicians to keep your machinery running reliably.',
+                        'Delivering top technical support handled by an experienced CNC woodworking machinery technical team.',
                 },
                 {
-                    title: 'Sales Quality Assurance',
+                    title: 'Response Within Operational Hours',
                     description:
-                        'Commitment to machine quality and continuous service support for Indonesia’s woodworking and furniture businesses.',
+                        'Our team handles inquiries and technical support Monday–Friday 08:00–16:00 and Saturday 08:00–12:00 (closed on public holidays).',
                 },
             ],
         },
@@ -376,7 +534,7 @@ export const SERVICES_MOCK_PROPS_EN = {
             id: 'suku-cadang',
             title: 'Spare Parts',
             caption: '02 / Spare Parts',
-            image: '/images/produk/asah-gergaji.jpg',
+            image: '/images/value-parts.jpg',
             ctaLabel: 'Inquire Spare Parts via WhatsApp',
             whatsappText:
                 'Hello PT JIAN MACHINERY INDONESIA, I would like to inquire about machine spare parts.',
@@ -384,17 +542,17 @@ export const SERVICES_MOCK_PROPS_EN = {
                 {
                     title: 'Complete Spare Parts Availability',
                     description:
-                        'Supporting blade grinding equipment, feeding & conveyor equipment, dust collection systems, as well as consumable router bits and accessories.',
+                        'Guaranteeing comprehensive spare parts availability as part of our best after-sales and technical support.',
                 },
                 {
-                    title: 'Component Compatibility Consultation',
+                    title: 'Maintaining Precision & Efficiency',
                     description:
-                        'Send your machine model or component details via official WhatsApp so our team can verify exact compatibility.',
+                        'Keeping your CNC wood machinery precise, reliable, and efficient for both SMEs and large-scale wood manufacturers.',
                 },
                 {
-                    title: 'Processed During Operational Hours',
+                    title: 'Verified via Official WhatsApp',
                     description:
-                        'Spare parts inquiries and orders are processed Monday–Friday (08:00–16:00) and Saturday (08:00–12:00), excluding public holidays.',
+                        'Spare parts inquiries are served via official WhatsApp Monday–Friday (08:00–16:00) and Saturday (08:00–12:00), excluding public holidays.',
                 },
             ],
         },
@@ -402,7 +560,7 @@ export const SERVICES_MOCK_PROPS_EN = {
             id: 'pelatihan',
             title: 'Training',
             caption: '03 / Training',
-            image: '/images/hero-workshop.jpg',
+            image: '/images/value-training.jpg',
             ctaLabel: 'Consult Training via WhatsApp',
             whatsappText:
                 'Hello PT JIAN MACHINERY INDONESIA, I would like to consult about operator training.',
@@ -410,17 +568,17 @@ export const SERVICES_MOCK_PROPS_EN = {
                 {
                     title: 'Education & Knowledge Transfer',
                     description:
-                        'Providing comprehensive operational and machine maintenance training to help customers achieve consistent, accurate woodworking output.',
+                        'Delivering education and knowledge transfer so customers master modern CNC wood machinery operation effectively.',
                 },
                 {
-                    title: 'Operation & Maintenance Guidance',
+                    title: 'Operation & Maintenance Training',
                     description:
-                        'Helping operators master CNC and conventional wood machinery operation as well as routine care to maximize workshop productivity.',
+                        'Providing comprehensive machine operation and maintenance training to maximize productivity and woodworking output.',
                 },
                 {
-                    title: 'Experienced Technical Team',
+                    title: 'More Accurate Wood Results',
                     description:
-                        'Training coordination and guidance are conducted by our experienced technical team based on agreed operational schedules.',
+                        'Helping partners apply the right technology for more accurate woodcuts and seamless woodworking detail.',
                 },
             ],
         },
@@ -428,25 +586,25 @@ export const SERVICES_MOCK_PROPS_EN = {
             id: 'kustomisasi',
             title: 'Customization',
             caption: '04 / Customization',
-            image: '/images/produk/069.jpg',
+            image: '/images/value-custom.jpg',
             ctaLabel: 'Consult Customization via WhatsApp',
             whatsappText:
                 'Hello PT JIAN MACHINERY INDONESIA, I would like to consult about machine customization & recommendations.',
             subCards: [
                 {
-                    title: 'Whole-Factory Pre-Sales Planning',
+                    title: 'Integrated Customization Solutions',
                     description:
-                        'Comprehensive machinery planning consultation to ensure efficient factory layout and workshop production workflow.',
+                        'Offering business consultation to determine modern CNC woodworking machinery solutions aligned with your needs.',
                 },
                 {
-                    title: '4 Integrated Equipment Categories',
+                    title: 'Targeted Machine Recommendations',
                     description:
-                        'Covering Solid Wood Equipment (A), Panel Equipment (B), General Equipment (C), and Machine Spare Parts (D).',
+                        'Providing accurate machine recommendations tailored to specific partner needs, budget, and production targets.',
                 },
                 {
-                    title: 'Tailored to Needs, Budget & Output',
+                    title: 'For SMEs to Large-Scale Industry',
                     description:
-                        'Targeted machinery recommendations from growing SMEs to large-scale wood manufacturers aligned with specific production goals.',
+                        'Bridging SMEs through large-scale wood manufacturers with precise, reliable, and efficient machinery.',
                 },
             ],
         },
@@ -457,7 +615,7 @@ export const ABOUT_MOCK_PROPS = {
     hero: {
         title: 'TENTANG KAMI',
         description:
-            'Didukung grup manufaktur Dongguan Jiyian Machinery Technology Co., LTD sejak 2006, PT JIAN MACHINERY INDONESIA hadir di Semarang untuk menjembatani pelaku UMKM hingga industri manufaktur kayu skala besar dengan mesin CNC yang presisi, handal, dan efisien serta layanan purna jual terpercaya.',
+            'Didirikan pada tahun 2006 di China dan tahun 2023 di Indonesia, PT JIAN MACHINERY INDONESIA bergerak di bidang penjualan mesin kayu (CNC) — menjembatani pelaku UMKM hingga industri manufaktur kayu skala besar dengan mesin-mesin yang presisi, handal, dan efisien.',
         image: '/images/factory-jian.jpg',
     },
     whoWeAre: {
@@ -479,15 +637,15 @@ export const ABOUT_MOCK_PROPS = {
     milestones: [
         {
             year: '2006',
-            location: 'Dongguan, Tiongkok',
+            location: 'China',
             description:
-                'Dongguan Jiyian Machinery Technology Co., LTD berdiri pada tahun 2006 dengan fokus penjualan dan rekayasa mesin pertukangan kayu, bermitra dengan produsen ternama untuk menghadirkan peralatan kayu solid, panel, umum, serta suku cadang berkualitas.',
+                'Didirikan pada tahun 2006 di China dengan fokus penjualan mesin kayu (CNC) berteknologi tepat untuk hasil kayu lebih akurat dan detail sempurna woodworking.',
         },
         {
             year: '2023',
-            location: 'Semarang, Indonesia',
+            location: 'Indonesia — Semarang',
             description:
-                'PT JIAN MACHINERY INDONESIA resmi beroperasi di Kecamatan Genuk, Kota Semarang, membawa layanan terpadu mulai dari perencanaan pra-penjualan seluruh pabrik, penyediaan mesin CNC kayu, pelatihan operator, hingga suku cadang.',
+                'Didirikan di Indonesia pada tahun 2023 sebagai PT JIAN MACHINERY INDONESIA di Jl. Raya Semarang–Demak KM 5.5 No. 569, Kec. Genuk, Kota Semarang, untuk melayani kebutuhan mesin kayu presisi dari UMKM hingga skala besar.',
         },
     ],
     vision: COMPANY_INFO.vision,
@@ -502,7 +660,7 @@ export const ABOUT_MOCK_PROPS_EN = {
     hero: {
         title: 'ABOUT US',
         description:
-            'Backed by Dongguan Jiyian Machinery Technology Co., LTD since 2006, PT JIAN MACHINERY INDONESIA operates in Semarang to connect SMEs through large-scale wood manufacturers with precise, reliable, and efficient CNC woodworking machinery.',
+            'Established in 2006 in China and 2023 in Indonesia, PT JIAN MACHINERY INDONESIA specializes in CNC woodworking machinery sales — connecting SMEs through large-scale wood manufacturers with precise, reliable, and efficient machines.',
         image: '/images/factory-jian.jpg',
     },
     whoWeAre: {
@@ -524,15 +682,15 @@ export const ABOUT_MOCK_PROPS_EN = {
     milestones: [
         {
             year: '2006',
-            location: 'Dongguan, China',
+            location: 'China',
             description:
-                'Dongguan Jiyian Machinery Technology Co., LTD was founded in 2006 focusing on woodworking machinery sales and engineering, partnering with trusted manufacturers across solid wood, panel, general machinery, and spare parts.',
+                'Established in 2006 in China focusing on CNC woodworking machinery sales with the right technology for more accurate woodcuts and quality craft.',
         },
         {
             year: '2023',
-            location: 'Semarang, Indonesia',
+            location: 'Indonesia — Semarang',
             description:
-                'PT JIAN MACHINERY INDONESIA officially began operations in Genuk District, Semarang, delivering whole-factory pre-sales planning, CNC woodworking machinery, operator training, and after-sales spare parts support.',
+                'Established in Indonesia in 2023 as PT JIAN MACHINERY INDONESIA at Jl. Raya Semarang–Demak KM 5.5 No. 569, Genuk, Semarang, serving precision CNC machinery needs from SMEs to large-scale factories.',
         },
     ],
     vision: HOME_MOCK_PROPS_EN.aboutPreview.visionText,

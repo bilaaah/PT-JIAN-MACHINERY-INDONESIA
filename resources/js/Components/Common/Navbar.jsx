@@ -35,7 +35,7 @@ export default function Navbar() {
 
     return (
         <header className="fixed inset-x-0 top-0 z-50 px-3 pt-4 sm:px-6 lg:pt-7">
-            <div className="jian-glass-card mx-auto flex h-[68px] lg:h-[74px] max-w-[1300px] items-center justify-between rounded-[19px] px-5 sm:px-8 lg:px-10">
+            <div className="jian-navbar-surface mx-auto flex h-[68px] lg:h-[74px] max-w-[1300px] items-center justify-between rounded-[19px] px-5 sm:px-8 lg:px-10">
                 {/* Logo kiri */}
                 <Link
                     href="/"

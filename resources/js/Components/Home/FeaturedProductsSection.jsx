@@ -25,7 +25,7 @@ export default function FeaturedProductsSection({ data }) {
     }, [items, backend]);
 
     return (
-        <section id="produk-unggulan" className="relative bg-[#F5F5F5] py-16 sm:py-24 overflow-hidden">
+        <section id="produk-unggulan" className="relative bg-[#F5F5F5] py-12 sm:py-24 overflow-hidden">
             {/* Ambient Orbs halus */}
             <div
                 aria-hidden="true"
@@ -39,14 +39,14 @@ export default function FeaturedProductsSection({ data }) {
             <div className="relative mx-auto max-w-[1340px] px-4 sm:px-6 lg:px-5">
                 <SectionHeading title={title} accent={accent} />
 
-                <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="mt-8 sm:mt-14 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
                     {syncedItems.map((product) => (
                         <article
                             key={product.id}
-                            className="jian-glass-card flex flex-col justify-between rounded-[30px] p-5 sm:p-6 transition-transform duration-300 hover:-translate-y-1"
+                            className="jian-glass-card flex flex-col justify-between rounded-[16px] sm:rounded-[30px] p-3 sm:p-6 transition-transform duration-300 hover:-translate-y-1"
                         >
                             <div>
-                                <div className="h-[198px] w-full overflow-hidden rounded-t-[16px] bg-white">
+                                <div className="h-[115px] sm:h-[198px] w-full overflow-hidden rounded-t-[10px] sm:rounded-t-[16px] bg-white">
                                     <img
                                         src={product.image}
                                         alt={product.name}
@@ -56,18 +56,18 @@ export default function FeaturedProductsSection({ data }) {
                                     />
                                 </div>
 
-                                <h3 className="font-figtree mt-4 text-2xl xl:text-[29.12px] font-bold leading-[35px] text-[#3C3C3C]">
+                                <h3 className="font-figtree mt-2.5 sm:mt-4 text-[15px] sm:text-2xl xl:text-[26px] font-bold leading-snug text-[#3C3C3C]">
                                     {product.name}
                                 </h3>
-                                <p className="font-spectral mt-2.5 text-base sm:text-[18px] leading-[115%] text-[#3C3C3C]">
+                                <p className="font-spectral mt-1.5 sm:mt-2.5 text-[12px] sm:text-[16px] leading-[1.35] sm:leading-[1.4] text-[#3C3C3C]/90 line-clamp-3 sm:line-clamp-none">
                                     {product.description}
                                 </p>
                             </div>
 
-                            <div className="mt-6 flex justify-end">
+                            <div className="mt-3 sm:mt-6 flex justify-end">
                                 <Link
                                     href={`/produk/${product.id}`}
-                                    className="jian-btn-gradient inline-flex h-[44.33px] w-[165px] items-center justify-center rounded-[10px] font-figtree text-[18px] font-bold leading-[22px] text-white transition-all"
+                                    className="jian-btn-gradient inline-flex h-[34px] sm:h-[44.33px] w-full sm:w-[165px] items-center justify-center rounded-[8px] sm:rounded-[10px] font-figtree text-[12.5px] sm:text-[18px] font-bold leading-none text-white transition-all"
                                 >
                                     {product.ctaLabel}
                                 </Link>

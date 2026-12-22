@@ -196,6 +196,11 @@ export default function Footer() {
                                                 ? COMPANY_INFO.operationalHours.holidays.en
                                                 : COMPANY_INFO.operationalHours.holidays.id}
                                         </p>
+                                        <p className="font-medium text-[#3C3C3C]">
+                                            {lang === 'en'
+                                                ? COMPANY_INFO.operationalHours.responsePolicy.en
+                                                : COMPANY_INFO.operationalHours.responsePolicy.id}
+                                        </p>
                                     </div>
                                 </div>
                             </div>
