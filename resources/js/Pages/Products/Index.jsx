@@ -108,7 +108,7 @@ export default function Index({
     return (
         <MainLayout>
             <Head title={`${t('products.title')} — PT JIAN MACHINERY INDONESIA`} />
-            <section className="mx-auto max-w-6xl px-5 pt-36 pb-20">
+            <section className="mx-auto max-w-[1348px] px-3 pt-36 sm:px-6 pb-20">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                     <h1 className="font-heading text-5xl font-extrabold">{t('products.title')}</h1>
                     <input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} aria-label={t('products.searchLabel')} placeholder={t('products.searchPlaceholder')} className="w-full rounded-full bg-white px-5 py-3 shadow sm:w-72" />
@@ -124,11 +124,14 @@ export default function Index({
                 {!loading && visibleItems.length === 0 && !apiError && <p className="mt-10">{t('products.none')}</p>}
                 <div className={`mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 transition-opacity ${loading ? 'opacity-60' : 'opacity-100'}`}>
                     {visibleItems.map((p) => (
-                        <article key={p.slug} className="flex flex-col rounded-2xl bg-white/60 p-3 shadow-md">
+                        <article key={p.slug} className="flex flex-col jian-glass-card rounded-[30px] p-4">
                             <ProductImage src={p.image} alt={`${p.model} ${p.name}`} className="aspect-[4/3] w-full rounded-lg bg-white object-contain" />
                             <h2 className="mt-3 font-heading text-lg font-bold">{p.model}</h2>
-                            <p className="flex-1 text-sm">{p.name !== p.model && p.name}</p>
-                            <Link href={`/produk/${p.slug}`} className="jian-btn-gradient mt-4 self-end rounded-md px-4 py-2 font-heading text-sm font-bold text-white">{t('products.viewDetail')}</Link>
+                            <div className="flex-1 text-sm">
+                                {p.name !== p.model && <p>{p.name}</p>}
+                                {p.desc && <p className="mt-1 line-clamp-3 text-brand-muted">{p.desc}</p>}
+                            </div>
+                            <Link href={`/produk/${p.slug}`} className="jian-btn-gradient mt-4 self-end rounded-[10px] px-4 py-2 font-heading text-sm font-bold text-white">{t('products.viewDetail')}</Link>
                         </article>
                     ))}
                 </div>

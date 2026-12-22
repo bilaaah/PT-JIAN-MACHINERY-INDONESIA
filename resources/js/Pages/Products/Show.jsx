@@ -28,7 +28,7 @@ export default function Show({ product }) {
     return (
         <MainLayout>
             <Head title={p ? `${p.model} — ${p.name}` : t('show.notFound')} />
-            <section className="mx-auto max-w-6xl px-5 pt-36 pb-20">
+            <section className="mx-auto max-w-[1348px] px-3 pt-36 sm:px-6 pb-20">
                 <Link href="/produk" aria-label={t('show.back')} className="inline-flex rounded-full p-1 hover:text-brand-orange"><ArrowLeft className="size-6" /></Link>
                 <nav aria-label={t('show.breadcrumb')} className="mt-1 font-heading text-sm font-bold">
                     <Link href="/">{t('show.home')}</Link> &gt; <Link href="/produk">{t('products.title')}</Link> &gt; {p?.model}
@@ -59,7 +59,7 @@ export default function Show({ product }) {
                             <div>
                                 <h1 className="border-b-2 border-brand-orange pb-2 font-heading text-4xl font-extrabold">{p.model}</h1>
                                 <p className="mt-3">{p.name}</p>
-                                <a href={buildQuickWhatsAppUrl(t('show.wa', { model: p.model, name: p.name }))} target="_blank" rel="noopener noreferrer" className="jian-btn-gradient mt-4 inline-flex items-center gap-2 rounded-md px-5 py-2 font-heading font-bold text-white">
+                                <a href={buildQuickWhatsAppUrl(t('show.wa', { model: p.model, name: p.name }))} target="_blank" rel="noopener noreferrer" className="jian-btn-gradient mt-4 inline-flex items-center gap-2 rounded-[10px] px-5 py-2 font-heading font-bold text-white">
                                     <WhatsAppIcon className="size-4" />{t('show.cta')}
                                 </a>
                                 <details open className="mt-4 border-b border-brand-orange pb-3">
