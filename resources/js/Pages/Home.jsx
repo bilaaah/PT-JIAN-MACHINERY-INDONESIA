@@ -33,7 +33,27 @@ export default function Home({
     const ctaData = !isEn && ctaBanner ? ctaBanner : localized.ctaBanner;
 
     let featuredData = localized.featuredProducts;
-    if (featuredProducts?.items?.length) {
+    if (Array.isArray(featuredProducts) && featuredProducts.length > 0) {
+        featuredData = {
+            ...localized.featuredProducts,
+            items: featuredProducts.map((product) => {
+                const key = product.slug ?? product.id;
+                const translated = isEn
+                    ? localized.featuredProducts.items.find((enItem) => enItem.id === key)
+                    : null;
+                return {
+                    id: key,
+                    slug: product.slug,
+                    name: translated?.name ?? product.name,
+                    description:
+                        translated?.description ??
+                        (product.short_description || product.description || ''),
+                    image: product.image || '',
+                    ctaLabel: translated?.ctaLabel ?? (isEn ? 'View Details' : 'Lihat Detail'),
+                };
+            }),
+        };
+    } else if (featuredProducts?.items?.length) {
         featuredData = {
             title: isEn ? localized.featuredProducts.title : featuredProducts.title,
             accent: isEn ? localized.featuredProducts.accent : featuredProducts.accent,

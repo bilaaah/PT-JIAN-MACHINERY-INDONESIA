@@ -2,40 +2,38 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\CategoryResource;
+use App\Http\Resources\ProductResource;
+use App\Models\Category;
 use App\Models\Product;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class HomeController extends Controller
 {
-    public function index(): Response
+    public function index(Request $request): Response
     {
-        $featured = Product::query()
+        $categories = Category::query()
+            ->active()
+            ->ordered()
+            ->withCount([
+                'products' => fn ($query) => $query->where('status', Product::STATUS_PUBLISHED),
+            ])
+            ->get();
+
+        $featuredProducts = Product::query()
             ->with(['category', 'images'])
             ->published()
             ->featured()
-            ->orderBy('sort_order')
-            ->limit(4)
+            ->orderByDesc('updated_at')
+            ->limit(8)
             ->get();
 
-        $featuredProps = null;
-        if ($featured->isNotEmpty()) {
-            $featuredProps = [
-                'title' => 'Produk Unggulan',
-                'accent' => 'Kami',
-                'items' => $featured->map(fn (Product $p) => [
-                    'id' => $p->slug,
-                    'name' => $p->model_code.' '.$p->name,
-                    'description' => $p->short_description ?: ($p->description ?: "{$p->name} kategori {$p->category?->name}."),
-                    'image' => $p->primary_image_path ?: ($p->images->first()?->file_path ?? '/images/produk/001.jpg'),
-                    'ctaLabel' => 'Lihat Detail',
-                ])->values()->all(),
-            ];
-        }
-
-        // Halaman company profile lain tetap statis dari fallback mockPages.js.
-        return Inertia::render('Home', array_filter([
-            'featuredProducts' => $featuredProps,
-        ], fn ($val) => $val !== null));
+        return Inertia::render('Home', [
+            'backend' => true,
+            'categories' => CategoryResource::collection($categories)->resolve($request),
+            'featuredProducts' => ProductResource::collection($featuredProducts)->resolve($request),
+        ]);
     }
 }

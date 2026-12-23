@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\CategoryResource;
+use App\Http\Resources\ProductResource;
 use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
@@ -12,56 +14,49 @@ class ProductController extends Controller
 {
     public function index(Request $request): Response
     {
-        $validated = $request->validate([
-            'q' => ['nullable', 'string', 'max:100'],
-            'category' => ['nullable', 'string', 'max:100'],
-            'page' => ['nullable', 'integer', 'min:1'],
-            'per_page' => ['nullable', 'integer', 'min:1', 'max:50'],
-        ]);
+        $perPage = min(max((int) $request->integer('per_page', 12), 1), 100);
 
-        $perPage = (int) ($validated['per_page'] ?? 12);
+        $filters = $request->all();
+        $filters['status'] = Product::STATUS_PUBLISHED;
 
-        $paginator = Product::query()
+        $products = Product::query()
             ->with(['category', 'images'])
             ->published()
-            ->filter($validated)
+            ->filter($filters)
             ->paginate($perPage)
-            ->withQueryString();
+            ->appends($request->query());
 
         $categories = Category::query()
             ->active()
-            ->orderBy('sort_order')
-            ->orderBy('name')
-            ->pluck('name')
-            ->values()
-            ->all();
+            ->ordered()
+            ->withCount([
+                'products' => fn ($query) => $query->where('status', Product::STATUS_PUBLISHED),
+            ])
+            ->get();
 
         return Inertia::render('Products/Index', [
-            'products' => collect($paginator->items())->map(fn (Product $p) => $p->toFrontendArray())->values()->all(),
-            'categories' => $categories,
+            'backend' => true,
+            'products' => ProductResource::collection($products)->resolve($request),
+            'categories' => CategoryResource::collection($categories)->resolve($request),
             'meta' => [
-                'current_page' => $paginator->currentPage(),
-                'per_page' => $paginator->perPage(),
-                'total' => $paginator->total(),
-                'last_page' => $paginator->lastPage(),
+                'current_page' => $products->currentPage(),
+                'last_page' => $products->lastPage(),
+                'per_page' => $products->perPage(),
+                'total' => $products->total(),
             ],
-            'filters' => [
-                'q' => (string) ($validated['q'] ?? ''),
-                'category' => (string) ($validated['category'] ?? 'Semua'),
-            ],
+            'filters' => $request->only(['category', 'q', 'sort']),
         ]);
     }
 
-    public function show(string $slug): Response
+    public function show(Request $request, string $slug): Response
     {
         $product = Product::resolveBySlugOrAlias($slug, onlyPublished: true);
 
-        if (! $product) {
-            abort(404);
-        }
+        abort_if(! $product, 404);
 
         return Inertia::render('Products/Show', [
-            'product' => $product->toFrontendArray(),
+            'backend' => true,
+            'product' => (new ProductResource($product))->resolve($request),
         ]);
     }
 }

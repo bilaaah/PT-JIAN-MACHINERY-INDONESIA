@@ -5,17 +5,13 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Str;
 
 class Category extends Model
 {
     use HasFactory;
 
     protected $fillable = [
-        'parent_id',
-        'code',
         'name',
         'slug',
         'description',
@@ -26,28 +22,14 @@ class Category extends Model
     protected function casts(): array
     {
         return [
-            'is_active' => 'boolean',
             'sort_order' => 'integer',
+            'is_active' => 'boolean',
         ];
     }
 
-    protected static function booted(): void
+    public function getRouteKeyName(): string
     {
-        static::creating(function (Category $category): void {
-            if (empty($category->slug)) {
-                $category->slug = Str::slug($category->name);
-            }
-        });
-    }
-
-    public function parent(): BelongsTo
-    {
-        return $this->belongsTo(self::class, 'parent_id');
-    }
-
-    public function children(): HasMany
-    {
-        return $this->hasMany(self::class, 'parent_id')->orderBy('sort_order');
+        return 'slug';
     }
 
     public function products(): HasMany
@@ -58,5 +40,25 @@ class Category extends Model
     public function scopeActive(Builder $query): Builder
     {
         return $query->where('is_active', true);
+    }
+
+    public function scopeOrdered(Builder $query): Builder
+    {
+        return $query->orderBy('sort_order')->orderBy('id');
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function toFrontendArray(): array
+    {
+        return [
+            'id' => $this->id,
+            'name' => $this->name,
+            'slug' => $this->slug,
+            'description' => $this->description ?? '',
+            'sort_order' => (int) $this->sort_order,
+            'is_active' => (bool) $this->is_active,
+        ];
     }
 }
