@@ -1,25 +1,103 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import { ArrowLeft, Eye, EyeOff, Lock, Mail } from 'lucide-react';
 import BrandLogo from '../../Components/Common/BrandLogo';
+import TurnstileModal from '../../Components/Admin/TurnstileModal';
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function Login() {
     const { props } = usePage();
     const flash = props.flash || {};
-    const [showPassword, setShowPassword] = useState(false);
+    const turnstile = props.turnstile || { enabled: false, siteKey: null };
 
-    const { data, setData, post, processing, errors, reset } = useForm({
+    const [showPassword, setShowPassword] = useState(false);
+    const [showCaptchaModal, setShowCaptchaModal] = useState(false);
+
+    const {
+        data,
+        setData,
+        post,
+        processing,
+        errors,
+        reset,
+        setError,
+        clearErrors,
+        transform,
+    } = useForm({
         email: '',
         password: '',
         remember: false,
     });
 
+    const submitLogin = useCallback(
+        (turnstileToken = '') => {
+            transform((formData) => ({
+                ...formData,
+                ...(turnstile.enabled ? { cf_turnstile_response: turnstileToken } : {}),
+            }));
+
+            post('/admin/login', {
+                onFinish: () => {
+                    setShowCaptchaModal(false);
+                    reset('password');
+                },
+            });
+        },
+        [post, reset, transform, turnstile.enabled],
+    );
+
+    const validateBeforeCaptcha = () => {
+        clearErrors('email', 'password', 'cf_turnstile_response');
+        let valid = true;
+        const email = data.email.trim();
+
+        if (!email) {
+            setError('email', 'Email wajib diisi.');
+            valid = false;
+        } else if (!EMAIL_PATTERN.test(email)) {
+            setError('email', 'Format email tidak valid.');
+            valid = false;
+        }
+
+        if (!data.password) {
+            setError('password', 'Kata sandi wajib diisi.');
+            valid = false;
+        } else if (data.password.length < 6) {
+            setError('password', 'Kata sandi minimal 6 karakter.');
+            valid = false;
+        }
+
+        return valid;
+    };
+
     const submit = (e) => {
         e.preventDefault();
-        post('/admin/login', {
-            onFinish: () => reset('password'),
-        });
+
+        if (!turnstile.enabled) {
+            submitLogin();
+            return;
+        }
+
+        if (!validateBeforeCaptcha()) {
+            return;
+        }
+
+        setShowCaptchaModal(true);
     };
+
+    const handleCaptchaVerified = useCallback(
+        (token) => {
+            submitLogin(token);
+        },
+        [submitLogin],
+    );
+
+    const handleCloseCaptcha = useCallback(() => {
+        if (!processing) {
+            setShowCaptchaModal(false);
+        }
+    }, [processing]);
 
     return (
         <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#F5F5F5] px-4 py-12 text-[#3C3C3C]">
@@ -132,6 +210,12 @@ export default function Login() {
                             <span className="font-heading font-semibold">Ingat sesi saya</span>
                         </label>
 
+                        {errors.cf_turnstile_response && (
+                            <p role="alert" className="rounded-lg bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-600">
+                                {errors.cf_turnstile_response}
+                            </p>
+                        )}
+
                         <button
                             type="submit"
                             disabled={processing}
@@ -152,6 +236,15 @@ export default function Login() {
                     </Link>
                 </div>
             </div>
+
+            {showCaptchaModal && (
+                <TurnstileModal
+                    siteKey={turnstile.siteKey}
+                    processing={processing}
+                    onVerified={handleCaptchaVerified}
+                    onClose={handleCloseCaptcha}
+                />
+            )}
         </div>
     );
 }
