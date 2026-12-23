@@ -15,6 +15,7 @@ class ProductController extends Controller
         $validated = $request->validate([
             'q' => ['nullable', 'string', 'max:100'],
             'category' => ['nullable', 'string', 'max:100'],
+            'sort' => ['nullable', 'string', 'in:sort_order,newest,oldest,model_asc,model_desc,name_asc,name_desc'],
             'page' => ['nullable', 'integer', 'min:1'],
             'per_page' => ['nullable', 'integer', 'min:1', 'max:50'],
         ]);
@@ -30,8 +31,7 @@ class ProductController extends Controller
 
         $categories = Category::query()
             ->active()
-            ->orderBy('sort_order')
-            ->orderBy('name')
+            ->ordered()
             ->pluck('name')
             ->values()
             ->all();
@@ -48,6 +48,7 @@ class ProductController extends Controller
             'filters' => [
                 'q' => (string) ($validated['q'] ?? ''),
                 'category' => (string) ($validated['category'] ?? 'Semua'),
+                'sort' => (string) ($validated['sort'] ?? 'sort_order'),
             ],
         ]);
     }

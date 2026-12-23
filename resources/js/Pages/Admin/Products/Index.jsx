@@ -82,7 +82,7 @@ export default function Index(props) {
             <div className="mt-5 overflow-x-auto rounded-2xl bg-white shadow">
                 <table className="w-full text-left">
                     <thead className="bg-neutral-100 font-heading text-sm">
-                        <tr><th className="p-3"><span className="sr-only">Foto</span></th><th className="p-3">Model</th><th className="hidden p-3 md:table-cell">Nama</th><th className="hidden p-3 sm:table-cell">Kategori</th><th className="p-3 text-right">Aksi</th></tr>
+                        <tr><th className="p-3"><span className="sr-only">Foto</span></th><th className="p-3">Model</th><th className="hidden p-3 md:table-cell">Nama</th><th className="hidden p-3 sm:table-cell">Kategori</th>{backend && <th className="hidden p-3 lg:table-cell">Status</th>}<th className="p-3 text-right">Aksi</th></tr>
                     </thead>
                     <tbody>
                         {list.slice((current - 1) * PER_PAGE, current * PER_PAGE).map((p) => (
@@ -91,6 +91,24 @@ export default function Index(props) {
                                 <td className="break-words p-3 font-heading font-bold">{p.model}</td>
                                 <td className="hidden p-3 text-sm md:table-cell">{p.name}</td>
                                 <td className="hidden p-3 text-sm sm:table-cell">{p.category}</td>
+                                {backend && (
+                                    <td className="hidden p-3 text-xs lg:table-cell">
+                                        <span className={`inline-block rounded-full px-2.5 py-0.5 font-heading font-bold ${
+                                            p.status === 'published'
+                                                ? 'bg-emerald-100 text-emerald-800'
+                                                : p.status === 'archived'
+                                                    ? 'bg-neutral-200 text-neutral-700'
+                                                    : 'bg-amber-100 text-amber-800'
+                                        }`}>
+                                            {p.status || 'published'}
+                                        </span>
+                                        {p.is_featured && (
+                                            <span className="ml-1.5 inline-block rounded-full bg-orange-100 px-2 py-0.5 font-heading font-bold text-[#E15616]">
+                                                Unggulan
+                                            </span>
+                                        )}
+                                    </td>
+                                )}
                                 <td className="p-3">
                                     <div className="flex justify-end gap-2">
                                         <Link href={`/admin/produk/${p.slug}/edit`} aria-label={`Edit ${p.model}`} className="rounded-lg bg-neutral-100 p-2 hover:bg-brand-orange/10"><Pencil className="h-4 w-4" /></Link>
@@ -99,7 +117,7 @@ export default function Index(props) {
                                 </td>
                             </tr>
                         ))}
-                        {list.length === 0 && <tr><td colSpan="5" className="p-8 text-center">Tidak ada produk yang cocok.</td></tr>}
+                        {list.length === 0 && <tr><td colSpan={backend ? 6 : 5} className="p-8 text-center">Tidak ada produk yang cocok.</td></tr>}
                     </tbody>
                 </table>
             </div>

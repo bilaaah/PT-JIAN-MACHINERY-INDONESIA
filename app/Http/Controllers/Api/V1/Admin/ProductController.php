@@ -26,7 +26,7 @@ class ProductController extends Controller
             'q' => ['nullable', 'string', 'max:100'],
             'search' => ['nullable', 'string', 'max:100'],
             'category' => ['nullable', 'string', 'max:100'],
-            'status' => ['nullable', 'string', 'in:published,draft'],
+            'status' => ['nullable', 'string', 'in:published,draft,archived'],
             'sort' => ['nullable', 'string', 'in:sort_order,newest,oldest,model_asc,model_desc,name_asc,name_desc'],
             'page' => ['nullable', 'integer', 'min:1'],
             'per_page' => ['nullable', 'integer', 'min:1', 'max:100'],
@@ -82,6 +82,7 @@ class ProductController extends Controller
             $request->file('image') ?? $request->input('image'),
             $request->parsedSpecs(),
             $request->parsedI18n(),
+            $request->file('images', []) ?? [],
         );
 
         return response()->json([
@@ -110,6 +111,9 @@ class ProductController extends Controller
             $request->file('image') ?? $request->input('image'),
             $request->has('specs') ? $request->parsedSpecs() : null,
             $request->has('i18n') ? $request->parsedI18n() : null,
+            $request->file('images', []) ?? [],
+            array_map('intval', (array) $request->input('delete_image_ids', [])),
+            $request->filled('primary_image_id') ? (int) $request->input('primary_image_id') : null,
         );
 
         return response()->json([

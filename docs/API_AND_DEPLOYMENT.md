@@ -117,14 +117,18 @@ curl -X POST "http://localhost:8000/api/v1/auth/login" \
   -d '{"email":"admin@jianmachinery.co.id","password":"GantiDenganPasswordKuat!","device_name":"postman"}'
 ```
 
-### C. Admin Produk API (Wajib `Authorization: Bearer <token>` + Role Admin Aktif)
+### C. Admin Produk & Kategori API (Wajib `Authorization: Bearer <token>` + Ability `products:manage` + Role Admin Aktif)
 
 | Method | Endpoint | Deskripsi |
 | :--- | :--- | :--- |
-| `GET` | `/api/v1/admin/products` | Daftar semua produk (termasuk `draft`), dukung filter `status`, `category`, `q`, `sort`, `per_page` |
+| `GET` | `/api/v1/admin/categories` | Daftar semua kategori beserta jumlah produk |
+| `POST` | `/api/v1/admin/categories` | Tambah kategori baru |
+| `PUT` / `PATCH` | `/api/v1/admin/categories/{category}` | Perbarui data kategori |
+| `DELETE` | `/api/v1/admin/categories/{category}` | Hapus kategori kosong (`409` jika masih dipakai produk) |
+| `GET` | `/api/v1/admin/products` | Daftar semua produk (termasuk `draft` & `archived`), dukung filter `status`, `category`, `q`, `sort`, `per_page` |
 | `GET` | `/api/v1/admin/products/{slug}` | Detail produk untuk edit |
-| `POST` | `/api/v1/admin/products` | Tambah produk (`multipart/form-data` atau JSON) |
-| `PUT` / `PATCH` / `POST` | `/api/v1/admin/products/{slug}` | Perbarui produk |
+| `POST` | `/api/v1/admin/products` | Tambah produk (`multipart/form-data` atau JSON, dukung `image` + `images[]`) |
+| `PUT` / `PATCH` / `POST` | `/api/v1/admin/products/{slug}` | Perbarui produk (otomatis catat slug lama ke alias, dukung `images[]`, `delete_image_ids[]`, `primary_image_id`) |
 | `DELETE` | `/api/v1/admin/products/{slug}` | Hapus produk beserta foto upload di `/storage/products/` |
 
 **Format Error Standar API:**
@@ -148,10 +152,10 @@ Suite pengujian otomatis menggunakan **PHPUnit** dengan database **SQLite in-mem
 php artisan test
 ```
 
-Cakupan test (`tests/Feature/`):
+Cakupan test (`tests/Feature/` — otomatis dijalankan juga via GitHub Actions [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)):
 - `AdminAuthTest.php`: redirect guest, login/logout session, credential salah, blokir viewer/nonaktif (`403`), rate limit 5x (`429`).
-- `AdminProductCrudTest.php`: proteksi guest & viewer, CRUD lengkap dengan upload gambar & `_method=put`, penghapusan file upload lama, validasi field/JSON/path traversal.
-- `ProductApiTest.php`: health check + security headers, filter/search/sort/pagination, alias slug, sembunyikan draft, auth token Sanctum login/me/logout, proteksi `401`/`403` & CRUD API admin, JSON `404`/`422`.
+- `AdminProductCrudTest.php`: proteksi guest & viewer, CRUD lengkap dengan upload gambar & multi-upload galeri (`images[]`, `delete_image_ids[]`), auto-alias saat ubah slug, `_method=put`, status `archived`, penolakan MIME palsu, dan validasi field/JSON/path traversal.
+- `ProductApiTest.php`: health check + security headers, filter/search/sort/pagination, alias slug, sembunyikan draft/archived, auth token Sanctum login/me/logout, penolakan token tanpa ability `products:manage` (`403`), CRUD API admin produk & kategori (`409` jika kategori terpakai), serta JSON `404`/`422`.
 - `PublicPagesTest.php`: render seluruh halaman company profile, `/produk` & `/produk/{slug}` dari DB, Inertia `Error` `404`.
 - `SeederTest.php`: idempotensi `DatabaseSeeder` (1 admin, 10 kategori, 156 produk, 4 unggulan, 6 alias).
 
@@ -228,3 +232,17 @@ server {
     }
 }
 ```
+
+### Panduan Deploy ke Shared Hosting (Hostinger / Rumahweb)
+1. **Build aset produksi terlebih dahulu di lokal** (`npm run build`), lalu pastikan **tidak ada file `public/hot`** yang ikut ter-upload agar Laravel selalu memakai hasil build `public/build/`.
+2. **Database MySQL:** buat database + user di hPanel / cPanel, isi `DB_*` serta `APP_URL=https://domain-anda.com`, `APP_ENV=production`, `APP_DEBUG=false`, `SESSION_SECURE_COOKIE=true`, `SANCTUM_STATEFUL_DOMAINS`, `CORS_ALLOWED_ORIGINS`, dan `ADMIN_EMAIL`/`ADMIN_PASSWORD` di `.env`.
+3. **Document Root ke folder `public/`:** di Hostinger (hPanel) atau Rumahweb (Addon/Subdomain), arahkan **Document Root** domain ke folder `public` proyek Laravel, atau letakkan file Laravel di folder terpisah (mis. `laravel_app/`) di luar `public_html` dan salin isi `public/` ke `public_html/` dengan menyesuaikan path di `public_html/index.php`.
+4. **Migrasi, Seeder, & Storage Link (via Terminal SSH cPanel/hPanel):**
+   ```bash
+   composer install --no-dev --optimize-autoloader
+   php artisan key:generate --force
+   php artisan migrate --seed --force
+   php artisan storage:link
+   php artisan optimize
+   ```
+   *(Jika hosting menonaktifkan fungsi `symlink()`, route fallback `/storage/products/{filename}` sudah disiapkan di `routes/web.php` sehingga gambar produk unggahan tetap dapat tampil.)*

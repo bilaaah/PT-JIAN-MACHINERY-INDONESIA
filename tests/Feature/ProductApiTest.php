@@ -222,4 +222,47 @@ class ProductApiTest extends TestCase
             ->assertNotFound()
             ->assertJsonPath('success', false);
     }
+
+    public function test_sanctum_token_without_products_manage_ability_is_forbidden(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $token = $admin->createToken('readonly', ['products:read'])->plainTextToken;
+
+        $this->withToken($token)
+            ->getJson('/api/v1/admin/products')
+            ->assertForbidden()
+            ->assertJsonPath('success', false);
+    }
+
+    public function test_admin_category_api_crud_and_conflict_guard(): void
+    {
+        $admin = User::factory()->admin()->create();
+        Sanctum::actingAs($admin, ['products:manage']);
+
+        $created = $this->postJson('/api/v1/admin/categories', [
+            'name' => 'Mesin CNC 5 Sumbu',
+            'description' => 'Kategori pengujian admin',
+        ])->assertCreated()
+            ->assertJsonPath('data.slug', 'mesin-cnc-5-sumbu');
+
+        $categoryId = $created->json('data.id');
+
+        $this->putJson('/api/v1/admin/categories/mesin-cnc-5-sumbu', [
+            'name' => 'Mesin CNC 5 Axis',
+        ])->assertOk()
+            ->assertJsonPath('data.name', 'Mesin CNC 5 Axis');
+
+        // Attach a product so deletion must return 409 Conflict
+        Product::factory()->create(['category_id' => $categoryId]);
+
+        $this->deleteJson('/api/v1/admin/categories/mesin-cnc-5-sumbu')
+            ->assertStatus(409)
+            ->assertJsonPath('success', false);
+
+        Product::query()->where('category_id', $categoryId)->delete();
+
+        $this->deleteJson('/api/v1/admin/categories/mesin-cnc-5-sumbu')
+            ->assertOk()
+            ->assertJsonPath('success', true);
+    }
 }

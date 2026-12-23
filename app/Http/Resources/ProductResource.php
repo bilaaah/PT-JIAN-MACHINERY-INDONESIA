@@ -15,6 +15,18 @@ class ProductResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return $this->resource->toFrontendArray();
+        $base = $this->resource->toFrontendArray();
+
+        return [
+            ...$base,
+            'model_code' => $this->model_code,
+            'description' => $base['desc'],
+            'specifications' => $base['specs'],
+            'category_detail' => new CategoryResource($this->whenLoaded('category')),
+            'aliases' => $this->whenLoaded(
+                'aliases',
+                fn () => $this->aliases->pluck('alias')->values()->all()
+            ),
+        ];
     }
 }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\V1\Admin\CategoryController as AdminCategoryApiController;
 use App\Http\Controllers\Api\V1\Admin\ProductController as AdminProductApiController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\CategoryController;
@@ -35,10 +36,15 @@ Route::prefix('v1')->group(function (): void {
         });
     });
 
-    // Protected Admin CRUD API (wajib Bearer token/session Sanctum + role admin aktif)
+    // Protected Admin CRUD API (wajib Bearer token/session Sanctum + role admin aktif + token ability)
     Route::prefix('admin')
-        ->middleware(['auth:sanctum', 'admin', 'throttle:60,1'])
+        ->middleware(['auth:sanctum', 'admin', 'admin.ability:products:manage', 'throttle:60,1'])
         ->group(function (): void {
+            Route::get('/categories', [AdminCategoryApiController::class, 'index'])->name('api.v1.admin.categories.index');
+            Route::post('/categories', [AdminCategoryApiController::class, 'store'])->name('api.v1.admin.categories.store');
+            Route::match(['put', 'patch'], '/categories/{category}', [AdminCategoryApiController::class, 'update'])->name('api.v1.admin.categories.update');
+            Route::delete('/categories/{category}', [AdminCategoryApiController::class, 'destroy'])->name('api.v1.admin.categories.destroy');
+
             Route::get('/products', [AdminProductApiController::class, 'index'])->name('api.v1.admin.products.index');
             Route::get('/products/{slug}', [AdminProductApiController::class, 'show'])->name('api.v1.admin.products.show');
             Route::post('/products', [AdminProductApiController::class, 'store'])->name('api.v1.admin.products.store');

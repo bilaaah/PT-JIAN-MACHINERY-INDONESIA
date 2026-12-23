@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 
 // Public Company Profile (konten statis, kecuali featuredProducts di Home dari DB)
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -19,6 +20,18 @@ Route::get('/produk/{slug}', [ProductController::class, 'show'])->name('products
 
 // Alias kompatibilitas URL login default Laravel
 Route::redirect('/login', '/admin/login')->name('login');
+
+// Fallback aman untuk gambar upload apabila shared hosting (Hostinger/Rumahweb) belum mengaktifkan symlink public/storage
+Route::get('/storage/products/{filename}', function (string $filename) {
+    $path = 'products/'.$filename;
+    if (! Storage::disk('public')->exists($path)) {
+        abort(404);
+    }
+
+    return response()->file(Storage::disk('public')->path($path), [
+        'Cache-Control' => 'public, max-age=2592000',
+    ]);
+})->where('filename', '[A-Za-z0-9._-]+')->name('storage.products.fallback');
 
 // Admin Authentication (Guest only)
 Route::prefix('admin')->middleware('guest')->group(function (): void {

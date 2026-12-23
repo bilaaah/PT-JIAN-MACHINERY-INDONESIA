@@ -65,6 +65,7 @@ class ProductController extends Controller
             $request->file('image') ?? $request->input('image'),
             $request->parsedSpecs(),
             $request->parsedI18n(),
+            $request->file('images', []) ?? [],
         );
 
         return redirect()
@@ -115,6 +116,9 @@ class ProductController extends Controller
             $request->file('image') ?? $request->input('image'),
             $request->has('specs') ? $request->parsedSpecs() : null,
             $request->has('i18n') ? $request->parsedI18n() : null,
+            $request->file('images', []) ?? [],
+            array_map('intval', (array) $request->input('delete_image_ids', [])),
+            $request->filled('primary_image_id') ? (int) $request->input('primary_image_id') : null,
         );
 
         return redirect()

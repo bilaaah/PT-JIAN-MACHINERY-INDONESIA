@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureAdminTokenAbility;
 use App\Http\Middleware\EnsureUserIsAdmin;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\SecurityHeaders;
@@ -26,6 +27,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->trustProxies(at: '*');
         $middleware->statefulApi();
 
         $middleware->web(append: [
@@ -39,6 +41,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->alias([
             'admin' => EnsureUserIsAdmin::class,
+            'admin.ability' => EnsureAdminTokenAbility::class,
         ]);
 
         $middleware->redirectGuestsTo(function (Request $request): ?string {

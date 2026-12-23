@@ -21,6 +21,7 @@ export default function Index({
 
     const [query, setQuery] = useState(initialFilters?.q ?? '');
     const [category, setCategory] = useState(initialFilters?.category || ALL);
+    const [sort, setSort] = useState(initialFilters?.sort || 'sort_order');
     const [page, setPage] = useState(initialMeta?.current_page ?? 1);
 
     // State khusus integrasi REST API (/api/v1/products) saat terhubung backend
@@ -48,6 +49,7 @@ export default function Index({
                 const params = new URLSearchParams();
                 if (query.trim()) params.set('q', query.trim());
                 if (category && category !== ALL) params.set('category', category);
+                if (sort && sort !== 'sort_order') params.set('sort', sort);
                 params.set('page', String(page));
                 params.set('per_page', String(PER_PAGE));
 
@@ -68,6 +70,7 @@ export default function Index({
                 const urlParams = new URLSearchParams();
                 if (query.trim()) urlParams.set('q', query.trim());
                 if (category && category !== ALL) urlParams.set('category', category);
+                if (sort && sort !== 'sort_order') urlParams.set('sort', sort);
                 if (page > 1) urlParams.set('page', String(page));
                 const nextUrl = urlParams.toString() ? `/produk?${urlParams.toString()}` : '/produk';
                 window.history.replaceState({}, '', nextUrl);
@@ -86,14 +89,19 @@ export default function Index({
             clearTimeout(timer);
             controller.abort();
         };
-    }, [backend, query, category, page]);
+    }, [backend, query, category, sort, page]);
 
     const raw = useMemo(() => (backend ? apiProducts : (provided ?? loadProducts())), [backend, apiProducts, provided]);
     const products = useMemo(() => raw.map((p) => localizeProduct(p, lang)), [raw, lang]);
-    const categories = useMemo(
-        () => (Array.isArray(serverCategories) && serverCategories.length > 0 ? [ALL, ...serverCategories] : categoriesOf(raw)),
-        [serverCategories, raw]
-    );
+    const categories = useMemo(() => {
+        if (Array.isArray(serverCategories) && serverCategories.length > 0) {
+            const names = serverCategories
+                .map((c) => (typeof c === 'string' ? c : c?.name ?? ''))
+                .filter(Boolean);
+            return [ALL, ...names];
+        }
+        return categoriesOf(raw);
+    }, [serverCategories, raw]);
 
     // Filter client-side hanya dipakai pada mode preview standalone (tanpa backend).
     const q = query.trim().toLowerCase();
@@ -111,7 +119,22 @@ export default function Index({
             <section className="mx-auto max-w-[1348px] px-3 pt-36 sm:px-6 pb-20">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                     <h1 className="font-heading text-5xl font-extrabold">{t('products.title')}</h1>
-                    <input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} aria-label={t('products.searchLabel')} placeholder={t('products.searchPlaceholder')} className="w-full rounded-full bg-white px-5 py-3 shadow sm:w-72" />
+                    <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto">
+                        <input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} aria-label={t('products.searchLabel')} placeholder={t('products.searchPlaceholder')} className="w-full rounded-full bg-white px-5 py-3 shadow sm:w-72" />
+                        {backend && (
+                            <select
+                                value={sort}
+                                onChange={(e) => { setSort(e.target.value); setPage(1); }}
+                                aria-label={lang === 'en' ? 'Sort products' : 'Urutkan produk'}
+                                className="rounded-full bg-white px-4 py-3 font-heading text-sm font-bold shadow focus:outline-none focus:ring-2 focus:ring-[#E15616]/30"
+                            >
+                                <option value="sort_order">{lang === 'en' ? 'Default Order' : 'Urutan Default'}</option>
+                                <option value="newest">{lang === 'en' ? 'Newest' : 'Terbaru'}</option>
+                                <option value="model_asc">{lang === 'en' ? 'Model A–Z' : 'Model A–Z'}</option>
+                                <option value="name_asc">{lang === 'en' ? 'Name A–Z' : 'Nama A–Z'}</option>
+                            </select>
+                        )}
+                    </div>
                 </div>
                 <div className="mt-5 flex flex-wrap gap-2">
                     {categories.map((c) => (

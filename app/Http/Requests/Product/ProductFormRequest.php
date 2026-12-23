@@ -20,6 +20,30 @@ abstract class ProductFormRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
+        if (! $this->has('model') && $this->has('model_code')) {
+            $this->merge(['model' => $this->input('model_code')]);
+        }
+
+        if (! $this->has('desc') && $this->has('description')) {
+            $this->merge(['desc' => $this->input('description')]);
+        }
+
+        if (! $this->has('specs') && $this->has('specifications')) {
+            $this->merge(['specs' => $this->input('specifications')]);
+        }
+
+        if (! $this->filled('category') && $this->filled('category_id')) {
+            $catName = \App\Models\Category::query()->whereKey((int) $this->input('category_id'))->value('name');
+            if ($catName) {
+                $this->merge(['category' => $catName]);
+            }
+        } elseif (! $this->filled('category') && $this->filled('category_slug')) {
+            $catName = \App\Models\Category::query()->where('slug', trim((string) $this->input('category_slug')))->value('name');
+            if ($catName) {
+                $this->merge(['category' => $catName]);
+            }
+        }
+
         if ($this->filled('slug')) {
             $this->merge([
                 'slug' => Str::slug((string) $this->input('slug')),
@@ -72,38 +96,31 @@ abstract class ProductFormRequest extends FormRequest
             'short_description' => ['nullable', 'string', 'max:500'],
             'desc' => ['nullable', 'string', 'max:5000'],
             'is_featured' => ['nullable', 'boolean'],
-            'status' => ['nullable', Rule::in([Product::STATUS_PUBLISHED, Product::STATUS_DRAFT])],
+            'status' => ['nullable', Rule::in([Product::STATUS_PUBLISHED, Product::STATUS_DRAFT, Product::STATUS_ARCHIVED])],
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:100000'],
             'specs' => ['nullable'],
             'i18n' => ['nullable'],
+            'images' => ['nullable', 'array', 'max:10'],
+            'images.*' => [
+                'file',
+                function (string $attribute, mixed $value, Closure $fail): void {
+                    if ($value instanceof UploadedFile) {
+                        $this->validateUploadedImage($value, $fail);
+                    }
+                },
+            ],
+            'delete_image_ids' => ['nullable', 'array', 'max:20'],
+            'delete_image_ids.*' => ['integer', 'min:1'],
+            'primary_image_id' => ['nullable', 'integer', 'min:1'],
             'image' => [
-                $existing ? 'nullable' : 'required',
+                ($existing || ! empty($this->file('images'))) ? 'nullable' : 'required',
                 function (string $attribute, mixed $value, Closure $fail): void {
                     if ($value === null || $value === '') {
                         return;
                     }
 
                     if ($value instanceof UploadedFile) {
-                        if (! $value->isValid()) {
-                            $fail('File gambar gagal diunggah.');
-
-                            return;
-                        }
-                        $allowedMimes = ['image/jpeg', 'image/png', 'image/webp'];
-                        if (! in_array($value->getMimeType(), $allowedMimes, true)) {
-                            $fail('Format foto harus JPG, PNG, atau WebP.');
-
-                            return;
-                        }
-                        $allowedExt = ['jpg', 'jpeg', 'png', 'webp'];
-                        if (! in_array(strtolower($value->getClientOriginalExtension()), $allowedExt, true)) {
-                            $fail('Ekstensi foto harus .jpg, .jpeg, .png, atau .webp.');
-
-                            return;
-                        }
-                        if ($value->getSize() > 8 * 1024 * 1024) {
-                            $fail('Ukuran foto maksimal 8 MB.');
-                        }
+                        $this->validateUploadedImage($value, $fail);
 
                         return;
                     }
@@ -248,6 +265,36 @@ abstract class ProductFormRequest extends FormRequest
         return null;
     }
 
+    private function validateUploadedImage(UploadedFile $file, Closure $fail): void
+    {
+        if (! $file->isValid()) {
+            $fail('File gambar gagal diunggah.');
+
+            return;
+        }
+        $allowedMimes = ['image/jpeg', 'image/png', 'image/webp'];
+        if (! in_array($file->getMimeType(), $allowedMimes, true)) {
+            $fail('Format foto harus JPG, PNG, atau WebP.');
+
+            return;
+        }
+        $allowedExt = ['jpg', 'jpeg', 'png', 'webp'];
+        if (! in_array(strtolower($file->getClientOriginalExtension()), $allowedExt, true)) {
+            $fail('Ekstensi foto harus .jpg, .jpeg, .png, atau .webp.');
+
+            return;
+        }
+        if ($file->getSize() > 8 * 1024 * 1024) {
+            $fail('Ukuran foto maksimal 8 MB.');
+
+            return;
+        }
+        $realPath = $file->getRealPath();
+        if (! $realPath || @getimagesize($realPath) === false) {
+            $fail('Isi file bukan gambar yang valid.');
+        }
+    }
+
     /**
      * @return array<string, string>
      */
@@ -264,7 +311,7 @@ abstract class ProductFormRequest extends FormRequest
             'category.required' => 'Kategori wajib diisi.',
             'category.max' => 'Kategori maksimal 100 karakter.',
             'image.required' => 'Foto produk wajib diunggah.',
-            'status.in' => 'Status hanya boleh published atau draft.',
+            'status.in' => 'Status hanya boleh published, draft, atau archived.',
         ];
     }
 }

@@ -114,4 +114,72 @@ class AdminProductCrudTest extends TestCase
             ])
             ->assertSessionHasErrors(['model', 'slug', 'name', 'category', 'specs', 'image']);
     }
+
+    public function test_admin_multi_image_upload_slug_alias_and_fake_mime_rejection(): void
+    {
+        Storage::fake('public');
+        $admin = User::factory()->admin()->create();
+
+        // Reject fake image file (plain text masquerading as jpg)
+        $fakeMime = UploadedFile::fake()->createWithContent('evil.jpg', 'not-an-image');
+        $this->actingAs($admin)
+            ->post('/admin/produk', [
+                'model' => 'BAD-IMG',
+                'slug' => 'bad-img',
+                'name' => 'Fake Image Test',
+                'category' => 'Pemotongan Panel',
+                'image' => $fakeMime,
+            ])
+            ->assertSessionHasErrors(['image']);
+
+        // Create with primary image + 2 extra gallery images
+        $primary = UploadedFile::fake()->image('main.jpg', 600, 400);
+        $extraOne = UploadedFile::fake()->image('side.png', 600, 400);
+        $extraTwo = UploadedFile::fake()->image('back.webp', 600, 400);
+
+        $this->actingAs($admin)
+            ->post('/admin/produk', [
+                'model' => 'MULTI-01',
+                'slug' => 'multi-01',
+                'name' => 'Multi Gallery CNC',
+                'category' => 'Pemotongan Panel',
+                'status' => 'published',
+                'is_featured' => true,
+                'image' => $primary,
+                'images' => [$extraOne, $extraTwo],
+            ])
+            ->assertRedirect('/admin/produk');
+
+        $product = Product::query()->with('images')->where('slug', 'multi-01')->firstOrFail();
+        $this->assertCount(3, $product->images);
+
+        $extraToDelete = $product->images->firstWhere('is_primary', false);
+        $deletedRelPath = ltrim(str_replace('/storage/', '', $extraToDelete->file_path), '/');
+        Storage::disk('public')->assertExists($deletedRelPath);
+
+        // Rename slug + delete one gallery image -> old slug becomes alias
+        $this->actingAs($admin)
+            ->post('/admin/produk/multi-01', [
+                '_method' => 'put',
+                'model' => 'MULTI-01',
+                'slug' => 'multi-01-renamed',
+                'name' => 'Multi Gallery CNC Updated',
+                'category' => 'Pemotongan Panel',
+                'status' => 'archived',
+                'delete_image_ids' => [$extraToDelete->id],
+            ])
+            ->assertRedirect('/admin/produk');
+
+        $product->refresh();
+        $this->assertSame('multi-01-renamed', $product->slug);
+        $this->assertSame('archived', $product->status);
+        $this->assertDatabaseHas('product_slug_aliases', [
+            'product_id' => $product->id,
+            'alias' => 'multi-01',
+        ]);
+        Storage::disk('public')->assertMissing($deletedRelPath);
+
+        // Archived product must not appear in public catalog/detail
+        $this->getJson('/api/v1/products/multi-01')->assertNotFound();
+    }
 }

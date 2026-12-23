@@ -14,6 +14,7 @@ class Product extends Model
 
     public const STATUS_PUBLISHED = 'published';
     public const STATUS_DRAFT = 'draft';
+    public const STATUS_ARCHIVED = 'archived';
 
     protected $fillable = [
         'category_id',
@@ -116,7 +117,7 @@ class Product extends Model
             $query->where('business_scale', trim((string) $filters['business_scale']));
         }
 
-        if (! empty($filters['status']) && in_array($filters['status'], [self::STATUS_PUBLISHED, self::STATUS_DRAFT], true)) {
+        if (! empty($filters['status']) && in_array($filters['status'], [self::STATUS_PUBLISHED, self::STATUS_DRAFT, self::STATUS_ARCHIVED], true)) {
             $query->where('status', $filters['status']);
         }
 
@@ -128,6 +129,7 @@ class Product extends Model
             'model_desc' => ['model_code', 'desc'],
             'name_asc' => ['name', 'asc'],
             'name_desc' => ['name', 'desc'],
+            'featured' => ['is_featured', 'desc'],
         ];
 
         $sortKey = (string) ($filters['sort'] ?? 'sort_order');
@@ -167,10 +169,14 @@ class Product extends Model
     public function toFrontendArray(): array
     {
         $imageUrls = $this->relationLoaded('images') && $this->images->isNotEmpty()
-            ? $this->images->pluck('file_path')->values()->all()
+            ? $this->images->map(fn (ProductImage $img): string => $img->url)->filter()->values()->all()
             : ($this->primary_image_path ? [$this->primary_image_path] : []);
 
-        $primaryImage = $this->primary_image_path ?: ($imageUrls[0] ?? '');
+        $primaryImage = ($this->relationLoaded('images')
+            ? $this->images->firstWhere('is_primary', true)?->url
+            : null)
+            ?: $this->primary_image_path
+            ?: ($imageUrls[0] ?? '');
 
         return [
             'id' => $this->id,
@@ -186,8 +192,17 @@ class Product extends Model
             'specs' => (object) ($this->specifications ?? []),
             'image' => $primaryImage,
             'images' => $imageUrls,
+            'image_items' => $this->relationLoaded('images')
+                ? $this->images->map(fn (ProductImage $img): array => [
+                    'id' => $img->id,
+                    'url' => $img->url,
+                    'is_primary' => (bool) $img->is_primary,
+                    'sort_order' => (int) $img->sort_order,
+                ])->values()->all()
+                : [],
             'is_featured' => (bool) $this->is_featured,
             'status' => $this->status,
+            'sort_order' => (int) $this->sort_order,
             'i18n' => $this->i18n,
             'created_at' => $this->created_at?->toISOString(),
             'updated_at' => $this->updated_at?->toISOString(),
