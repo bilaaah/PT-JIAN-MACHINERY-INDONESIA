@@ -59,4 +59,4 @@ class ProductController extends Controller
             'product' => (new ProductResource($product))->resolve($request),
         ]);
     }
-}`
+}
