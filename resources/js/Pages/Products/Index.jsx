@@ -3,6 +3,7 @@ import { Head, Link, usePage } from '@inertiajs/react';
 import MainLayout from '../../Layouts/MainLayout';
 import ProductImage from '../../Components/Common/ProductImage';
 import { categoriesOf } from '../../data/catalog';
+import { BUSINESS_SCALES, SHOW_SCALE_FILTER } from '../../data/businessScales';
 import { loadProducts } from '../../data/productStore';
 import { useLang } from '../../i18n/LanguageContext';
 import { localizeCategory, localizeProduct } from '../../i18n/productText';
@@ -21,6 +22,14 @@ export default function Index({
 
     const [query, setQuery] = useState(initialFilters?.q ?? '');
     const [category, setCategory] = useState(initialFilters?.category || ALL);
+    // '' = semua skala. Bisa dibuka langsung lewat /produk?business_scale=UMKM
+    const [scale, setScale] = useState(
+        () => (SHOW_SCALE_FILTER
+            ? initialFilters?.business_scale
+                ?? (typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('business_scale') : null)
+                ?? ''
+            : '')
+    );
     const [page, setPage] = useState(initialMeta?.current_page ?? 1);
 
     // State khusus integrasi REST API (/api/v1/products) saat terhubung backend
@@ -48,6 +57,7 @@ export default function Index({
                 const params = new URLSearchParams();
                 if (query.trim()) params.set('q', query.trim());
                 if (category && category !== ALL) params.set('category', category);
+                if (scale) params.set('business_scale', scale);
                 params.set('page', String(page));
                 params.set('per_page', String(PER_PAGE));
 
@@ -68,6 +78,7 @@ export default function Index({
                 const urlParams = new URLSearchParams();
                 if (query.trim()) urlParams.set('q', query.trim());
                 if (category && category !== ALL) urlParams.set('category', category);
+                if (scale) urlParams.set('business_scale', scale);
                 if (page > 1) urlParams.set('page', String(page));
                 const nextUrl = urlParams.toString() ? `/produk?${urlParams.toString()}` : '/produk';
                 window.history.replaceState({}, '', nextUrl);
@@ -86,7 +97,7 @@ export default function Index({
             clearTimeout(timer);
             controller.abort();
         };
-    }, [backend, query, category, page]);
+    }, [backend, query, category, scale, page]);
 
     const raw = useMemo(() => (backend ? apiProducts : (provided ?? loadProducts())), [backend, apiProducts, provided]);
     const products = useMemo(() => raw.map((p) => localizeProduct(p, lang)), [raw, lang]);
@@ -99,7 +110,7 @@ export default function Index({
     const q = query.trim().toLowerCase();
     const list = backend
         ? products
-        : products.filter((p, i) => (category === ALL || raw[i].category === category) && `${p.model} ${p.name}`.toLowerCase().includes(q));
+        : products.filter((p, i) => (category === ALL || raw[i].category === category) && (!scale || raw[i].business_scale === scale) && `${p.model} ${p.name}`.toLowerCase().includes(q));
     const visibleItems = backend ? list : list.slice((page - 1) * PER_PAGE, page * PER_PAGE);
     const pages = backend ? (apiMeta?.last_page ?? 1) : Math.ceil(list.length / PER_PAGE);
     const currentPage = backend ? (apiMeta?.current_page ?? page) : page;
@@ -120,6 +131,15 @@ export default function Index({
                         </button>
                     ))}
                 </div>
+                {SHOW_SCALE_FILTER && (
+                    <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={lang === 'en' ? 'Business scale' : 'Skala usaha'}>
+                        {[{ value: '', id: 'Semua Skala', en: 'All Scales' }, ...BUSINESS_SCALES].map((s) => (
+                            <button key={s.value} onClick={() => { setScale(s.value); setPage(1); }} aria-pressed={scale === s.value} className={pill(scale === s.value)}>
+                                {lang === 'en' ? s.en : s.id}
+                            </button>
+                        ))}
+                    </div>
+                )}
                 {apiError && <p role="alert" className="mt-6 rounded-lg bg-red-50 px-4 py-3 font-heading text-sm font-bold text-red-700">{apiError}</p>}
                 {!loading && visibleItems.length === 0 && !apiError && <p className="mt-10">{t('products.none')}</p>}
                 <div className={`mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 transition-opacity ${loading ? 'opacity-60' : 'opacity-100'}`}>
