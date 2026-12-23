@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import WhatsAppIcon from '../Common/WhatsAppIcon';
+import { COMPANY_INFO } from '../../config/company';
 import { useLang } from '../../i18n/LanguageContext';
 import { validateConsultationForm } from '../../utils/sanitize';
 import { buildConsultationWhatsAppUrl } from '../../utils/whatsapp';
@@ -51,7 +52,11 @@ export default function ContactCtaSection({ data }) {
             return;
         }
 
-        const whatsappUrl = buildConsultationWhatsAppUrl(result.sanitized);
+        const whatsappUrl = buildConsultationWhatsAppUrl(
+            result.sanitized,
+            COMPANY_INFO.whatsapp.primary,
+            lang
+        );
         window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
         setStatusMessage(
             isEn

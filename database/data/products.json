@@ -33,7 +33,7 @@
     {
       "slug": "003-sf4-mxk-1625-1620-1615",
       "model": "SF4 / MXK-1625/1620/1615",
-      "name": "Four-Side Moulder",
+      "name": "Four-Side Rip Saw",
       "category": "Pemotongan Kayu Solid",
       "specs": {
         "Processing width": "390-1100 mm",
@@ -94,12 +94,11 @@
     {
       "slug": "007-mjr650-1300x5000",
       "model": "MJR650-1300x5000",
-      "name": "CNC Longitudinal-Transverse Saw",
+      "name": "Gantry Saw",
       "category": "Pemotongan Kayu Solid",
       "specs": {
         "Max. processing size": "6000 x 1300 x 1300 mm",
-        "Saw blade": "6700 x 80 x 1.05 mm",
-        "Spindle power": "5.5 kW x 2"
+        "Saw blade": "6700 x 80 x 1.05 mm"
       },
       "desc": "",
       "image": "/images/produk/007.jpg"
@@ -107,11 +106,12 @@
     {
       "slug": "008-sh-1330",
       "model": "SH-1330",
-      "name": "Gantry Saw",
+      "name": "CNC Router",
       "category": "Pemotongan Kayu Solid",
       "specs": {
         "Max. working speed": "60 m/min",
-        "Max. idle speed": "90 m/min"
+        "Max. idle speed": "90 m/min",
+        "Spindle power": "5.5 kW x 2"
       },
       "desc": "",
       "image": "/images/produk/008.jpg"
@@ -170,7 +170,7 @@
     },
     {
       "slug": "013-single-blade-rip-saw",
-      "model": "Single-Blade Rip Saw",
+      "model": "MJ153",
       "name": "Single-Blade Rip Saw",
       "category": "Pemotongan Kayu Solid",
       "specs": {
@@ -178,7 +178,7 @@
         "Min. cutting length": "300 mm",
         "Max. blade diameter": "300 mm",
         "Saw shaft diameter": "25.4 mm",
-        "Sawing thickness": "see catalog table"
+        "Sawing thickness": "5-85 mm"
       },
       "desc": "",
       "image": "/images/produk/013.jpg"
@@ -198,7 +198,7 @@
     },
     {
       "slug": "015-sliding-table-tilting-circular-saw",
-      "model": "Sliding Table Tilting Circular Saw",
+      "model": "MJ113TC",
       "name": "Sliding Table Tilting Circular Saw",
       "category": "Pemotongan Kayu Solid",
       "specs": {
@@ -212,7 +212,7 @@
     {
       "slug": "016-mj442",
       "model": "MJ442",
-      "name": "Tilting-Axis Circular Saw",
+      "name": "Scroll Saw",
       "category": "Pemotongan Kayu Solid",
       "specs": {
         "Processing thickness": "65 mm at 45 deg / 95 mm at 90 deg",
@@ -230,9 +230,7 @@
       "specs": {
         "Push table": "1000 x 500 mm",
         "Max. tenon length": "80 mm",
-        "Installed power": "5.5 kW",
-        "Weight": "310 kg",
-        "Dimensions": "3000 x 800 x 1250 mm"
+        "Min. tenon length": "8 mm"
       },
       "desc": "",
       "image": "/images/produk/017.jpg"
@@ -244,7 +242,7 @@
       "category": "Pemotongan Kayu Solid",
       "specs": {
         "Sawing thickness": "80 mm",
-        "Table swing angle": "+/-40 deg",
+        "Table swing angle": "45 deg",
         "Motor power": "3 kW",
         "Working table": "640 x 580 mm"
       },
@@ -275,7 +273,8 @@
         "Feeding speed": "8-18 m/min"
       },
       "desc": "Same series as the upper row; refer to catalog spread 5-6 for the two table variants.",
-      "image": "/images/produk/020.jpg"
+      "image": "/images/produk/020.jpg",
+      "status": "draft"
     },
     {
       "slug": "021-mjk6030",
@@ -433,7 +432,7 @@
     {
       "slug": "029-mb2045a",
       "model": "MB2045A",
-      "name": "Six-Spindle Four-Side Moulder",
+      "name": "Double-Side Planer",
       "category": "Penggilingan Kayu",
       "specs": {
         "Planing thickness": "10-180 mm",
@@ -451,13 +450,10 @@
       "name": "Double-Sided Energy-Saving Planer",
       "category": "Penggilingan Kayu",
       "specs": {
-        "Processing width": "15-230 mm",
-        "Processing thickness": "10-150 mm",
-        "Feeding speed": "6-24 m/min",
-        "Spindle diameter": "40 mm",
-        "Total power": "41.75 kW",
-        "Weight": "4400 kg",
-        "Dimensions": "4120 x 1675 x 1725 mm"
+        "Planing width": "300 mm",
+        "Planing thickness": "130 mm",
+        "Planing length": ">= 250 mm",
+        "Dimensions": "1100 x 800 x 1300 mm"
       },
       "desc": "",
       "image": "/images/produk/030.jpg"
@@ -468,10 +464,10 @@
       "name": "Single-Sided Heavy-Duty Planer",
       "category": "Penggilingan Kayu",
       "specs": {
-        "Planing width": "300 / 630 / 500 mm",
+        "Planing width": "630 mm",
         "Planing thickness": "3-180 mm",
-        "Planing length": "2250 mm",
-        "Keterangan 4": "Dimensions vary by model (see catalog table)"
+        "Planing length": ">= 250 mm",
+        "Dimensions": "760 x 930 x 1270 mm"
       },
       "desc": "",
       "image": "/images/produk/031.jpg"
@@ -479,13 +475,13 @@
     {
       "slug": "032-mb103-mb102",
       "model": "MB103 / MB102",
-      "name": "Four-Side Moulder",
+      "name": "High-Speed Single-Side Planer",
       "category": "Penggilingan Kayu",
       "specs": {
+        "Planing width": "500 mm",
         "Planing thickness": "3-180 mm",
-        "Planing length": "2250 mm",
-        "Dimensions": "560 x 600 x 1100 mm (MB102)",
-        "Keterangan 4": "See catalog table for other variants"
+        "Planing length": ">= 250 mm",
+        "Dimensions": "560 x 600 x 1100 mm"
       },
       "desc": "",
       "image": "/images/produk/032.jpg"
@@ -526,23 +522,30 @@
     },
     {
       "slug": "035-woodworking-surface-planer",
-      "model": "Woodworking Surface Planer",
+      "model": "MBL503",
       "name": "Woodworking Surface Planer",
       "category": "Penggilingan Kayu",
       "specs": {
-        "Keterangan 1": "Max. planing width/thickness and motor power per catalog table (6/8 kW variants, 22 kW motor available)",
-        "Keterangan 2": "See catalog spread 11-12"
+        "Working table": "1800 x 750 mm",
+        "Spindle diameter": "98 mm",
+        "Total power": "6 / 8 kW"
       },
       "desc": "",
       "image": "/images/produk/035.jpg"
     },
     {
       "slug": "036-five-axis-machining-center",
-      "model": "Five-Axis Machining Center",
-      "name": "Five-Axis Machining Center",
+      "model": "BY836",
+      "name": "5-Axis Milling Center",
       "category": "Milling Kayu Solid",
       "specs": {
-        "Keterangan 1": "Five-axis milling center (specification table on catalog spread 13-14); see image panel for the printed table"
+        "Spindle motor": "5.5 kW x 4 / 3.7 kW x 4",
+        "Tool-axis spacing": "300 mm",
+        "Max. machining length": "1200 mm",
+        "X/Y/Z/A/C servo": "2.5 / 1.5x2 / 2.5 / 1 / 1.5x2 kW",
+        "Idle speed": "30 m/min",
+        "Machining speed": "15 m/min",
+        "Size": "4230 x 2250 x 2340 mm"
       },
       "desc": "",
       "image": "/images/produk/036.jpg"
@@ -563,7 +566,7 @@
     },
     {
       "slug": "038-mx6312",
-      "model": "MX6312",
+      "model": "MX6312J",
       "name": "Automatic Double-Side Copy Milling Machine",
       "category": "Milling Kayu Solid",
       "specs": {
@@ -619,12 +622,13 @@
         "Size": "4230 x 2250 x 2340 mm"
       },
       "desc": "BAOYING double-end drilling and wood-dowel inserting machine.",
-      "image": "/images/produk/041.jpg"
+      "image": "/images/produk/041.jpg",
+      "status": "draft"
     },
     {
       "slug": "042-by-806",
       "model": "BY-806",
-      "name": "Double-End Drilling & Dowel Machine (vertical)",
+      "name": "Double-End Drilling & Dowel Inserting Machine",
       "category": "Milling Kayu Solid",
       "specs": {
         "Drilling motor": "1.5 kW x 2",
@@ -766,7 +770,8 @@
       "name": "Automatic Copy Router",
       "category": "Penyambungan Kayu Solid",
       "specs": {
-        "Keterangan 1": "Millable diameter range and max. milling rectangle per catalog table",
+        "Millable diameter range": "Ø90-1200 mm",
+        "Max. milling rectangle": "2:1",
         "Processing thickness": "130 mm",
         "Working table": "Ø700 mm"
       },
@@ -780,7 +785,7 @@
       "category": "Penyambungan Kayu Solid",
       "specs": {
         "Working table": "805 x 600 mm",
-        "Max. milling thickness": "180 mm",
+        "Table lift": "180 mm",
         "Processing thickness": "150 mm",
         "Spindle stroke": "65 mm"
       },
@@ -803,30 +808,26 @@
     },
     {
       "slug": "052-vertical-single-spindle-milling-machine",
-      "model": "Vertical Single-Spindle Milling Machine",
-      "name": "Vertical Single-Spindle Milling Machine",
+      "model": "MJX45/90",
+      "name": "Decorative Strip Cutting Machine",
       "category": "Penyambungan Kayu Solid",
       "specs": {
-        "Working table": "730 x 500 mm",
-        "Table lift": "80 mm",
-        "Max. workpiece thickness": "130 mm",
-        "Total power": "3 kW",
-        "Size": "770 x 1480 x 1360 mm"
+        "Max. sawing width": "6-12 mm",
+        "Weight": "100 kg",
+        "Dimensions": "570 x 600 x 900 mm"
       },
       "desc": "",
       "image": "/images/produk/052.jpg"
     },
     {
       "slug": "053-mx5116-t",
-      "model": "MX5116/T",
-      "name": "Vertical Single-Spindle Milling Machine (heavy)",
+      "model": "MX5117B",
+      "name": "Vertical Single-Spindle Milling Machine",
       "category": "Penyambungan Kayu Solid",
       "specs": {
         "Working table": "1130 x 670 mm",
         "Max. milling thickness": "120 mm",
-        "Spindle diameter": "35 mm",
-        "Table lift": "80 mm",
-        "Table tilt": "42 deg"
+        "Spindle diameter": "35 mm"
       },
       "desc": "",
       "image": "/images/produk/053.jpg"
@@ -850,22 +851,20 @@
       "name": "Double/Single-Head Door Lock Tenon Machine",
       "category": "Penyambungan Kayu Solid",
       "specs": {
-        "Processing size": "80-100 mm",
-        "Min. processing length": "220 mm",
-        "Working table": "1575 x 690 mm"
+        "Working table": "1575 x 690 mm",
+        "Max. milling thickness": "120 mm"
       },
       "desc": "",
       "image": "/images/produk/055.jpg"
     },
     {
       "slug": "056-mjx45-90",
-      "model": "MJX45/90",
-      "name": "New Automatic Double-Blade Corner Cutting Machine",
+      "model": "HZJ3135",
+      "name": "Automatic Double-Blade Corner Cutting Saw",
       "category": "Penyambungan Kayu Solid",
       "specs": {
-        "Keterangan 1": "Max. sawing width / cutting height per catalog table",
-        "Weight": "100 kg",
-        "Dimensions": "570 x 600 x 900 mm"
+        "Processing size": "80-100 mm",
+        "Min. processing length": "200 mm"
       },
       "desc": "",
       "image": "/images/produk/056.jpg"
@@ -903,7 +902,7 @@
       "category": "Penyambungan Kayu Solid",
       "specs": {
         "Processing width": "450 mm",
-        "Sawing length": "per catalog table"
+        "Sawing length": "20-400 mm"
       },
       "desc": "",
       "image": "/images/produk/059.jpg"
@@ -962,7 +961,7 @@
       "name": "Automatic Comb Tenoner",
       "category": "Penyambungan Kayu Solid",
       "specs": {
-        "Max. processing width": "150 mm",
+        "Max. processing width": "500 mm",
         "Processing thickness": "150 mm",
         "Block saw blade": "305 mm",
         "Upper/lower saw blade": "125 mm",
@@ -1010,8 +1009,7 @@
         "Max. docking length": "5000 mm",
         "Max. butt width": "130 mm",
         "Max. butt thickness": "70 mm",
-        "Power": "2.2 kW x 2",
-        "Dimensions": "4700 x 950 x 1650 mm"
+        "Power": "2.2 kW x 2"
       },
       "desc": "",
       "image": "/images/produk/066.jpg"
@@ -1025,7 +1023,8 @@
         "Processing length": "2500 mm",
         "Processing thickness": "130 x 75 mm",
         "Processing width": "300 mm",
-        "Weight": "1400 kg"
+        "Weight": "1400 kg",
+        "Dimensions": "4700 x 950 x 1650 mm"
       },
       "desc": "",
       "image": "/images/produk/067.jpg"
@@ -1033,26 +1032,26 @@
     {
       "slug": "068-sp1328-6",
       "model": "SP1328-6",
-      "name": "CNC Nesting Machine",
+      "name": "CNC Drilling & PTP Work Center",
       "category": "Pemotongan Panel",
       "specs": {
         "Work plan": "1300 x 2850 mm",
         "Processing size": "1250 x 2800 x 200 mm",
         "Transmission": "X/Y rack, Z ball screw",
-        "Spindle power": "9 kW",
+        "Spindle power": "10 kW",
         "Spindle speed": "24,000 rpm",
         "Max. working speed": "20 m/min",
-        "Vacuum pump": "7.5 kW",
+        "Tool magazine capacity": "8",
         "Dimensions": "5900 x 2400 x 2600 mm",
         "Weight": "5500 kg"
       },
-      "desc": "Flexible processing, one-pass forming; high machining precision; four-station diversified processing.",
+      "desc": "Four-station diversified processing.",
       "image": "/images/produk/068.jpg"
     },
     {
       "slug": "069-ht7-t8",
       "model": "HT7-T8",
-      "name": "CNC Nesting Machine (12-Tool Linear Magazine)",
+      "name": "12-Tool CNC Nesting Machine",
       "category": "Pemotongan Panel",
       "specs": {
         "Processing size": "2480 x 1240 mm",
@@ -1069,41 +1068,40 @@
     },
     {
       "slug": "070-ht7-st2z",
-      "model": "HT7-ST2Z",
-      "name": "CNC Nesting Machine (Twin Cutter Shaft + Drill Pack)",
+      "model": "HT7-T4",
+      "name": "CNC Nesting Machine with Auto Loading/Unloading",
       "category": "Pemotongan Panel",
       "specs": {
         "Processing size": "2480 x 1240 mm",
-        "Cutter shafts": "6.0 kW, air-cooled, 2 sets",
-        "Drill pack": "9 spindles",
-        "Vacuum pump": "7.5 kW",
-        "Total power": "34 kW (approx. 15 kW actual)",
+        "Knife shaft": "6.0 kW, air-cooled, 4 sets",
         "Opening speed": "8-25 m/min",
         "Idle speed": "60 m/min",
+        "Vacuum pump": "7.5 kW",
+        "Total power": "34 kW (approx. 15 kW actual)",
         "Dimensions": "3900 x 2500 x 2150 mm",
         "Weight": "2100 kg"
       },
-      "desc": "Automatic loading/unloading, optimized nesting in one pass; rack transmission, high-precision machining.",
+      "desc": "Automatic loading/unloading, optimized nesting in one pass.",
       "image": "/images/produk/070.jpg"
     },
     {
       "slug": "071-ht7-t4",
-      "model": "HT7-T4",
-      "name": "CNC Cutting Machine (Twin Spindle + Drill Pack)",
+      "model": "HT7-ST2Z",
+      "name": "Twin-Spindle CNC Machine with Drill Pack",
       "category": "Pemotongan Panel",
       "specs": {
         "Processing size": "2480 x 1240 mm",
+        "Knife shaft": "6.0 kW, air-cooled, 2 sets",
         "Drill pack": "9 spindles",
-        "Cutter shaft": "6.0 kW",
         "Rotation speed": "18,000 rpm",
-        "Vacuum pump": "7.5 kW",
-        "Total power": "27 kW",
         "Opening speed": "8-25 m/min",
         "Idle speed": "60 m/min",
+        "Vacuum pump": "7.5 kW",
+        "Total power": "27 kW",
         "Dimensions": "3900 x 2500 x 2150 mm",
         "Weight": "3000 kg"
       },
-      "desc": "",
+      "desc": "Rack transmission, high-precision machining.",
       "image": "/images/produk/071.jpg"
     },
     {
@@ -1214,7 +1212,7 @@
         "Weight": "2450 kg",
         "Dimensions": "6460 x 910 x 1540 mm"
       },
-      "desc": "Standard 35 mm diamond pre-milling cutter; end cutting, gluing, edge pressing, rough/fine trimming, scraping, buffing; four-mode contouring and chamfering.",
+      "desc": "Standard 35 mm diamond pre-milling cutter; end cutting, gluing, edge pressing, rough/fine trimming, scraping, buffing.",
       "image": "/images/produk/077.jpg"
     },
     {
@@ -1367,9 +1365,9 @@
       "name": "Adjustable Woodworking Drilling Machine",
       "category": "Pengikat Tepi & Bor",
       "specs": {
-        "Lifting stroke": "100 mm",
+        "Lifting stroke": "80 mm",
         "Vertical drill stroke": "70 mm",
-        "Horizontal stroke": "200 mm",
+        "Horizontal stroke": "70 mm",
         "Drilling diameter": "16 mm",
         "Adjustable drilling range": "20-96 mm"
       },
@@ -1382,7 +1380,7 @@
       "name": "45-Degree Drilling Machine",
       "category": "Pengikat Tepi & Bor",
       "specs": {
-        "Lifting stroke": "100 mm",
+        "Lifting stroke": "80 mm",
         "Vertical drill stroke": "70 mm",
         "Horizontal stroke": "70 mm",
         "Drilling diameter": "16 mm",
@@ -1393,14 +1391,16 @@
     },
     {
       "slug": "089-four-head-hinge-boring-machine",
-      "model": "Four-Head Hinge Boring Machine",
+      "model": "MZB73034",
       "name": "Four-Head Hinge Boring Machine",
       "category": "Pengikat Tepi & Bor",
       "specs": {
         "Max. processing length": "2300 mm",
         "Motor power": "1.1 kW x 4",
         "Weight": "750 kg",
-        "Dimensions": "2250 x 800 x 1550 mm"
+        "Dimensions": "2250 x 800 x 1550 mm",
+        "Drilling diameter": "35 mm",
+        "Drilling depth": "50 mm"
       },
       "desc": "",
       "image": "/images/produk/089.jpg"
@@ -1427,18 +1427,19 @@
       "name": "Concentric Upper-Lower Boring Machine",
       "category": "Pengikat Tepi & Bor",
       "specs": {
-        "Drilling diameter": "10/12 mm",
+        "Drilling diameter": "80 mm",
         "Drilling depth": "60 mm",
         "Motor": "2.2 kW x 2",
         "Weight": "700 kg",
-        "Dimensions": "1600 x 900 x 1700 mm"
+        "Dimensions": "1600 x 900 x 1700 mm",
+        "Max. processing length": "10/127 mm"
       },
       "desc": "",
       "image": "/images/produk/091.jpg"
     },
     {
       "slug": "092-square-leg-drilling-machine",
-      "model": "Square-Leg Drilling Machine",
+      "model": "MZ1610A",
       "name": "Square-Leg Drilling Machine",
       "category": "Pengikat Tepi & Bor",
       "specs": {
@@ -1468,22 +1469,23 @@
     },
     {
       "slug": "094-multi-spindle-hydraulic-drilling-milling-machine",
-      "model": "Multi-Spindle Hydraulic Drilling & Milling Machine",
+      "model": "MZX-5214A",
       "name": "Multi-Spindle Hydraulic Drilling & Milling Machine",
       "category": "Pengikat Tepi & Bor",
       "specs": {
-        "Max. processing size": "350 x 2200 mm",
         "Max. drilling depth": "100 mm",
-        "Max. milling depth": "100 mm",
         "Speed": "8000 rpm",
-        "Weight": "1700 kg"
+        "Weight": "1700 kg",
+        "Working table": "350 x 2200 mm",
+        "Max. processing length": "100 mm",
+        "Motor power": "3 kW x 2"
       },
       "desc": "",
       "image": "/images/produk/094.jpg"
     },
     {
       "slug": "095-multi-head-boring-machine",
-      "model": "Multi-Head Boring Machine",
+      "model": "MZ411412",
       "name": "Multi-Head Boring Machine",
       "category": "Pengikat Tepi & Bor",
       "specs": {
@@ -1515,8 +1517,7 @@
       "category": "Press & Rangkai",
       "specs": {
         "Processing speed": "10-50 m/min",
-        "Processing thickness": "0.4-3 mm",
-        "Max. worktable pressure": "12,000 kg"
+        "Processing thickness": "0.4-3 mm"
       },
       "desc": "Veneer longitudinal toothed splicing.",
       "image": "/images/produk/097.jpg"
@@ -1524,16 +1525,13 @@
     {
       "slug": "098-s-1800",
       "model": "S-1800",
-      "name": "High-Frequency Veneer Splicer",
+      "name": "Veneer Splicer",
       "category": "Press & Rangkai",
       "specs": {
         "Splicing thickness range": "0.3-3 mm",
         "Splicing width range": "50-1500 mm",
-        "Splicing length range": "300-3000 mm",
-        "Max. processing size": "250 x 330 mm",
-        "Min. processing size": "120 mm"
+        "Splicing length range": "300-3000 mm"
       },
-      "desc": "Japanese-character shape high-frequency machine.",
       "image": "/images/produk/098.jpg"
     },
     {
@@ -1570,8 +1568,7 @@
       "category": "Press & Rangkai",
       "specs": {
         "Max. combined size": "2440 x 1220 x 2 / 2440 x 1220 mm",
-        "Installed power": "2.2 kW",
-        "Max. opening distance": "1000 / 1300 / 1500 mm"
+        "Installed power": "2.2 kW"
       },
       "desc": "",
       "image": "/images/produk/101.jpg"
@@ -1592,7 +1589,7 @@
     {
       "slug": "103-mh3848x60tx1m",
       "model": "MH3848x60Tx1M",
-      "name": "Hot Press",
+      "name": "Cold Press",
       "category": "Press & Rangkai",
       "specs": {
         "Platen size": "2500 x 1250 mm",
@@ -1605,14 +1602,13 @@
     {
       "slug": "104-mh3848x60tx1m",
       "model": "MH3848x60Tx1M",
-      "name": "Cold Press",
+      "name": "Hydraulic Cold Press",
       "category": "Press & Rangkai",
       "specs": {
         "Platen size": "2500 x 1250 mm",
         "Max. pressure": "50 (60) T",
         "Max. opening distance": "1000 / 1300 / 1500 mm"
       },
-      "desc": "Also shown as MH3248-60T.",
       "image": "/images/produk/104.jpg"
     },
     {
@@ -1623,7 +1619,7 @@
       "specs": {
         "Dimensions": "3000 x 1400 x 2800 mm",
         "Working table": "2500 x 1300 x 42 mm",
-        "Max. pressure": "120 T equivalent"
+        "Max. worktable pressure": "12,000 kg"
       },
       "desc": "",
       "image": "/images/produk/105.jpg"
@@ -1631,15 +1627,16 @@
     {
       "slug": "106-r-r1300-1000-630",
       "model": "R-R1300/1000/630",
-      "name": "Hydraulic Laminating Press",
-      "category": "Press & Rangkai",
+      "name": "Floating Wide-Belt Sander",
+      "category": "Pengamplasan",
       "specs": {
         "Max. processing width": "1300 mm",
         "Shortest processing length": "400 mm",
         "Processing thickness": "160 mm",
-        "Max. processing size": "6200 x 1300 x 150 mm",
-        "Preset pressure": "16 MPa",
-        "Dimensions": "6600 x 2000 x 2300 mm"
+        "Conveyor speed": "6-30 m/min",
+        "Total power": "63.3 kW",
+        "Weight": "3300 kg",
+        "Dimensions": "2700 x 2100 x 2100 mm"
       },
       "desc": "",
       "image": "/images/produk/106.jpg"
@@ -1647,16 +1644,16 @@
     {
       "slug": "107-r-rp1300-630",
       "model": "R-RP1300/630",
-      "name": "Pneumatic/Hydraulic Locking Laminating Press",
-      "category": "Press & Rangkai",
+      "name": "Wide-Belt Sander",
+      "category": "Pengamplasan",
       "specs": {
         "Max. processing width": "1300 mm",
         "Shortest processing length": "400 mm",
         "Processing thickness": "3-110 mm",
         "Conveyor speed": "6-30 m/min",
-        "Total power": "63.3 kW",
-        "Weight": "3300 kg",
-        "Dimensions": "2700 x 2100 x 2100 mm"
+        "Total power": "35.37 kW",
+        "Weight": "2000 kg",
+        "Dimensions": "1900 x 1600 x 2100 mm"
       },
       "desc": "",
       "image": "/images/produk/107.jpg"
@@ -1664,16 +1661,16 @@
     {
       "slug": "108-r-r1000-630",
       "model": "R-R1000/630",
-      "name": "Floating Wide-Belt Sander",
-      "category": "Press & Rangkai",
+      "name": "Primer Sander",
+      "category": "Pengamplasan",
       "specs": {
         "Max. processing width": "1000 mm",
         "Shortest processing length": "400 mm",
         "Processing thickness": "3-110 mm",
         "Conveyor speed": "6-30 m/min",
-        "Total power": "63.37 kW",
-        "Weight": "3300 kg",
-        "Dimensions": "2700 x 2100 x 2100 mm"
+        "Total power": "16.87 kW",
+        "Weight": "2000 kg",
+        "Dimensions": "1900 x 1600 x 2100 mm"
       },
       "desc": "",
       "image": "/images/produk/108.jpg"
@@ -1681,13 +1678,11 @@
     {
       "slug": "109-mj1300-650-x3",
       "model": "Mj1300/650-X3",
-      "name": "Bottom Surface Sander",
+      "name": "Multi-Blade Saw",
       "category": "Press & Rangkai",
       "specs": {
-        "Max. processing size": "2500 x 1250 x 60 mm",
-        "Max. clamp": "70 x 500 mm x 2 pcs",
         "Processing thickness": "5-25 mm",
-        "Hydraulic system": "5.5 kW"
+        "Processing width": "650 / 1300 mm"
       },
       "desc": "",
       "image": "/images/produk/109.jpg"
@@ -1695,8 +1690,8 @@
     {
       "slug": "110-sr-7sl-1300-1000",
       "model": "SR-7SL-1300/1000",
-      "name": "Chain-Type Glue Spreader",
-      "category": "Press & Rangkai",
+      "name": "Curved-Surface Sander",
+      "category": "Pengamplasan",
       "specs": {
         "Max. processing width": "1300/1000 mm",
         "Processing thickness": "80 mm",
@@ -1711,8 +1706,8 @@
     {
       "slug": "111-sr-8sl-1300-1000",
       "model": "SR-8SL-1300/1000",
-      "name": "Glue Spreader (Single/Double Side)",
-      "category": "Press & Rangkai",
+      "name": "Curved-Surface Sander",
+      "category": "Pengamplasan",
       "specs": {
         "Max. processing width": "1300/1000 mm",
         "Shortest processing length": "400 mm",
@@ -1727,26 +1722,30 @@
     },
     {
       "slug": "112-curved-surface-sander",
-      "model": "Curved-Surface Sander",
-      "name": "Curved-Surface Sander",
-      "category": "Press & Rangkai",
+      "model": "R-R1300/1000/630",
+      "name": "Bottom Surface Sander",
+      "category": "Pengamplasan",
       "specs": {
         "Max. processing width": "1300 mm",
+        "Shortest processing length": "400 mm",
         "Processing thickness": "3-110 mm",
-        "Total power": "63.3 kW"
+        "Conveyor speed": "6-30 m/min",
+        "Total power": "63.37 kW",
+        "Weight": "3300 kg",
+        "Dimensions": "2700 x 2100 x 2100 mm"
       },
       "desc": "",
       "image": "/images/produk/112.jpg"
     },
     {
       "slug": "113-curved-surface-sander",
-      "model": "Curved-Surface Sander",
-      "name": "Curved-Surface Sander",
+      "model": "Hydraulic Double-Side Laminating Press",
+      "name": "Hydraulic Double-Side Laminating Press",
       "category": "Press & Rangkai",
       "specs": {
-        "Max. processing width": "1300 mm",
-        "Processing thickness": "3-110 mm",
-        "Total power": "63.3 kW"
+        "Max. processing size": "6200 x 1300 x 150 mm",
+        "Preset pressure": "16 MPa",
+        "Dimensions": "6600 x 2000 x 2300 mm"
       },
       "desc": "",
       "image": "/images/produk/113.jpg"
@@ -1784,14 +1783,12 @@
     {
       "slug": "116-my2500",
       "model": "MY2500",
-      "name": "Laminating Press",
+      "name": "Pneumatic/Hydraulic Locking Laminating Press",
       "category": "Press & Rangkai",
       "specs": {
         "Slab length": "2500-4500 mm",
         "Max. stitching width": "1020/1300 mm",
-        "Max. stitching thickness": "80 mm",
-        "Total power": "63.37 kW",
-        "Weight": "3300 kg"
+        "Max. stitching thickness": "80 mm"
       },
       "desc": "",
       "image": "/images/produk/116.jpg"
@@ -1799,12 +1796,11 @@
     {
       "slug": "117-dtw-60a",
       "model": "DTW-60A",
-      "name": "Line Sander",
+      "name": "Horizontal Polisher",
       "category": "Pengamplasan",
       "specs": {
         "Hair roller diameter": "300 mm",
-        "Hair roller length": "600 mm",
-        "Keterangan 3": "See catalog table for full specs"
+        "Hair roller length": "300 mm"
       },
       "desc": "",
       "image": "/images/produk/117.jpg"
@@ -1812,7 +1808,7 @@
     {
       "slug": "118-dtw-120a",
       "model": "DTW-120A",
-      "name": "Double-Head Horizontal Sander",
+      "name": "Three-Axis Polisher",
       "category": "Pengamplasan",
       "specs": {
         "Hair roller diameter": "300 mm",
@@ -1824,9 +1820,10 @@
     {
       "slug": "119-dtw-50d",
       "model": "DTW-50D",
-      "name": "Three-Axis Sander",
+      "name": "Roman Column Polisher",
       "category": "Pengamplasan",
       "specs": {
+        "Hair roller length": "100-500 mm (custom)",
         "Dimensions": "2420 x 840 x 1180 mm"
       },
       "desc": "",
@@ -1835,7 +1832,7 @@
     {
       "slug": "120-dtl-20d",
       "model": "DTL-20D",
-      "name": "Roman Column Sander",
+      "name": "Electric Polisher",
       "category": "Pengamplasan",
       "specs": {
         "Hair roller diameter": "300 mm",
@@ -1846,8 +1843,8 @@
     },
     {
       "slug": "121-mx-ems-w252",
-      "model": "MX-EMS-W252",
-      "name": "Vertical Sponge-Wheel Sander",
+      "model": "MX-EMS-W2S2",
+      "name": "Edge Sander",
       "category": "Pengamplasan",
       "specs": {
         "Processing width range": "70-1800 mm",
@@ -1864,7 +1861,7 @@
     {
       "slug": "122-mx-lps-w4g5",
       "model": "MX-LPS-W4G5",
-      "name": "Oscillating Sander",
+      "name": "Line Sander",
       "category": "Pengamplasan",
       "specs": {
         "Processing width range": "10-150 mm",
@@ -1881,7 +1878,7 @@
     {
       "slug": "123-pt-mts-6",
       "model": "PT-MTS-6",
-      "name": "Door Frame Sander",
+      "name": "Door Frame Milling Machine",
       "category": "Pengamplasan",
       "specs": {
         "Processing width range": "90-400 mm",
@@ -1909,11 +1906,10 @@
     {
       "slug": "125-mm2617",
       "model": "MM2617",
-      "name": "Vertical/Horizontal Belt Sander",
+      "name": "Vertical Belt Sander",
       "category": "Pengamplasan",
       "specs": {
         "Belt size": "3120 x 170 mm",
-        "Belt speed": "18 m/s",
         "Drive-wheel speed": "2890 rpm"
       },
       "desc": "",
@@ -1922,12 +1918,11 @@
     {
       "slug": "126-mm2028",
       "model": "MM2028",
-      "name": "Combination Belt Sander",
+      "name": "Oscillating Belt Sander",
       "category": "Pengamplasan",
       "specs": {
-        "Belt size": "1524 x 200 mm",
-        "Drive-wheel speed": "2900 rpm",
-        "Overall size": "2900 x 1800 mm"
+        "Belt speed": "18 m/s",
+        "Belt size": "2900 x 1800 mm"
       },
       "desc": "",
       "image": "/images/produk/126.jpg"
@@ -1935,12 +1930,11 @@
     {
       "slug": "127-mm2420a",
       "model": "MM2420A",
-      "name": "Double-Head Sponge Drum Sander",
+      "name": "Vertical/Horizontal Belt Sander",
       "category": "Pengamplasan",
       "specs": {
-        "Belt size": "640 x 150 mm",
-        "Speed": "2250 rpm",
-        "Motor power": "1.5 kW"
+        "Belt size": "1524 x 200 mm",
+        "Drive-wheel speed": "2250 rpm"
       },
       "desc": "",
       "image": "/images/produk/127.jpg"
@@ -1948,13 +1942,11 @@
     {
       "slug": "128-mm2115",
       "model": "MM2115",
-      "name": "Single-Belt Round-Stick Sander",
+      "name": "Vertical Sponge-Wheel Sander",
       "category": "Pengamplasan",
       "specs": {
         "Belt size": "640 x 150 mm",
-        "Processing diameter": "6-90 mm",
-        "Speed": "2250 rpm",
-        "Motor power": "1.5 kW"
+        "Total power": "1.5 kW"
       },
       "desc": "",
       "image": "/images/produk/128.jpg"
@@ -1962,11 +1954,11 @@
     {
       "slug": "129-mm2012",
       "model": "MM2012",
-      "name": "Round-Stick Sander",
+      "name": "Single-Belt Round-Stick Sander",
       "category": "Pengamplasan",
       "specs": {
-        "Belt size": "2100 x 300 mm",
-        "Main motor": "2.2 kW"
+        "Main motor": "2.2 kW",
+        "Processing diameter": "6-90 mm"
       },
       "desc": "",
       "image": "/images/produk/129.jpg"
@@ -1974,13 +1966,11 @@
     {
       "slug": "130-mm26215",
       "model": "MM26215",
-      "name": "Double-Head Sponge Drum Sander",
+      "name": "Double-Head Sponge Sander",
       "category": "Pengamplasan",
       "specs": {
         "Belt size": "635 x 150 mm",
-        "Sponge wheel": "102 x 150 mm",
-        "Speed": "2800 rpm",
-        "Motor power": "2.2 kW"
+        "Sponge wheel": "102 x 150 mm"
       },
       "desc": "",
       "image": "/images/produk/130.jpg"
@@ -1991,8 +1981,9 @@
       "name": "Triangular Abrasive-Belt Sander",
       "category": "Pengamplasan",
       "specs": {
-        "Working table": "2200 x 1220 mm",
+        "Working table": "2500 x 1220 mm",
         "Belt size": "6800 mm",
+        "Spindle speed": "2840 rpm",
         "Motor power": "3 kW"
       },
       "desc": "",
@@ -2006,7 +1997,8 @@
       "specs": {
         "Working table": "2500 x 1220 mm",
         "Belt size": "7150 mm",
-        "Motor power": "3 kW"
+        "Motor power": "3 kW",
+        "Spindle speed": "2840 rpm"
       },
       "desc": "",
       "image": "/images/produk/132.jpg"
@@ -2017,12 +2009,8 @@
       "name": "Automatic Wooden Door Spraying Line",
       "category": "Pengecatan",
       "specs": {
-        "Keterangan 1": "For solid-wood doors and composite doors",
-        "Keterangan 2": "Daily capacity approx. 600 m2 of flat workpieces",
-        "Keterangan 3": "Two-color mixed-oil coating",
-        "Keterangan 4": "One-button matching of custom wood programs"
+        "Keterangan 1": "For wooden, solid-wood and composite doors"
       },
-      "desc": "Process: surface dust removal, putty filling, UV curing, finished-product outfeed.",
       "image": "/images/produk/133.jpg"
     },
     {
@@ -2031,10 +2019,8 @@
       "name": "Reciprocating CNC Automatic Spraying Line",
       "category": "Pengecatan",
       "specs": {
-        "Keterangan 1": "For cabinet doors, decorative panels, plastic panels and aluminum-plastic panels",
-        "Keterangan 2": "Daily capacity approx. 600 m2"
+        "Keterangan 1": "For cabinet doors, decorative panels, plastic panels and aluminum-plastic panels"
       },
-      "desc": "One-button matching of customized coating programs.",
       "image": "/images/produk/134.jpg"
     },
     {
@@ -2127,7 +2113,7 @@
       "name": "Cylinder Board Turner",
       "category": "Pengamplasan",
       "specs": {
-        "Keterangan 1": "See catalog page 37 for the model plate; heavy-duty board turnover for panel lines."
+        "Keterangan 1": "Heavy-duty board turnover for panel lines"
       },
       "desc": "",
       "image": "/images/produk/141.jpg"

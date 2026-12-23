@@ -3,6 +3,7 @@ import { Link, router, usePage } from '@inertiajs/react';
 import { ImagePlus, Plus, X } from 'lucide-react';
 import AdminLayout from '../../../Layouts/AdminLayout';
 import { categoriesOf, findProduct } from '../../../data/catalog';
+import { BUSINESS_SCALES } from '../../../data/businessScales';
 import { loadProducts, saveProducts } from '../../../data/productStore';
 import { resizeImage } from '../../../utils/imageResize';
 import { emptyForm, slugify, toForm, toProduct, validate } from '../../../utils/productForm';
@@ -121,6 +122,14 @@ export default function Form(props) {
                         <input id="f-category" list="kategori-list" value={form.category} onChange={set('category')} aria-invalid={!!errors.category} aria-describedby="e-category" className={field} />
                         <datalist id="kategori-list">{categories.map((c) => <option key={c} value={c} />)}</datalist>
                         <Err id="e-category" msg={errors.category} />
+                    </div>
+                    <div>
+                        <Label htmlFor="f-business_scale" hint="(opsional)">Skala usaha</Label>
+                        <select id="f-business_scale" value={form.business_scale} onChange={set('business_scale')} className={field}>
+                            <option value="">Belum ditentukan</option>
+                            {BUSINESS_SCALES.map((s) => <option key={s.value} value={s.value}>{s.id}</option>)}
+                        </select>
+                        <Err msg={errors.business_scale} />
                     </div>
                     <div>
                         <Label htmlFor="f-desc" hint="(opsional)">Deskripsi</Label>

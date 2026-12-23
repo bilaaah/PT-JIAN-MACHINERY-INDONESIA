@@ -31,7 +31,7 @@ export default function Contact() {
                 ))}
                 <textarea rows="4" aria-label={t('contact.f.detail')} placeholder={t('contact.f.detail')} onChange={set('machineNeed')} className={`${input} sm:col-span-2`} />
                 <p className="text-sm text-brand-muted sm:col-span-2 sm:self-center">{t('contact.f.hint')}</p>
-                <button className="jian-btn-gradient justify-self-end rounded-md px-10 py-2 font-bold text-white sm:col-span-2">{t('contact.f.send')}</button>
+                <button className="jian-btn-gradient justify-self-end rounded-[10px] px-10 py-2 font-heading font-bold text-white sm:col-span-2">{t('contact.f.send')}</button>
             </form>
         )],
         [MessageCircle, t('contact.whatsapp'), (
@@ -66,12 +66,12 @@ export default function Contact() {
     return (
         <MainLayout>
             <Head title={`${t('contact.title')} — PT JIAN MACHINERY INDONESIA`} />
-            <section className="mx-auto grid max-w-6xl gap-8 px-5 pt-36 pb-16 md:grid-cols-[1fr_2fr]">
+            <section className="mx-auto grid max-w-[1348px] gap-8 px-3 pt-36 sm:px-6 pb-16 md:grid-cols-[1fr_2fr]">
                 <div>
                     <h1 className="font-heading text-5xl font-extrabold">{t('contact.title')}</h1>
                     <img src="/images/hero-workshop.jpg" alt="" aria-hidden="true" loading="lazy" className="mt-6 hidden aspect-[3/4] w-full rounded-2xl object-cover opacity-70 [mask-image:linear-gradient(to_bottom,black_45%,transparent)] md:block" />
                 </div>
-                <ol className="relative min-w-0 space-y-6 rounded-2xl bg-white/70 p-5 shadow-md before:absolute before:bottom-8 before:left-[2.1rem] before:top-8 before:w-0.5 before:bg-brand-orange sm:p-6 sm:before:left-[2.35rem]">
+                <ol className="relative min-w-0 space-y-6 jian-glass-card rounded-[20px] p-5 before:absolute before:bottom-8 before:left-[2.1rem] before:top-8 before:w-0.5 before:bg-brand-orange sm:p-6 sm:before:left-[2.35rem]">
                     {items.map(([Icon, title, body]) => (
                         <li key={title} className="relative pl-14">
                             <span className="jian-step-circle absolute left-0 top-0 grid size-9 place-items-center rounded-full text-white"><Icon className="size-5" aria-hidden="true" /></span>
