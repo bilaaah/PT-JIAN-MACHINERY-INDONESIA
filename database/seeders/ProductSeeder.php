@@ -65,7 +65,7 @@ class ProductSeeder extends Seeder
                     'i18n' => is_array($item['i18n'] ?? null) ? $item['i18n'] : null,
                     'primary_image_path' => $imagePath ?: null,
                     'is_featured' => in_array($slug, self::FEATURED_SLUGS, true),
-                    'status' => Product::STATUS_PUBLISHED,
+                    'status' => ($item['status'] ?? null) === Product::STATUS_DRAFT ? Product::STATUS_DRAFT : Product::STATUS_PUBLISHED,
                     'sort_order' => $index + 1,
                 ]
             );

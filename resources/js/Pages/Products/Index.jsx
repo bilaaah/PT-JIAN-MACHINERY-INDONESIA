@@ -124,9 +124,9 @@ export default function Index({
                     <h1 className="font-heading text-5xl font-extrabold">{t('products.title')}</h1>
                     <input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} aria-label={t('products.searchLabel')} placeholder={t('products.searchPlaceholder')} className="w-full rounded-full bg-white px-5 py-3 shadow sm:w-72" />
                 </div>
-                <div className="mt-5 flex flex-wrap gap-2">
+                <div className="-mx-3 mt-5 flex gap-2 overflow-x-auto px-3 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
                     {categories.map((c) => (
-                        <button key={c} onClick={() => { setCategory(c); setPage(1); }} aria-pressed={category === c} className={pill(category === c)}>
+                        <button key={c} onClick={() => { setCategory(c); setPage(1); }} aria-pressed={category === c} className={`${pill(category === c)} shrink-0 whitespace-nowrap`}>
                             {c === ALL ? t('products.all') : localizeCategory(c, lang)}
                         </button>
                     ))}
@@ -142,16 +142,16 @@ export default function Index({
                 )}
                 {apiError && <p role="alert" className="mt-6 rounded-lg bg-red-50 px-4 py-3 font-heading text-sm font-bold text-red-700">{apiError}</p>}
                 {!loading && visibleItems.length === 0 && !apiError && <p className="mt-10">{t('products.none')}</p>}
-                <div className={`mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 transition-opacity ${loading ? 'opacity-60' : 'opacity-100'}`}>
+                <div className={`mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-6 lg:grid-cols-4 transition-opacity ${loading ? 'opacity-60' : 'opacity-100'}`}>
                     {visibleItems.map((p) => (
-                        <article key={p.slug} className="flex flex-col jian-glass-card rounded-[30px] p-4">
+                        <article key={p.slug} className="flex flex-col jian-glass-card rounded-[20px] p-2.5 sm:rounded-[30px] sm:p-4">
                             <ProductImage src={p.image} alt={`${p.model} ${p.name}`} className="aspect-[4/3] w-full rounded-lg bg-white object-contain" />
-                            <h2 className="mt-3 font-heading text-lg font-bold">{p.model}</h2>
-                            <div className="flex-1 text-sm">
+                            <h2 className="mt-2 break-words font-heading text-sm font-bold sm:mt-3 sm:text-lg">{p.model}</h2>
+                            <div className="flex-1 text-xs sm:text-sm">
                                 {p.name !== p.model && <p>{p.name}</p>}
-                                {p.desc && <p className="mt-1 line-clamp-3 text-brand-muted">{p.desc}</p>}
+                                {p.desc && <p className="mt-1 line-clamp-3 text-brand-muted max-sm:hidden">{p.desc}</p>}
                             </div>
-                            <Link href={`/produk/${p.slug}`} className="jian-btn-gradient mt-4 self-end rounded-[10px] px-4 py-2 font-heading text-sm font-bold text-white">{t('products.viewDetail')}</Link>
+                            <Link href={`/produk/${p.slug}`} className="jian-btn-gradient mt-3 rounded-[10px] px-3 py-2 text-center font-heading text-xs font-bold text-white sm:mt-4 sm:self-end sm:px-4 sm:text-sm">{t('products.viewDetail')}</Link>
                         </article>
                     ))}
                 </div>
