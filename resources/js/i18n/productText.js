@@ -19,6 +19,7 @@ const CATEGORY_EN = {
     Pengamplasan: 'Sanding',
     Pengecatan: 'Painting',
     Pengasahan: 'Sharpening',
+    Lainnya: 'Others',
 };
 
 // Label spesifikasi yang tertulis dalam bahasa Indonesia di data dasar -> Inggris.

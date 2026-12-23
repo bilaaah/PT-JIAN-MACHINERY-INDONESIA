@@ -24,7 +24,6 @@ class ProductController extends Controller
 
         $products = Product::query()
             ->with(['category', 'images'])
-            ->orderBy('sort_order')
             ->orderByDesc('id')
             ->get()
             ->map(fn (Product $p) => $p->toFrontendArray())
@@ -42,7 +41,7 @@ class ProductController extends Controller
 
         $products = Product::query()
             ->with(['category'])
-            ->orderBy('sort_order')
+            ->orderBy('id')
             ->get()
             ->map(fn (Product $p) => [
                 'slug' => $p->slug,
@@ -85,7 +84,7 @@ class ProductController extends Controller
 
         $all = Product::query()
             ->with(['category'])
-            ->orderBy('sort_order')
+            ->orderBy('id')
             ->get()
             ->map(fn (Product $p) => [
                 'slug' => $p->slug,

@@ -15,6 +15,7 @@ class HomeController extends Controller
             ->published()
             ->featured()
             ->orderBy('sort_order')
+            ->orderByDesc('updated_at')
             ->limit(4)
             ->get();
 
@@ -27,7 +28,8 @@ class HomeController extends Controller
                     'id' => $p->slug,
                     'name' => $p->model_code.' '.$p->name,
                     'description' => $p->short_description ?: ($p->description ?: "{$p->name} kategori {$p->category?->name}."),
-                    'image' => $p->primary_image_path ?: ($p->images->first()?->file_path ?? '/images/produk/001.jpg'),
+                    'image' => $p->images->firstWhere('is_primary', true)?->url
+                        ?: ($p->primary_image_path ?: '/images/produk/001.jpg'),
                     'ctaLabel' => 'Lihat Detail',
                 ])->values()->all(),
             ];

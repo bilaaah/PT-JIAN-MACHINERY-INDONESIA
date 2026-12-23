@@ -54,6 +54,10 @@ class ProductSeeder extends Seeder
             $slug = trim((string) $item['slug']);
             $imagePath = isset($item['image']) ? trim((string) $item['image']) : null;
 
+            $status = ($item['status'] ?? null) === Product::STATUS_DRAFT
+                ? Product::STATUS_DRAFT
+                : (($item['status'] ?? null) === Product::STATUS_ARCHIVED ? Product::STATUS_ARCHIVED : Product::STATUS_PUBLISHED);
+
             $product = Product::query()->updateOrCreate(
                 ['slug' => $slug],
                 [
@@ -65,7 +69,7 @@ class ProductSeeder extends Seeder
                     'i18n' => is_array($item['i18n'] ?? null) ? $item['i18n'] : null,
                     'primary_image_path' => $imagePath ?: null,
                     'is_featured' => in_array($slug, self::FEATURED_SLUGS, true),
-                    'status' => Product::STATUS_PUBLISHED,
+                    'status' => $status,
                     'sort_order' => $index + 1,
                 ]
             );
