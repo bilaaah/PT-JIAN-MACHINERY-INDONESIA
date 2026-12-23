@@ -23,7 +23,7 @@ class ProductFactory extends Factory
             'model_code' => $model,
             'name' => 'CNC '.fake()->words(2, true).' Machine',
             'brand' => fake()->randomElement(['JIAN', 'SUNMAC', 'GOLDSUN', null]),
-            'business_scale' => fake()->randomElement(['UMKM', 'Menengah', 'Industri Besar', null]),
+            'business_scale' => fake()->randomElement(['UMKM', 'Usaha Menengah', 'Manufaktur', null]),
             'description' => fake()->sentence(12),
             'specifications' => [
                 'Power' => fake()->numberBetween(3, 45).' kW',
