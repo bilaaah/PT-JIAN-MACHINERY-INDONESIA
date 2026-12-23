@@ -62,11 +62,8 @@ class ProductSeeder extends Seeder
                     'name' => trim((string) ($item['name'] ?? $item['model'] ?? $slug)),
                     'description' => isset($item['desc']) && trim((string) $item['desc']) !== '' ? trim((string) $item['desc']) : null,
                     'specifications' => is_array($item['specs'] ?? null) ? $item['specs'] : [],
-                    'i18n' => is_array($item['i18n'] ?? null) ? $item['i18n'] : null,
-                    'primary_image_path' => $imagePath ?: null,
                     'is_featured' => in_array($slug, self::FEATURED_SLUGS, true),
                     'status' => ($item['status'] ?? null) === Product::STATUS_DRAFT ? Product::STATUS_DRAFT : Product::STATUS_PUBLISHED,
-                    'sort_order' => $index + 1,
                 ]
             );
 
@@ -94,7 +91,7 @@ class ProductSeeder extends Seeder
             }
 
             ProductSlugAlias::query()->updateOrCreate(
-                ['alias' => $alias],
+                ['slug' => $alias],
                 ['product_id' => $target->id]
             );
         }

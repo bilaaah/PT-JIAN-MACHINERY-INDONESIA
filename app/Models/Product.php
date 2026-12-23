@@ -121,7 +121,7 @@ class Product extends Model
         }
 
         $sortMap = [
-            'sort_order' => ['sort_order', 'asc'],
+            'sort_order' => ['id', 'asc'],
             'newest' => ['created_at', 'desc'],
             'oldest' => ['created_at', 'asc'],
             'model_asc' => ['model_code', 'asc'],
@@ -130,8 +130,8 @@ class Product extends Model
             'name_desc' => ['name', 'desc'],
         ];
 
-        $sortKey = (string) ($filters['sort'] ?? 'sort_order');
-        [$column, $direction] = $sortMap[$sortKey] ?? $sortMap['sort_order'];
+        $sortKey = (string) ($filters['sort'] ?? 'newest');
+        [$column, $direction] = $sortMap[$sortKey] ?? $sortMap['newest'];
 
         return $query->orderBy($column, $direction)->orderBy('id', 'asc');
     }
@@ -151,7 +151,7 @@ class Product extends Model
             return $product;
         }
 
-        $alias = ProductSlugAlias::query()->where('alias', $slug)->first();
+        $alias = ProductSlugAlias::query()->where('slug', $slug)->first();
         if (! $alias) {
             return null;
         }

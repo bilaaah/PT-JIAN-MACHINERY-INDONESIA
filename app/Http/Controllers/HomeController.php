@@ -14,7 +14,7 @@ class HomeController extends Controller
             ->with(['category', 'images'])
             ->published()
             ->featured()
-            ->orderBy('sort_order')
+            ->orderByDesc('updated_at')
             ->limit(4)
             ->get();
 
