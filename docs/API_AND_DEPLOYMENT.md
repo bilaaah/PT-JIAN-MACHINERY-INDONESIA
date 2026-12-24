@@ -184,6 +184,10 @@ CORS_ALLOWED_ORIGINS=https://domain-resmi-anda.com
 
 ADMIN_EMAIL=admin@domain-resmi-anda.com
 ADMIN_PASSWORD=password_admin_sangat_kuat
+
+TURNSTILE_ENABLED=true
+TURNSTILE_SITE_KEY=site_key_cloudflare_turnstile_domain_anda
+TURNSTILE_SECRET_KEY=secret_key_cloudflare_turnstile_domain_anda
 ```
 
 ### Langkah Deploy (VPS Linux + Nginx + PHP 8.3 FPM)
